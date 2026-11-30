@@ -5,11 +5,11 @@
 
 :root {
   /* colors */
-  --brand-background: #ffffff;
+  --brand-background: #fff;
   --brand-surface: #f3f4f7;
   --brand-navy: #192958;
   --brand-cobalt: #255caa;
-  --brand-text: #000000;
+  --brand-text: #000;
   --brand-heading: #192958;
   --brand-muted: #4b5563;
   --brand-link: #192958;
@@ -19,8 +19,8 @@
   --brand-border: #e5e7eb;
 
   /* fonts */
-  --brand-body-font: Inter, sans-serif;
-  --brand-heading-font: Mulish, Inter, sans-serif;
+  --brand-body-font: inter, sans-serif;
+  --brand-heading-font: mulish, inter, sans-serif;
 
   /* type scale */
   --brand-body-size: 16px;
