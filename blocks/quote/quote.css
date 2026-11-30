@@ -1,0 +1,15 @@
+.quote blockquote {
+  margin: 0 auto;
+  max-width: 900px;
+  text-align: center;
+  font-size: var(--heading-font-size-m);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.quote .quote-attribution {
+  margin-top: 16px;
+  text-align: center;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+}

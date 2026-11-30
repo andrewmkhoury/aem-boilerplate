@@ -5,14 +5,21 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  padding: 64px 24px;
+  min-height: 440px;
+  color: var(--background-color);
+  background: linear-gradient(90deg, rgb(25 41 88 / 88%) 0%, rgb(25 41 88 / 45%) 100%);
 }
 
-.hero h1 {
+.hero h1,
+.hero p {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
+  color: var(--background-color);
+}
+
+.hero a:any-link {
   color: var(--background-color);
 }
 
