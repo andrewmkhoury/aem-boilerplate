@@ -507,6 +507,18 @@ main .section.highlight {
   background-color: var(--light-color);
 }
 
+/* Navy: Michener spotlight band */
+main > .section.navy {
+  background: linear-gradient(160deg, var(--brand-navy, #192958) 0%, var(--brand-navy, #192958) 65%, #7c1c36 100%);
+  color: #fff;
+  padding: 56px 0;
+}
+
+main > .section.navy > .default-content-wrapper h2,
+main > .section.navy > .default-content-wrapper h3 {
+  color: #fff;
+}
+
 /* Dark: dark bg, white text */
 main > .section.dark {
   background-color: var(--dark-color);
