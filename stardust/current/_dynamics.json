@@ -1,0 +1,436 @@
+{
+ "_provenance": {
+  "writtenBy": "stardust:dynamics detect",
+  "writtenAt": "2026-11-30T16:47:39.266Z",
+  "settleMs": 5000,
+  "width": 1440,
+  "urls": [
+   "https://michener.ca/"
+  ],
+  "reachSource": "stardust/current/pages"
+ },
+ "pages": {
+  "/": {
+   "url": "https://michener.ca/",
+   "status": 200,
+   "host": "michener.ca",
+   "title": "Applied Health Sciences Education | The Michener Institute",
+   "forms": [
+    {
+     "name": "search--container",
+     "action": "https://michener.ca/",
+     "method": "get",
+     "role": "search",
+     "inChrome": true,
+     "fields": 1,
+     "signature": [
+      "text:s"
+     ],
+     "hidden": [],
+     "tokens": [],
+     "search": true,
+     "inlineHandler": false
+    }
+   ],
+   "controlGroups": [],
+   "triggers": [],
+   "dialogs": [],
+   "dialogCount": 0,
+   "media": [],
+   "iframes": [],
+   "mounts": [],
+   "auth": [
+    "https://michener.ca/admission-registration/how-to-register-for-continuing-education/",
+    "https://students.michener.ca/PowerCampusSelfService/Home/LogIn?ReturnUrl=%2FPowerCampusSelfService%2FHome",
+    "https://michbrite.michener.ca/d2l/login"
+   ],
+   "commerce": {
+    "cart": false,
+    "prices": 0
+   },
+   "locale": {
+    "lang": "en-CA",
+    "hreflang": [],
+    "switcher": []
+   },
+   "cms": {
+    "dataLayer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "push"
+    ]
+   },
+   "framework": null,
+   "globals": [
+    "google_tag_manager",
+    "gtag"
+   ],
+   "clientRendered": [],
+   "listingCandidates": [
+    {
+     "cls": "link--banner-cards animate__animated",
+     "cards": 3,
+     "sameSite": 3,
+     "hasDate": true
+    }
+   ],
+   "inlineScripts": 14,
+   "inlineFetch": false,
+   "mainText": 1764,
+   "domAddedAfterLoad": 2,
+   "hosts": {
+    "michener.ca": 31,
+    "unpkg.com": 8,
+    "fonts.googleapis.com": 1,
+    "www.googletagmanager.com": 3,
+    "tracker.metricool.com": 2,
+    "app.ecwid.com": 1,
+    "fonts.gstatic.com": 2,
+    "analytics.google.com": 1,
+    "stats.g.doubleclick.net": 1,
+    "static.ads-twitter.com": 1,
+    "www.google-analytics.com": 2,
+    "connect.facebook.net": 2,
+    "www.google.com": 4,
+    "snap.licdn.com": 1,
+    "ad.doubleclick.net": 1,
+    "analytics.twitter.com": 3,
+    "t.co": 3,
+    "px.ads.linkedin.com": 5,
+    "googleads.g.doubleclick.net": 1,
+    "www.facebook.com": 2,
+    "www.linkedin.com": 1,
+    "px4.ads.linkedin.com": 1
+   },
+   "thirdPartyHosts": [
+    "unpkg.com",
+    "fonts.googleapis.com",
+    "www.googletagmanager.com",
+    "tracker.metricool.com",
+    "app.ecwid.com",
+    "fonts.gstatic.com",
+    "analytics.google.com",
+    "stats.g.doubleclick.net",
+    "static.ads-twitter.com",
+    "www.google-analytics.com",
+    "connect.facebook.net",
+    "www.google.com",
+    "snap.licdn.com",
+    "ad.doubleclick.net",
+    "analytics.twitter.com",
+    "t.co",
+    "px.ads.linkedin.com",
+    "googleads.g.doubleclick.net",
+    "www.facebook.com",
+    "www.linkedin.com",
+    "px4.ads.linkedin.com"
+   ],
+   "scripts": [
+    "https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js",
+    "https://unpkg.com/flickity-fade@1/flickity-fade.js",
+    "https://unpkg.com/flickity-fade@1.0.0/flickity-fade.js",
+    "https://unpkg.com/flickity@2.3.0/dist/flickity.pkgd.min.js",
+    "https://michener.ca/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+    "https://michener.ca/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+    "https://michener.ca/wp-content/plugins/search-filter-pro/public/assets/js/search-filter-build.min.js?ver=2.5.21",
+    "https://michener.ca/wp-content/plugins/search-filter-pro/public/assets/js/chosen.jquery.min.js?ver=2.5.21",
+    "https://www.googletagmanager.com/gtag/js?id=G-3WSVH598EF",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-PGXHPV5",
+    "https://tracker.metricool.com/resources/be.js",
+    "https://static.ads-twitter.com/uwt.js",
+    "https://www.google-analytics.com/analytics.js",
+    "https://connect.facebook.net/en_US/fbevents.js",
+    "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+    "https://www.googletagmanager.com/gtag/destination?id=AW-970738572&cx=c&gtm=4e6bh1h1",
+    "https://connect.facebook.net/signals/config/715598168838647?v=2.9.441&r=stable&domain=michener.ca&hme=abf59d235177e3601acac6035d7c2a28fadbda4b0c64009bc203ceed9fa8bb90&ex_m=119%2C243%2C172%2C27%2C82%2C",
+    "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/970738572/?random=1796057263815&cv=11&fst=1796057263815&bg=ffffff&guid=ON&async=1&gtm=45be6bh1h1v9213218258z8810391799za20gzb810391799z",
+    "https://michener.ca/wp-content/themes/michener-theme/dist/js/blocks.js?ver=0.1.0",
+    "https://michener.ca/wp-content/plugins/ecwid-shopping-cart/js/frontend.js?ver=7.0.10",
+    "https://michener.ca/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2",
+    "https://michener.ca/wp-content/themes/michener-theme/dist/js/frontend.js?ver=0.1.0",
+    "https://michener.ca/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2",
+    "https://michener.ca/wp-content/plugins/presspermit-pro/lib/vendor/publishpress/publishpress-permissions/common/js/frontend.js?ver=5.0.1"
+   ],
+   "firstPartyApi": [],
+   "thirdPartyXhr": [
+    "POST analytics.google.com/g/collect",
+    "POST www.google.com/ccm/collect",
+    "POST ad.doubleclick.net/ccm/s/collect",
+    "POST www.google-analytics.com/j/collect",
+    "POST www.google.com/rmkt/collect/970738572/",
+    "POST px.ads.linkedin.com/wa/"
+   ],
+   "postBodies": [
+    {
+     "url": "https://analytics.google.com/g/collect?v=2&tid=G-3WSVH598EF&gtm=45je6bh1v9104077632za208zd9104077632xf1&_p=1796057260788&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1441749585&_eu=EAAAAGAC&cid=564905937.",
+     "body": ""
+    },
+    {
+     "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=1&ae=g&auid=545798026.1796057263&dt=Applied%20Health%20Sciences%20Education%20%7C%20The%20Michener%20Institute&en=page_view&dl=https%3A%2F%2Fmichen",
+     "body": ""
+    },
+    {
+     "url": "https://ad.doubleclick.net/ccm/s/collect?auid=545798026.1796057263&gtm=45He6bh1h1v810391799za200zd810391799xeaxf1&fmt=8",
+     "body": ""
+    },
+    {
+     "url": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2145772734&t=pageview&_s=1&dl=https%3A%2F%2Fmichener.ca%2F&ul=en-us&dt=Applied%20Health%20Sciences%20Education%20%7C%20The%20Michener%20Institu",
+     "body": ""
+    },
+    {
+     "url": "https://www.google.com/rmkt/collect/970738572/?random=1796057263815&cv=11&fst=1796057263815&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6bh1h1v9213218258z8810391799za20gzb810391799zd810391799xeaxf1&gcd=13",
+     "body": ""
+    },
+    {
+     "url": "https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=0&ae=g&auid=545798026.1796057263&dt=Applied%20Health%20Sciences%20Education%20%7C%20The%20Michener%20Institute&tid=AW-970738572&dl=https%3A%2F%2Fmic",
+     "body": ""
+    },
+    {
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "H4sIAAAAAAAAA02QQWvcMBSE/4p5Z6krW5Yl67aHNDWkULoml1KKLD3HorJWtWRKSfPfizch9Dg85pt58wzJuwz6GxeK90x8J5Dt5lN5xC37awRdM8aYYASKXxF0LfuOCdl0bdtyAu66Gh9Bw+rtghG3D9YAgX0LoGEpJWV9Ov13OwGB3zhlX/Din6IJX/HXjrkMDjRYYdXERE+d5DVF1yvadnVHZ9nwHpVopO2AQDJP+HA17ubhcpJyniS186xo23NHlWCcKtNgM5lunpUDAj6Pm4k5mIIO9GxCRgLBfzSvyXCIe29ieRWrzxb0M6Q8XYopCJq2Lwflwcef6IZ4Tukdc/QZfQkIGs4pBY+u+oQmlKW6WI/RYq7u3G5N8ddY/a3GBavPb5NUQ8zF"
+    },
+    {
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "H4sIAAAAAAAAA7VTTW/TQBD9K9ac19SJk/jjlkYtRJSCiOmlymG9O45HXa/N7hioSv47cpymAYEQB46zM/PmvTc7T9CR9pDfx/M0zqL5VoBXjjq+Q+eptZBPoiiK5pEApgYhnyTZIpon00WSZjMBum0kWcihIVWjRfdKSRDQOwM51Mydzy8uznIXIOArlp4YN7Sz0nzEzz16XmvIIZprlcaTKoyydBbG1WweVpMyC5NUpXKqIrWYZSCgkzu8aaU+9MRJmSRVmYSqqtJwlsU6TOdRHKZyitNSLqoq1SCAfOGk9UYyasgraTwKMHQtx8kwBK9JWh6DhryC/Ak6X25YMkIezvYDyg3ZB9Rru+y6E8zApyA2CDksu84Q6uANSsN1sFGEVqEPrnSvJFNr"
+    }
+   ],
+   "textAtLoad": 1764,
+   "mainEmptyAtLoad": false
+  }
+ },
+ "findings": [
+  {
+   "id": "a-unknown-third-party-host-www-google-com",
+   "class": "A",
+   "feature": "unknown third-party host www.google.com",
+   "hint": "inspect",
+   "evidence": [
+    "www.google.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "a-unknown-third-party-host-px-ads-linkedin-com",
+   "class": "A",
+   "feature": "unknown third-party host px.ads.linkedin.com",
+   "hint": "inspect",
+   "evidence": [
+    "px.ads.linkedin.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "a-cms-app-settings-object-datalayer",
+   "class": "A",
+   "feature": "CMS / app settings object dataLayer",
+   "hint": "settings",
+   "evidence": [],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "l-listing-candidate-link-banner-cards-animate-animated-3-car",
+   "class": "L",
+   "feature": "listing candidate link--banner-cards animate__animated (3 cards)",
+   "hint": "listings",
+   "evidence": [],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "s-site-search-form",
+   "class": "S",
+   "feature": "site search form → /",
+   "hint": "search",
+   "evidence": [
+    "text:s"
+   ],
+   "pages": [
+    "/"
+   ],
+   "reach": {
+    "pages": 0,
+    "of": 1
+   }
+  },
+  {
+   "id": "t-tag-manager-google-tag-manager",
+   "class": "T",
+   "feature": "tag manager: Google Tag Manager",
+   "role": "tag manager: Google Tag Manager",
+   "hint": "tags",
+   "evidence": [
+    "www.googletagmanager.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-tracker-metricool-com",
+   "class": "T",
+   "feature": "unknown third-party host tracker.metricool.com",
+   "hint": "inspect",
+   "evidence": [
+    "tracker.metricool.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-app-ecwid-com",
+   "class": "T",
+   "feature": "unknown third-party host app.ecwid.com",
+   "hint": "inspect",
+   "evidence": [
+    "app.ecwid.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-analytics-google-analytics-ads",
+   "class": "T",
+   "feature": "analytics: Google Analytics / Ads",
+   "role": "analytics: Google Analytics / Ads",
+   "hint": "tags",
+   "evidence": [
+    "analytics.google.com",
+    "www.google-analytics.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-marketing-ad-retargeting-pixel",
+   "class": "T",
+   "feature": "marketing: ad / retargeting pixel",
+   "role": "marketing: ad / retargeting pixel",
+   "hint": "tags",
+   "evidence": [
+    "stats.g.doubleclick.net",
+    "connect.facebook.net",
+    "snap.licdn.com",
+    "ad.doubleclick.net",
+    "googleads.g.doubleclick.net"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-static-ads-twitter-com",
+   "class": "T",
+   "feature": "unknown third-party host static.ads-twitter.com",
+   "hint": "inspect",
+   "evidence": [
+    "static.ads-twitter.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-analytics-twitter-com",
+   "class": "T",
+   "feature": "unknown third-party host analytics.twitter.com",
+   "hint": "inspect",
+   "evidence": [
+    "analytics.twitter.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-t-co",
+   "class": "T",
+   "feature": "unknown third-party host t.co",
+   "hint": "inspect",
+   "evidence": [
+    "t.co"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-www-facebook-com",
+   "class": "T",
+   "feature": "unknown third-party host www.facebook.com",
+   "hint": "inspect",
+   "evidence": [
+    "www.facebook.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-www-linkedin-com",
+   "class": "T",
+   "feature": "unknown third-party host www.linkedin.com",
+   "hint": "inspect",
+   "evidence": [
+    "www.linkedin.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "t-unknown-third-party-host-px4-ads-linkedin-com",
+   "class": "T",
+   "feature": "unknown third-party host px4.ads.linkedin.com",
+   "hint": "inspect",
+   "evidence": [
+    "px4.ads.linkedin.com"
+   ],
+   "pages": [
+    "/"
+   ]
+  },
+  {
+   "id": "x-sign-in-account-links",
+   "class": "X",
+   "feature": "sign-in / account links",
+   "hint": "decided-out",
+   "evidence": [
+    "https://michener.ca/admission-registration/how-to-register-for-continuing-education/",
+    "https://students.michener.ca/PowerCampusSelfService/Home/LogIn?ReturnUrl=%2FPowerCampusSelfService%2FHome",
+    "https://michbrite.michener.ca/d2l/login"
+   ],
+   "pages": [
+    "/"
+   ]
+  }
+ ],
+ "reach": {
+  "pagesWithEvidence": 1,
+  "of": 1,
+  "endpoints": {
+   "POST analytics.google.com/g/collect": 1,
+   "POST www.google.com/ccm/collect": 1,
+   "POST www.google-analytics.com/j/collect": 1,
+   "POST www.google.com/rmkt/collect/{n}/": 1,
+   "POST px.ads.linkedin.com/wa/": 1
+  },
+  "searchFormPages": 0,
+  "formPages": 0,
+  "triggerPages": {}
+ }
+}

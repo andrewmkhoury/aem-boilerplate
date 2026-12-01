@@ -1,0 +1,1160 @@
+{
+  "url": "https://michener.ca/",
+  "width": 1440,
+  "headerTimeline": [
+    {
+      "y": 0,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 0,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 1200,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2400,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2109,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 609,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2400,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 1200,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 800,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 500,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 300,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 200,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 150,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 120,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 90,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 60,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 30,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 0,
+      "cls": "header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    }
+  ],
+  "widgetSamples": [],
+  "hoverSamples": [
+    {
+      "sel": ".banner--buttons .btn",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow--icon",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(228, 228, 228, 0.25)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow--icon",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(228, 228, 228, 0.25)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      }
+    },
+    {
+      "sel": "#learn-more-about-michener",
+      "changed": [
+        "span.arrow--icon.background"
+      ],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow--icon",
+            "transform": "none",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(25, 41, 88, 0.1)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow--icon",
+            "transform": "none",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(37, 92, 170)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "sel": ".link--banner-cards .card > a",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".an--cards .card > a",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".footer .btn.--white-arrow",
+      "changed": [
+        "self.color",
+        "self.background"
+      ],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(253, 253, 253)",
+          "background": "rgba(255, 255, 255, 0.008)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": "#menu-primary-header-menu > li > a",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(25, 41, 88)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(25, 41, 88)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": "#menu-item-19",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": [
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(25, 41, 88)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": [
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(25, 41, 88)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "sel": ".btn--open-search",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".back--to-top",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    }
+  ],
+  "media": {
+    "videos": [],
+    "idleClassMutations": [],
+    "idleClassMutationCount": 0
+  },
+  "events": {
+    "animations": [
+      {
+        "name": "fadeIn",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "txt": "Adding over 400 healthcare professionals to the wo",
+        "y": 230
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "txt": "Unmatched hands‑on learning with 175+ clinical pla",
+        "y": 400
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "txt": "Immersive simulation labs prepare students for rea",
+        "y": 674
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > h3.link--banner-header.animate__animated.animate__fadeIn",
+        "txt": "In the Spotlight at Michener",
+        "y": 790
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "txt": "150+ expert‑led continuing education courses for w",
+        "y": 800
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn",
+        "txt": "go to the Applications Now Open for September 2027",
+        "y": 800
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--testimonial-module > div.testimonial--container.animate__animated.animate__fadeIn",
+        "txt": "“My background coming from Michener is very well t",
+        "y": 1558
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > h3.an--header.animate__animated.animate__fadeIn",
+        "txt": "Announcements & News",
+        "y": 1874
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn",
+        "txt": "go to the Michener Career Fair Fall 2026 link\n    ",
+        "y": 2000
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > button.back--to-top.light--focus.no-delay",
+        "txt": "Go back to the top of the page",
+        "y": 2674
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated",
+        "txt": "MyMichener                \n                       ",
+        "y": 2778
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--center.no-delay.animate__animated",
+        "txt": "Student Crisis Support\nAccessibility\nPrivacy & Ter",
+        "y": 3030
+      },
+      {
+        "name": "fadeIn",
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--bottom.no-delay.animate__animated",
+        "txt": "© 2026 Copyright The Michener Institute of Educati",
+        "y": 3127
+      }
+    ],
+    "transitions": [
+      {
+        "prop": "background-position-x",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--banner-module > div.banner--buttons.no-delay.animate__animated > a.btn",
+        "y": 269,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "main.homepage--main > div.hp--banner-module > div.banner--buttons.no-delay.animate__animated > a.btn > span.arrow--icon",
+        "y": 269,
+        "dur": "0s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--banner-module > div.banner--buttons.no-delay.animate__animated > a.btn",
+        "y": 269,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "main.homepage--main > div.hp--banner-module > div.banner--buttons.no-delay.animate__animated > a.btn > span.arrow--icon",
+        "y": 269,
+        "dur": "0s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow > span.arrow--icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow > span.arrow--icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow > span.arrow--icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > a.btn.--arrow > span.arrow--icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.link--banner-cards.animate__animated.animate__fadeIn > div.card > div.card--content-container > div.card--content-inner > h4.card--header",
+        "y": 1492,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn > div.card > div.card--content-container > span.arrow--link",
+        "y": 1492,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.link--banner-cards.animate__animated.animate__fadeIn > div.card > div.card--content-container > div.card--content-inner > h4.card--header",
+        "y": 1493,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn > div.card > div.card--content-container > span.arrow--link",
+        "y": 1493,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn > div.card > div.card--image > img.attachment-full.size-full",
+        "y": 2631,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn > div.card > div.card--content",
+        "y": 2631,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn > div.card > div.card--image > img.attachment-full.size-full",
+        "y": 2666,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn > div.card > div.card--content",
+        "y": 2666,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated > div.links--container > a.btn.--white-arrow.light--focus",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "font-weight",
+        "el": "div.menu--container-primary > nav.menu-primary-header-menu-container > ul.menu > li.menu-item.menu-item-type-post_type.menu-item-object-page > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.menu--container-primary > nav.menu-primary-header-menu-container > ul.menu > li.menu-item.menu-item-type-post_type.menu-item-object-page > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "font-weight",
+        "el": "div.menu--container-primary > nav.menu-primary-header-menu-container > ul.menu > li.menu-item.menu-item-type-post_type.menu-item-object-page > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.menu--container-primary > nav.menu-primary-header-menu-container > ul.menu > li.menu-item.menu-item-type-post_type.menu-item-object-page > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "right",
+        "el": "div.menu--container.no-delay.animate__animated > div.menu--top > div.input--container > button.btn--open-search.light--focus > span",
+        "y": 0,
+        "dur": "0s"
+      },
+      {
+        "prop": "right",
+        "el": "div.menu--container.no-delay.animate__animated > div.menu--top > div.input--container > button.btn--open-search.light--focus > span",
+        "y": 0,
+        "dur": "0s"
+      }
+    ],
+    "classMutations": [
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "body.home.wp-singular.page-template-default > main.homepage--main > div.hp--statistics-module > div.statistics--cards > div.statistic.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn",
+        "y": 630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn",
+        "y": 630
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > div.link--banner-cards.animate__animated.animate__fadeIn",
+        "y": 630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > h3.link--banner-header.animate__animated.animate__fadeIn",
+        "y": 674
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > h3.link--banner-header.animate__animated.animate__fadeIn",
+        "y": 674
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--link-banner-module > h3.link--banner-header.animate__animated.animate__fadeIn",
+        "y": 674
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--testimonial-module > div.testimonial--container.animate__animated.animate__fadeIn",
+        "y": 1527
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--testimonial-module > div.testimonial--container.animate__animated.animate__fadeIn",
+        "y": 1527
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--testimonial-module > div.testimonial--container.animate__animated.animate__fadeIn",
+        "y": 1527
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > h3.an--header.animate__animated.animate__fadeIn",
+        "y": 1830
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > h3.an--header.animate__animated.animate__fadeIn",
+        "y": 1830
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > h3.an--header.animate__animated.animate__fadeIn",
+        "y": 1830
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn",
+        "y": 1958
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn",
+        "y": 1958
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > main.homepage--main > div.hp--an-module > div.an--cards.animate__animated.animate__fadeIn",
+        "y": 1958
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > button.back--to-top.light--focus.no-delay",
+        "y": 2630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > button.back--to-top.light--focus.no-delay",
+        "y": 2630
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > button.back--to-top.light--focus.no-delay",
+        "y": 2630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated",
+        "y": 2769
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated",
+        "y": 2769
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--top.no-delay.animate__animated",
+        "y": 2769
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--center.no-delay.animate__animated",
+        "y": 2882
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--center.no-delay.animate__animated",
+        "y": 2882
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--center.no-delay.animate__animated",
+        "y": 2882
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--bottom.no-delay.animate__animated",
+        "y": 3104
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--bottom.no-delay.animate__animated",
+        "y": 3104
+      },
+      {
+        "added": [
+          "animate__fadeIn"
+        ],
+        "el": "html.js > body.home.wp-singular.page-template-default > footer.footer > div.footer--bottom.no-delay.animate__animated",
+        "y": 3104
+      }
+    ]
+  }
+}

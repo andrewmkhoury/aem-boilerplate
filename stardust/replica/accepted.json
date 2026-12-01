@@ -1,0 +1,24 @@
+{
+  "accepted": [
+    {
+      "kind": "MISSING HEADING",
+      "text": "Michener",
+      "root": "header",
+      "reason": "Run decision (C-deliver brief + C0 foundation log): the header carries no <h1>; the page document owns the single <h1> (hero 'We Get You Working', h2 look kept). The live header's visually-hidden <h1>Michener</h1> is intentionally not ported."
+    },
+    {
+      "probe": "chrome-parity",
+      "kind": "EXTRA",
+      "text": "Skip to Main Content",
+      "root": "header",
+      "reason": "Foundation (frozen header block, C0): visually-hidden skip link is an accessibility addition of the EDS header; logged in stardust/rollout/foundation-requests.md."
+    },
+    {
+      "probe": "chrome-parity",
+      "kind": "EXTRA",
+      "text": "Michener",
+      "root": "header",
+      "reason": "Foundation (frozen header block, C0): the live hidden <h1>Michener</h1> is carried as a hidden span because the page document owns the single <h1> (run decision); logged in stardust/rollout/foundation-requests.md."
+    }
+  ]
+}

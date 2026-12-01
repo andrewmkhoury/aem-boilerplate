@@ -1,0 +1,8 @@
+measure  http://localhost:8791/index-proposed.html
+  widths 1440 · 1 selector(s) · 1 props · first match
+
+@ 1440px
+  root  scrollWidth  1440  viewport 1440  scrollHeight   4109
+  html
+       x     0  y      0  w  1440  h  4109  vis  "Skip to Main Content Programs & Courses…"
+      display: block

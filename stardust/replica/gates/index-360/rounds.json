@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "stages": {
+    "prototype": {
+      "rounds": [
+        {
+          "label": "iter1",
+          "at": "2026-11-30T17:10:50.273Z",
+          "verdict": "fail",
+          "kind": "first"
+        },
+        {
+          "label": "iter2",
+          "at": "2026-11-30T17:15:03.308Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "iter3",
+          "at": "2026-11-30T17:29:27.851Z",
+          "verdict": "fail",
+          "kind": "fix"
+        }
+      ],
+      "decisions": []
+    },
+    "published": {
+      "rounds": [
+        {
+          "label": "pub1",
+          "at": "2026-11-30T18:06:01.655Z",
+          "verdict": "fail",
+          "kind": "first"
+        },
+        {
+          "label": "pub2",
+          "at": "2026-11-30T18:10:35.067Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "pub3",
+          "at": "2026-11-30T18:13:34.033Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "pub4",
+          "at": "2026-11-30T18:18:12.798Z",
+          "verdict": "pass",
+          "kind": "fix"
+        },
+        {
+          "label": "pub5",
+          "at": "2026-11-30T18:24:17.097Z",
+          "verdict": "pass",
+          "kind": "confirm"
+        }
+      ],
+      "decisions": [
+        {
+          "decision": "extend",
+          "reason": "chrome-parity-pub3.txt: pub3 content 0/0, pixel aligned 0.31%, overflow ok, clipped 0 — the only failing probe is chrome-parity on frozen-foundation chrome (header/footer REGION STYLE + 2 header EXTRA texts), now overridden in block CSS / accepted with foundation-requests lines. One final round.",
+          "at": "2026-11-30T18:15:59.573Z",
+          "counted": 3
+        }
+      ]
+    },
+    "all-pages": {
+      "rounds": [
+        {
+          "label": "all-2026-11-30T18-18-39-608Z",
+          "at": "2026-11-30T18:19:46.374Z",
+          "verdict": "pass",
+          "kind": "first"
+        },
+        {
+          "label": "all-2026-11-30T18-25-37-042Z",
+          "at": "2026-11-30T18:26:35.191Z",
+          "verdict": "pass",
+          "kind": "confirm"
+        }
+      ],
+      "decisions": []
+    }
+  }
+}

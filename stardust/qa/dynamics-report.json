@@ -1,0 +1,70 @@
+{
+ "_provenance": {
+  "writtenBy": "stardust:dynamics check",
+  "writtenAt": "2026-11-30T18:33:58.338Z",
+  "origin": "https://main--fd1bbf1a--aemcoder.aem.live",
+  "parity": "stardust/dynamics/parity.json"
+ },
+ "results": [
+  {
+   "feature": "header search form (GET /?s=)",
+   "id": "s-site-search-form",
+   "class": "S",
+   "status": "done",
+   "type": "search-query",
+   "pass": true,
+   "detail": "1 results (source 1) · first: applied health sciences education | the michener institute · matches the source",
+   "thirdParty": "",
+   "ms": 3943,
+   "environmentLimit": null
+  },
+  {
+   "feature": "Spotlight + News card bands (3 + 3)",
+   "id": "l-home-card-bands",
+   "class": "L",
+   "status": "done",
+   "type": "dom-count",
+   "pass": true,
+   "detail": "3 × .spotlight-card (min 3)",
+   "thirdParty": "",
+   "ms": 3142,
+   "environmentLimit": null
+  },
+  {
+   "feature": "Spotlight + News card bands (3 + 3)",
+   "id": "l-home-card-bands",
+   "class": "L",
+   "status": "done",
+   "type": "dom-count",
+   "pass": true,
+   "detail": "3 × .news-card (min 3)",
+   "thirdParty": "",
+   "ms": 1991,
+   "environmentLimit": null
+  },
+  {
+   "feature": "GTM, Google Analytics/Ads, Meta, LinkedIn, X/Twitter, Metricool pixels (rows 6–16 + hosts www.google.com, px.ads.linkedin.com merged)",
+   "id": "t-tags-analytics-marketing",
+   "class": "T",
+   "status": "done",
+   "type": "consent-gate",
+   "pass": true,
+   "detail": "no request to 6 gated host pattern(s) before consent",
+   "thirdParty": "",
+   "ms": 5963,
+   "environmentLimit": null
+  },
+  {
+   "feature": "text-size control (A A A)",
+   "id": "r-text-size-control",
+   "class": "R",
+   "status": "done",
+   "type": "no-page-errors",
+   "pass": true,
+   "detail": "none on 2 page(s)",
+   "thirdParty": "",
+   "ms": 4045,
+   "environmentLimit": null
+  }
+ ]
+}

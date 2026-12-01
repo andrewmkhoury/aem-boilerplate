@@ -1,0 +1,209 @@
+{
+  "slug": "index",
+  "type": "landing",
+  "renderBranch": "A",
+  "template": null,
+  "modules": [
+    "stat-tiles",
+    "spotlight-cards",
+    "testimonial-quote",
+    "news-cards"
+  ],
+  "widgets": [],
+  "slotsFilled": [
+    "hero",
+    "stats",
+    "spotlight",
+    "testimonial",
+    "news",
+    "virtual-tour"
+  ],
+  "canonShas": {
+    "header": "98d8ece3b0af",
+    "footer": "a5257b64095c",
+    "css": "6afb3c681d3f"
+  },
+  "deviations": [],
+  "migrationDecisions": [],
+  "metadata": {
+    "title": "Applied Health Sciences Education | The Michener Institute",
+    "description": "Prepare for a rewarding healthcare career with Michener Institute’s leading programs in health sciences and education. Learn more.",
+    "canonical": null,
+    "lang": "en-CA"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Applied Health Sciences Education | The Michener Institute",
+    "description": "Prepare for a rewarding healthcare career with Michener Institute’s leading programs in health sciences and education. Learn more.",
+    "url": "https://michener.ca/"
+  },
+  "migratedAt": "2026-11-30T17:38:45Z",
+  "designMdSha": "14779a68dad5",
+  "designJsonSha": "3dcd78202231",
+  "sourceCurrentSha": "c9f3748fbc0c",
+  "sourceProposedSha": "bb54c1961fcc",
+  "fidelityTier": "archetype",
+  "archetypeSource": null,
+  "archetypeSha": null,
+  "variants": [],
+  "gatesPassed": [],
+  "gateEvidence": {},
+  "contentDeviations": [],
+  "assetsBundled": 37,
+  "missingAssets": [],
+  "brokenInternalLinks": [
+    {
+      "href": "https://michener.ca/programs-courses/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/how-to-apply/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/how-to-register-for-continuing-education/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/health-technology-requirements/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/financial-aid/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/international-students/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/admission-registration/student-academic-policies/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/events/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/student-life/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/corporate-information/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/innovation-in-healthcare-education/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/diversity-inclusion/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/chiropody-clinic/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/announcements-news/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/research/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/careers-at-michener/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/contact-us/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/continuing-education/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/alumni/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/partners/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/helpful-links/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/donate-to-michener/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "/programs-courses?_sft_audience=ftpt",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "/programs-courses?_sft_audience=ce",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/our-story/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/programs-courses?_sft_audience=ftpt&_sft_program-type=full-time",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/programs-courses/chiropody-program/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/wp-content/uploads/2026/11/26_YIR_Final.pdf",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/announcements-news/michener-career-fair-fall-2026/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/announcements-news/information-sessions-2027-28/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/announcements-news/dr-sanja-beca-appointed-vice-principal-academic-at-michener/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/about-michener/announcements-news",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/student-crisis-support/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/accessibility/",
+      "reason": "not-in-inventory"
+    },
+    {
+      "href": "https://michener.ca/privacy-terms-of-use/",
+      "reason": "not-in-inventory"
+    }
+  ],
+  "outputPath": "index.html",
+  "outputPathDefault": null,
+  "sidecar": "_meta.json",
+  "driverVersion": "1"
+}

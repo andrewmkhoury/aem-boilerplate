@@ -1,0 +1,329 @@
+{
+ "_provenance": {
+  "writtenBy": "skills/replica/scripts/source-spec.mjs",
+  "writtenAt": "2026-11-30T16:50:57.043Z",
+  "url": "https://michener.ca/",
+  "width": 360,
+  "main": "main",
+  "locale": "en-US"
+ },
+ "page": {
+  "url": "https://michener.ca/",
+  "width": 360,
+  "viewport": 360,
+  "docHeight": 6057,
+  "scrollWidth": 360,
+  "root": "main",
+  "rootFallback": false,
+  "records": [
+   "scroll",
+   "shape"
+  ],
+  "rootWrapsChrome": false,
+  "tier": "chrome"
+ },
+ "tokens": {
+  "fonts": [
+   {
+    "stack": "Inter, sans-serif",
+    "n": 37
+   }
+  ],
+  "loadedFaces": [
+   "Inter 100 900 normal",
+   "Mulish 700 normal"
+  ],
+  "textStyles": [
+   {
+    "key": "20/27 700 Inter",
+    "fontSize": 20,
+    "lineHeight": 27,
+    "fontWeight": "700",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 6,
+    "roles": {
+     "h4": 3,
+     "h3": 3
+    },
+    "sample": "Applications Now Open for September 2027"
+   },
+   {
+    "key": "18/24.3 400 Inter",
+    "fontSize": 18,
+    "lineHeight": 24.3,
+    "fontWeight": "400",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 4,
+    "roles": {
+     "p": 4
+    },
+    "sample": "Adding over 400 healthcare professionals to the workforce each year"
+   },
+   {
+    "key": "16/24 400 Inter",
+    "fontSize": 16,
+    "lineHeight": 24,
+    "fontWeight": "400",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 4,
+    "roles": {
+     "p": 4
+    },
+    "sample": "Get hands-on training and real-world experience through Canada's only post-seco…"
+   },
+   {
+    "key": "16/21.6 400 Inter",
+    "fontSize": 16,
+    "lineHeight": 21.6,
+    "fontWeight": "400",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 3,
+    "roles": {
+     "p": 3
+    },
+    "sample": "Get the job-ready skills and experience you need to start your healthcare caree…"
+   },
+   {
+    "key": "14/21 700 Inter uppercase",
+    "fontSize": 14,
+    "lineHeight": 21,
+    "fontWeight": "700",
+    "fontFamily": "Inter",
+    "textTransform": "uppercase",
+    "n": 3,
+    "roles": {
+     "span": 3
+    },
+    "sample": "Oct 8, 2026"
+   },
+   {
+    "key": "14/14 500 Inter",
+    "fontSize": 14,
+    "lineHeight": 14,
+    "fontWeight": "500",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 3,
+    "roles": {
+     "link": 3
+    },
+    "sample": "MyMichener"
+   },
+   {
+    "key": "14/normal 500 Inter",
+    "fontSize": 14,
+    "lineHeight": "normal",
+    "fontWeight": "500",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 3,
+    "roles": {
+     "link": 3
+    },
+    "sample": "Student Crisis Support"
+   },
+   {
+    "key": "28/35 700 Inter",
+    "fontSize": 28,
+    "lineHeight": 35,
+    "fontWeight": "700",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 2,
+    "roles": {
+     "h3": 2
+    },
+    "sample": "In the Spotlight at Michener"
+   },
+   {
+    "key": "18/24.3 600 Inter",
+    "fontSize": 18,
+    "lineHeight": 24.3,
+    "fontWeight": "600",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 2,
+    "roles": {
+     "link": 2
+    },
+    "sample": "Explore Full-Time and Part-Time Programs"
+   },
+   {
+    "key": "16/21.6 500 Inter",
+    "fontSize": 16,
+    "lineHeight": 21.6,
+    "fontWeight": "500",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 2,
+    "roles": {
+     "link": 2
+    },
+    "sample": "Learn More About Michener"
+   },
+   {
+    "key": "38/41.8 700 Inter",
+    "fontSize": 38,
+    "lineHeight": 41.8,
+    "fontWeight": "700",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 1,
+    "roles": {
+     "h2": 1
+    },
+    "sample": "We Get You Working"
+   },
+   {
+    "key": "24/27.6 500 Inter",
+    "fontSize": 24,
+    "lineHeight": 27.6,
+    "fontWeight": "500",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 1,
+    "roles": {
+     "p": 1
+    },
+    "sample": "Connect with us:"
+   },
+   {
+    "key": "18/27 300 Inter",
+    "fontSize": 18,
+    "lineHeight": 27,
+    "fontWeight": "300",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 1,
+    "roles": {
+     "p": 1
+    },
+    "sample": "“My background coming from Michener is very well trusted. I've been given a lot…"
+   },
+   {
+    "key": "16/20 600 Inter",
+    "fontSize": 16,
+    "lineHeight": 20,
+    "fontWeight": "600",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 1,
+    "roles": {
+     "p": 1
+    },
+    "sample": "Elena L., Ultrasound Alumna"
+   },
+   {
+    "key": "14/19.6 400 Inter",
+    "fontSize": 14,
+    "lineHeight": 19.6,
+    "fontWeight": "400",
+    "fontFamily": "Inter",
+    "textTransform": "none",
+    "n": 1,
+    "roles": {
+     "p": 1
+    },
+    "sample": "© 2026 Copyright The Michener Institute of Education at UHN. All Rights Reserve…"
+   }
+  ],
+  "colours": [
+   {
+    "color": "rgb(0, 0, 0)",
+    "n": 20
+   },
+   {
+    "color": "rgb(255, 255, 255)",
+    "n": 12
+   },
+   {
+    "color": "rgb(25, 41, 88)",
+    "n": 5
+   }
+  ],
+  "container": {
+   "left": 0,
+   "right": 20,
+   "content": 340,
+   "leftCommon": {
+    "x": 100,
+    "n": 9
+   }
+  }
+ },
+ "truncated": {
+  "text": 0,
+  "image": 0
+ },
+ "sections": [
+  {"i":0,"region":"header","y":0,"h":139,"background":"none","paddingTop":30,"paddingBottom":30,"selectorHint":"header.header","firstText":""},
+  {"i":1,"region":"main","y":159,"h":852,"background":"none","paddingTop":0,"paddingBottom":0,"selectorHint":"div.hp--banner-module","firstText":"We Get You Working"},
+  {"i":2,"region":"main","y":1011,"h":819,"background":"none","paddingTop":60,"paddingBottom":60,"selectorHint":"div.hp--statistics-module","firstText":"Adding over 400 healthcare professionals to the workforce e…"},
+  {"i":3,"region":"main","y":1830,"h":1520,"background":"rgb(25, 41, 88)","paddingTop":60,"paddingBottom":170,"selectorHint":"div.hp--link-banner-module","firstText":"In the Spotlight at Michener"},
+  {"i":4,"region":"main","y":3246,"h":285,"background":"none","paddingTop":0,"paddingBottom":0,"selectorHint":"div.hp--testimonial-module","firstText":"“My background coming from Michener is very well trusted. I…"},
+  {"i":5,"region":"main","y":3531,"h":1638,"background":"none","paddingTop":60,"paddingBottom":60,"selectorHint":"div.hp--an-module","firstText":"Announcements & News"},
+  {"i":6,"region":"footer","y":5169,"h":889,"background":"rgb(25, 41, 88)","paddingTop":60,"paddingBottom":40,"selectorHint":"footer.footer","firstText":"MyMichener"}
+ ],
+ "nodes": [
+  {"section":0,"region":"header","kind":"image","tag":"img","role":"link","text":"UHN Michener Institute of Education logo","x":50,"y":50,"w":175,"h":34,"fit":"fill","shape":{"pos":"50% 50%"},"natural":[359,69],"src":"https://michener.ca/wp-content/uploads/2025/07/michener-logo-dark-768x148.png","href":"https://michener.ca"},
+  {"section":1,"region":"main","kind":"text","tag":"h2","role":"h2","text":"We Get You Working","x":40,"y":159,"w":280,"h":84,"fontFamily":"Inter","fontSize":38,"lineHeight":41.8,"fontWeight":"700","letterSpacing":-0.76,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":2},
+  {"section":1,"region":"main","kind":"text","tag":"p","role":null,"text":"Get hands-on training and real-world experience through Canada's only post-seco…","x":40,"y":272,"w":260,"h":168,"fontFamily":"Inter","fontSize":16,"lineHeight":24,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":7},
+  {"section":1,"region":"main","kind":"image","tag":"img","role":null,"text":"Three people in lab coats operate medical equipment, observed through the openi…","x":0,"y":361,"w":540,"h":660,"fit":"cover","shape":{"pos":"50% 50%"},"natural":[359,240],"src":"https://michener.ca/wp-content/uploads/2025/09/HomePage_02-768x514.jpg"},
+  {"section":1,"region":"main","kind":"control","tag":"a","role":"link","text":"Explore Full-Time and Part-Time Programs","x":0,"y":730,"w":320,"h":153,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"600","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":3,"href":"/programs-courses?_sft_audience=ftpt"},
+  {"section":1,"region":"main","kind":"control","tag":"a","role":"link","text":"Explore Continuing Education","x":0,"y":882,"w":320,"h":129,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"600","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":2,"href":"/programs-courses?_sft_audience=ce"},
+  {"section":2,"region":"main","kind":"image","tag":"img","role":null,"text":"Icon of a simple graduation cap with a tassel.","x":60,"y":1157,"w":25,"h":25,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[128,78],"src":"https://michener.ca/wp-content/uploads/2025/07/icon-graduation.png"},
+  {"section":2,"region":"main","kind":"text","tag":"p","role":null,"text":"Adding over 400 healthcare professionals to the workforce each year","x":125,"y":1121,"w":195,"h":97,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(25, 41, 88)","lines":4},
+  {"section":2,"region":"main","kind":"image","tag":"img","role":null,"text":"Icon of a hospital building with a cross sign on the roof and two flags on top.","x":60,"y":1304,"w":25,"h":25,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[106,88],"src":"https://michener.ca/wp-content/uploads/2025/07/icon-building.png"},
+  {"section":2,"region":"main","kind":"text","tag":"p","role":null,"text":"Unmatched hands‑on learning with 175+ clinical placements across Ontario","x":125,"y":1268,"w":195,"h":97,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(25, 41, 88)","lines":4},
+  {"section":2,"region":"main","kind":"image","tag":"img","role":null,"text":"","x":60,"y":1439,"w":25,"h":25,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[359,254],"src":"https://michener.ca/wp-content/uploads/2026/04/simulation_01.png"},
+  {"section":2,"region":"main","kind":"text","tag":"p","role":null,"text":"Immersive simulation labs prepare students for real‑world practice","x":125,"y":1415,"w":195,"h":73,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(25, 41, 88)","lines":3},
+  {"section":2,"region":"main","kind":"image","tag":"img","role":null,"text":"","x":60,"y":1574,"w":25,"h":25,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[360,293],"src":"https://michener.ca/wp-content/uploads/2026/04/CE_01.png"},
+  {"section":2,"region":"main","kind":"text","tag":"p","role":null,"text":"150+ expert‑led continuing education courses for working health professionals","x":125,"y":1538,"w":195,"h":97,"fontFamily":"Inter","fontSize":18,"lineHeight":24.3,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(25, 41, 88)","lines":4},
+  {"section":2,"region":"main","kind":"control","tag":"a","role":"link","text":"Learn More About Michener","x":40,"y":1675,"w":280,"h":95,"fontFamily":"Inter","fontSize":16,"lineHeight":21.6,"fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":2,"href":"https://michener.ca/about-michener/our-story/"},
+  {"section":3,"region":"main","kind":"text","tag":"h3","role":"h3","text":"In the Spotlight at Michener","x":40,"y":1890,"w":280,"h":70,"fontFamily":"Inter","fontSize":28,"lineHeight":35,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":2},
+  {"section":3,"region":"main","kind":"text","tag":"h4","role":"h4","text":"Applications Now Open for September 2027","x":70,"y":2020,"w":220,"h":81,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":3},
+  {"section":3,"region":"main","kind":"text","tag":"p","role":null,"text":"Get the job-ready skills and experience you need to start your healthcare caree…","x":70,"y":2121,"w":220,"h":86,"fontFamily":"Inter","fontSize":16,"lineHeight":21.6,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":4},
+  {"section":3,"region":"main","kind":"image","tag":"svg","role":null,"text":"","x":-20,"y":2268,"w":340,"h":151,"fit":"fill","shape":{"pos":"50% 50%","r":"25px","by":[280,121]}},
+  {"section":3,"region":"main","kind":"text","tag":"h4","role":"h4","text":"Study Chiropody to Become a Foot Care Specialist","x":70,"y":2566,"w":220,"h":81,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":3},
+  {"section":3,"region":"main","kind":"text","tag":"p","role":null,"text":"Learn hands-on care and help improve patient mobility, comfort and quality of l…","x":70,"y":2667,"w":220,"h":86,"fontFamily":"Inter","fontSize":16,"lineHeight":21.6,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":4},
+  {"section":3,"region":"main","kind":"image","tag":"svg","role":null,"text":"","x":40,"y":2418,"w":280,"h":108,"fit":"fill","shape":{"pos":"50% 50%","r":"25px","by":[280,108]}},
+  {"section":3,"region":"main","kind":"text","tag":"h4","role":"h4","text":"2025/2026 Year in Review","x":70,"y":2843,"w":220,"h":54,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":2},
+  {"section":3,"region":"main","kind":"text","tag":"p","role":null,"text":"Explore Michener’s 2025 achievements in education, growth, innovation and stude…","x":70,"y":2917,"w":220,"h":86,"fontFamily":"Inter","fontSize":16,"lineHeight":21.6,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":4},
+  {"section":3,"region":"main","kind":"image","tag":"svg","role":null,"text":"","x":80,"y":3044,"w":260,"h":137,"fit":"fill","shape":{"pos":"50% 50%","r":"25px","by":[280,137]}},
+  {"section":4,"region":"main","kind":"text","tag":"p","role":null,"text":"“My background coming from Michener is very well trusted. I've been given a lot…","x":0,"y":3246,"w":300,"h":235,"fontFamily":"Inter","fontSize":18,"lineHeight":27,"fontWeight":"300","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":5},
+  {"section":4,"region":"main","kind":"text","tag":"p","role":null,"text":"Elena L., Ultrasound Alumna","x":60,"y":3431,"w":280,"h":100,"fontFamily":"Inter","fontSize":16,"lineHeight":20,"fontWeight":"600","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(255, 255, 255)","lines":2},
+  {"section":5,"region":"main","kind":"text","tag":"h3","role":"h3","text":"Announcements & News","x":40,"y":3591,"w":230,"h":70,"fontFamily":"Inter","fontSize":28,"lineHeight":35,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(25, 41, 88)","lines":2},
+  {"section":5,"region":"main","kind":"image","tag":"img","role":null,"text":"People interact and network at a career fair, some standing by a LifeLabs recru…","x":70,"y":3691,"w":290,"h":175,"fit":"cover","shape":{"pos":"50% 50%","r":"50px 0px 0px","by":[290,432]},"natural":[359,124],"src":"https://michener.ca/wp-content/uploads/2025/10/CareerFair-768x266.jpg"},
+  {"section":5,"region":"main","kind":"text","tag":"span","role":null,"text":"Oct 8, 2026","x":100,"y":3911,"w":230,"h":21,"fontFamily":"Inter","fontSize":14,"lineHeight":21,"fontWeight":"700","letterSpacing":0,"textTransform":"uppercase","textAlign":"start","color":"rgb(0, 0, 0)","lines":1},
+  {"section":5,"region":"main","kind":"text","tag":"h3","role":"h3","text":"Michener Career Fair Fall 2026","x":100,"y":3942,"w":230,"h":54,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":2},
+  {"section":5,"region":"main","kind":"text","tag":"p","role":null,"text":"Connect with employers at Michener Career Fair November 2026 in Toronto. Join u…","x":100,"y":4006,"w":230,"h":72,"fontFamily":"Inter","fontSize":16,"lineHeight":24,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":6},
+  {"section":5,"region":"main","kind":"image","tag":"img","role":null,"text":"A person wearing headphones takes notes in a notebook while watching a video on…","x":70,"y":4123,"w":290,"h":175,"fit":"cover","shape":{"pos":"50% 50%"},"natural":[359,240],"src":"https://michener.ca/wp-content/uploads/2025/10/pexels-pavel-danilyuk-7120911-768x513.jpeg"},
+  {"section":5,"region":"main","kind":"text","tag":"span","role":null,"text":"Oct 5, 2026","x":100,"y":4343,"w":230,"h":21,"fontFamily":"Inter","fontSize":14,"lineHeight":21,"fontWeight":"700","letterSpacing":0,"textTransform":"uppercase","textAlign":"start","color":"rgb(0, 0, 0)","lines":1},
+  {"section":5,"region":"main","kind":"text","tag":"h3","role":"h3","text":"Information Sessions 2027 – 28","x":100,"y":4374,"w":230,"h":54,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":2},
+  {"section":5,"region":"main","kind":"text","tag":"p","role":null,"text":"Online information sessions on programs, student services, admission requiremen…","x":100,"y":4438,"w":230,"h":72,"fontFamily":"Inter","fontSize":16,"lineHeight":24,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":4},
+  {"section":5,"region":"main","kind":"image","tag":"img","role":null,"text":"","x":70,"y":4555,"w":290,"h":175,"fit":"cover","shape":{"pos":"50% 50%"},"natural":[359,359],"src":"https://michener.ca/wp-content/uploads/2026/09/sanja_beca_c-768x768.jpg"},
+  {"section":5,"region":"main","kind":"text","tag":"span","role":null,"text":"Sep 28, 2026","x":100,"y":4775,"w":230,"h":21,"fontFamily":"Inter","fontSize":14,"lineHeight":21,"fontWeight":"700","letterSpacing":0,"textTransform":"uppercase","textAlign":"start","color":"rgb(0, 0, 0)","lines":1},
+  {"section":5,"region":"main","kind":"text","tag":"h3","role":"h3","text":"Dr. Sanja Beca appointed Vice Principal, Academic","x":100,"y":4806,"w":230,"h":81,"fontFamily":"Inter","fontSize":20,"lineHeight":27,"fontWeight":"700","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":3},
+  {"section":5,"region":"main","kind":"text","tag":"p","role":null,"text":"Dr. Sanja Beca will be joining The Michener Institute of Education at UHN as it…","x":100,"y":4897,"w":230,"h":72,"fontFamily":"Inter","fontSize":16,"lineHeight":24,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":5},
+  {"section":5,"region":"main","kind":"control","tag":"a","role":"link","text":"Read all Announcements & News","x":40,"y":5014,"w":300,"h":95,"fontFamily":"Inter","fontSize":16,"lineHeight":21.6,"fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"start","color":"rgb(0, 0, 0)","lines":2,"href":"https://michener.ca/about-michener/announcements-news"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"MyMichener","x":84,"y":5229,"w":191,"h":50,"fontFamily":"Inter","fontSize":14,"lineHeight":14,"fontWeight":"500","letterSpacing":0.5,"textTransform":"none","textAlign":"center","color":"rgb(0, 0, 0)","lines":1,"href":"https://michener.sharepoint.com/sites/MyMichener"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"Self-Service","x":84,"y":5299,"w":191,"h":50,"fontFamily":"Inter","fontSize":14,"lineHeight":14,"fontWeight":"500","letterSpacing":0.5,"textTransform":"none","textAlign":"center","color":"rgb(0, 0, 0)","lines":1,"href":"https://students.michener.ca/PowerCampusSelfService/Home/LogIn?ReturnUrl=%2FPowerCampusSelfService%2FHome"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"MichBrite","x":95,"y":5369,"w":170,"h":50,"fontFamily":"Inter","fontSize":14,"lineHeight":14,"fontWeight":"500","letterSpacing":0.5,"textTransform":"none","textAlign":"center","color":"rgb(0, 0, 0)","lines":1,"href":"https://michbrite.michener.ca/d2l/login"},
+  {"section":6,"region":"footer","kind":"text","tag":"p","role":null,"text":"Connect with us:","x":40,"y":5459,"w":280,"h":28,"fontFamily":"Inter","fontSize":24,"lineHeight":27.6,"fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"center","color":"rgb(255, 255, 255)","lines":1},
+  {"section":6,"region":"footer","kind":"image","tag":"svg","role":"link","text":"","x":70,"y":5506,"w":20,"h":20,"fit":"fill","shape":{"pos":"50% 50%"},"href":"https://www.facebook.com/TheMichenerInstitute"},
+  {"section":6,"region":"footer","kind":"image","tag":"svg","role":"link","text":"","x":120,"y":5506,"w":20,"h":20,"fit":"fill","shape":{"pos":"50% 50%"},"href":"https://www.instagram.com/themichenerinstitute/?hl=en"},
+  {"section":6,"region":"footer","kind":"image","tag":"svg","role":"link","text":"","x":170,"y":5506,"w":20,"h":20,"fit":"fill","shape":{"pos":"50% 50%"},"href":"https://x.com/MichenerInst"},
+  {"section":6,"region":"footer","kind":"image","tag":"svg","role":"link","text":"","x":220,"y":5506,"w":20,"h":20,"fit":"fill","shape":{"pos":"50% 50%"},"href":"https://ca.linkedin.com/school/themichenerinstitute/"},
+  {"section":6,"region":"footer","kind":"image","tag":"svg","role":"link","text":"","x":270,"y":5506,"w":20,"h":20,"fit":"fill","shape":{"pos":"50% 50%"},"href":"https://www.youtube.com/@TheMichenerInstitute"},
+  {"section":6,"region":"footer","kind":"image","tag":"img","role":"link","text":"UHN Michener Institute of Education logo","x":65,"y":5610,"w":245,"h":46,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[245,46],"src":"https://michener.ca/wp-content/uploads/2025/07/michener-logo-light-300x57.png","href":"https://michener.ca"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"Student Crisis Support","x":104,"y":5707,"w":151,"h":17,"fontFamily":"Inter","fontSize":14,"lineHeight":"normal","fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"center","color":"rgb(255, 255, 255)","lines":1,"href":"https://michener.ca/student-crisis-support/"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"Accessibility","x":137,"y":5740,"w":85,"h":17,"fontFamily":"Inter","fontSize":14,"lineHeight":"normal","fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"center","color":"rgb(255, 255, 255)","lines":1,"href":"https://michener.ca/accessibility/"},
+  {"section":6,"region":"footer","kind":"control","tag":"a","role":"link","text":"Privacy & Terms of Use","x":102,"y":5774,"w":156,"h":17,"fontFamily":"Inter","fontSize":14,"lineHeight":"normal","fontWeight":"500","letterSpacing":0,"textTransform":"none","textAlign":"center","color":"rgb(255, 255, 255)","lines":1,"href":"https://michener.ca/privacy-terms-of-use/"},
+  {"section":6,"region":"footer","kind":"image","tag":"img","role":"link","text":"The Ontario logo with text stating \"Funded by the Ministry of Health\"","x":90,"y":5841,"w":180,"h":67,"fit":"contain","shape":{"pos":"50% 50%"},"natural":[180,67],"src":"https://michener.ca/wp-content/uploads/2025/09/ontario-logo-full-300x112.png","href":"https://www.ontario.ca/page/ministry-health"},
+  {"section":6,"region":"footer","kind":"text","tag":"p","role":null,"text":"© 2026 Copyright The Michener Institute of Education at UHN. All Rights Reserve…","x":40,"y":5978,"w":280,"h":39,"fontFamily":"Inter","fontSize":14,"lineHeight":19.6,"fontWeight":"400","letterSpacing":0,"textTransform":"none","textAlign":"center","color":"rgb(255, 255, 255)","lines":2}
+ ]
+}

@@ -1,0 +1,1069 @@
+{
+  "url": "http://localhost:8791/index-proposed.html",
+  "width": 1440,
+  "headerTimeline": [
+    {
+      "y": 0,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 0,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 1200,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2400,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2109,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 609,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 2400,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 1200,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 800,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 500,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 300,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 200,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 150,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 120,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 90,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 60,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 30,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    },
+    {
+      "y": 0,
+      "cls": "site-header",
+      "position": "relative",
+      "height": "125px",
+      "transform": "none",
+      "transition": "all",
+      "mainPadTop": "0px",
+      "bodyPadTop": "0px",
+      "headerCount": 1
+    }
+  ],
+  "widgetSamples": [],
+  "hoverSamples": [
+    {
+      "sel": ".hero__cta",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.hero__cta-icon",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(228, 228, 228, 0.25)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.hero__cta-icon",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(228, 228, 228, 0.25)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      }
+    },
+    {
+      "sel": ".stats__more",
+      "changed": [
+        "span.arrow-link__icon.background"
+      ],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow-link__icon",
+            "transform": "none",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(25, 41, 88, 0.1)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": [
+          {
+            "el": "span.arrow-link__icon",
+            "transform": "none",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(37, 92, 170)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "sel": ".spotlight-card__link",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".news-card__link",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(37, 92, 170)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".pill-link",
+      "changed": [
+        "self.color",
+        "self.background"
+      ],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".primary-nav__item > a",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(25, 41, 88)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(25, 41, 88)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".primary-nav__item--parent",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": [
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(25, 41, 88)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": [
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(25, 41, 88)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "0.3s ease-in-out"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          },
+          {
+            "el": "a.",
+            "transform": "none",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "opacity": "1",
+            "transition": "all"
+          }
+        ]
+      }
+    },
+    {
+      "sel": ".site-search__open",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "all"
+        },
+        "subs": []
+      }
+    },
+    {
+      "sel": ".site-footer__top-btn",
+      "changed": [],
+      "before": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      },
+      "after": {
+        "self": {
+          "transform": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "opacity": "1",
+          "transition": "0.3s ease-in-out"
+        },
+        "subs": []
+      }
+    }
+  ],
+  "media": {
+    "videos": [],
+    "idleClassMutations": [],
+    "idleClassMutationCount": 0
+  },
+  "events": {
+    "animations": [
+      {
+        "name": "fadeIn",
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "txt": "Adding over 400 healthcare professionals to the wo",
+        "y": 230
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "txt": "Unmatched hands‑on learning with 175+ clinical pla",
+        "y": 230
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "txt": "Immersive simulation labs prepare students for rea",
+        "y": 230
+      },
+      {
+        "name": "fadeIn",
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "txt": "150+ expert‑led continuing education courses for w",
+        "y": 230
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > main.home-main > section.spotlight > div.spotlight__cards.animate__animated.animate__fadeIn",
+        "txt": "go to the Applications Now Open for September 2027",
+        "y": 758
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > main.home-main > section.spotlight > h3.spotlight__title.animate__animated.animate__fadeIn",
+        "txt": "In the Spotlight at Michener",
+        "y": 769
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > main.home-main > section.testimonial > figure.testimonial__box.animate__animated.animate__fadeIn",
+        "txt": "“My background coming from Michener is very well t",
+        "y": 1569
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > main.home-main > section.news > h3.news__title.animate__animated.animate__fadeIn",
+        "txt": "Announcements & News",
+        "y": 1904
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > main.home-main > section.news > div.news__cards.animate__animated.animate__fadeIn",
+        "txt": "go to the Michener Career Fair Fall 2026 link\n    ",
+        "y": 1997
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > footer.site-footer > button.site-footer__top-btn.no-delay.animate__animated",
+        "txt": "Go back to the top of the page",
+        "y": 2704
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated",
+        "txt": "MyMichener\n        Self-Service\n        MichBrite\n",
+        "y": 2784
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__center.no-delay.animate__animated",
+        "txt": "Student Crisis Support\n          Accessibility\n   ",
+        "y": 3030
+      },
+      {
+        "name": "fadeIn",
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__bottom.no-delay.animate__animated",
+        "txt": "© 2026 Copyright The Michener Institute of Educati",
+        "y": 3145
+      }
+    ],
+    "transitions": [
+      {
+        "prop": "background-position-x",
+        "el": "body.page-home > main.home-main > section.hero > div.hero__actions > a.hero__cta",
+        "y": 269,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "main.home-main > section.hero > div.hero__actions > a.hero__cta > span.hero__cta-icon",
+        "y": 269,
+        "dur": "0s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "body.page-home > main.home-main > section.hero > div.hero__actions > a.hero__cta",
+        "y": 269,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "main.home-main > section.hero > div.hero__actions > a.hero__cta > span.hero__cta-icon",
+        "y": 269,
+        "dur": "0s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.page-home > main.home-main > section.stats > a.arrow-link.stats__more > span.arrow-link__icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.page-home > main.home-main > section.stats > a.arrow-link.stats__more > span.arrow-link__icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "html > body.page-home > main.home-main > section.stats > a.arrow-link.stats__more",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.page-home > main.home-main > section.stats > a.arrow-link.stats__more > span.arrow-link__icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.page-home > main.home-main > section.stats > a.arrow-link.stats__more > span.arrow-link__icon",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "html > body.page-home > main.home-main > section.stats > a.arrow-link.stats__more",
+        "y": 642,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "section.spotlight > div.spotlight__cards.animate__animated.animate__fadeIn > article.spotlight-card.spotlight-card--1 > div.spotlight-card__body > span.spotlight-card__arrow",
+        "y": 1487,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.spotlight__cards.animate__animated.animate__fadeIn > article.spotlight-card.spotlight-card--1 > div.spotlight-card__body > div.spotlight-card__text > h4.spotlight-card__title",
+        "y": 1487,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "section.spotlight > div.spotlight__cards.animate__animated.animate__fadeIn > article.spotlight-card.spotlight-card--1 > div.spotlight-card__body > span.spotlight-card__arrow",
+        "y": 1493,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.spotlight__cards.animate__animated.animate__fadeIn > article.spotlight-card.spotlight-card--1 > div.spotlight-card__body > div.spotlight-card__text > h4.spotlight-card__title",
+        "y": 1493,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "section.news > div.news__cards.animate__animated.animate__fadeIn > article.news-card > div.news-card__media > img",
+        "y": 2631,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "main.home-main > section.news > div.news__cards.animate__animated.animate__fadeIn > article.news-card > div.news-card__body",
+        "y": 2631,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "section.news > div.news__cards.animate__animated.animate__fadeIn > article.news-card > div.news-card__media > img",
+        "y": 2666,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-position-x",
+        "el": "main.home-main > section.news > div.news__cards.animate__animated.animate__fadeIn > article.news-card > div.news-card__body",
+        "y": 2666,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "background-color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "transform",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "color",
+        "el": "body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated > div.site-footer__portals > a.pill-link",
+        "y": 3209,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "font-weight",
+        "el": "div.site-header__menus > nav.primary-nav > ul.primary-nav__list > li.primary-nav__item.primary-nav__item--parent > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.site-header__menus > nav.primary-nav > ul.primary-nav__list > li.primary-nav__item.primary-nav__item--parent > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "font-weight",
+        "el": "div.site-header__menus > nav.primary-nav > ul.primary-nav__list > li.primary-nav__item.primary-nav__item--parent > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "text-decoration-color",
+        "el": "div.site-header__menus > nav.primary-nav > ul.primary-nav__list > li.primary-nav__item.primary-nav__item--parent > a",
+        "y": 0,
+        "dur": "0.3s"
+      },
+      {
+        "prop": "right",
+        "el": "div.site-header__menus > div.utility-bar > div.site-search > button.site-search__open > span.site-search__corner",
+        "y": 0,
+        "dur": "0s"
+      },
+      {
+        "prop": "right",
+        "el": "div.site-header__menus > div.utility-bar > div.site-search > button.site-search__open > span.site-search__corner",
+        "y": 0,
+        "dur": "0s"
+      }
+    ],
+    "classMutations": [
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "body.page-home > main.home-main > section.stats > div.stats__list > div.stat.animate__animated.animate__fadeIn",
+        "y": 82
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.spotlight > div.spotlight__cards.animate__animated.animate__fadeIn",
+        "y": 630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.spotlight > div.spotlight__cards.animate__animated.animate__fadeIn",
+        "y": 630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.spotlight > h3.spotlight__title.animate__animated.animate__fadeIn",
+        "y": 674
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.spotlight > h3.spotlight__title.animate__animated.animate__fadeIn",
+        "y": 674
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.testimonial > figure.testimonial__box.animate__animated.animate__fadeIn",
+        "y": 1527
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.testimonial > figure.testimonial__box.animate__animated.animate__fadeIn",
+        "y": 1527
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.news > h3.news__title.animate__animated.animate__fadeIn",
+        "y": 1830
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.news > h3.news__title.animate__animated.animate__fadeIn",
+        "y": 1830
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.news > div.news__cards.animate__animated.animate__fadeIn",
+        "y": 1958
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > main.home-main > section.news > div.news__cards.animate__animated.animate__fadeIn",
+        "y": 1958
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > button.site-footer__top-btn.no-delay.animate__animated",
+        "y": 2630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > button.site-footer__top-btn.no-delay.animate__animated",
+        "y": 2630
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated",
+        "y": 2769
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__top.no-delay.animate__animated",
+        "y": 2769
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__center.no-delay.animate__animated",
+        "y": 2882
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__center.no-delay.animate__animated",
+        "y": 2882
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__bottom.no-delay.animate__animated",
+        "y": 3104
+      },
+      {
+        "added": [
+          "animate__animated",
+          "animate__fadeIn"
+        ],
+        "el": "html > body.page-home > footer.site-footer > div.site-footer__bottom.no-delay.animate__animated",
+        "y": 3104
+      }
+    ]
+  }
+}

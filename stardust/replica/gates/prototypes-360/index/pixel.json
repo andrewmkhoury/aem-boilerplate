@@ -1,0 +1,271 @@
+{
+  "a": "stardust/replica/gates/prototypes-360/index/origin.png",
+  "b": "stardust/replica/gates/prototypes-360/index/eds.png",
+  "compared": {
+    "width": 360,
+    "height": 6057,
+    "mode": "overlap"
+  },
+  "heightDelta": -1,
+  "differingPixels": 20079,
+  "pct": 0.92,
+  "threshold": 10,
+  "pass": true,
+  "diff": "stardust/replica/gates/prototypes-360/index/diff.png",
+  "masks": [],
+  "maskedRows": 0,
+  "textPct": null,
+  "textBoxes": null,
+  "textPixels": null,
+  "bands": [
+    {
+      "y0": 0,
+      "y1": 500,
+      "pct": 0.1
+    },
+    {
+      "y0": 500,
+      "y1": 1000,
+      "pct": 0.2
+    },
+    {
+      "y0": 1000,
+      "y1": 1500,
+      "pct": 0.2
+    },
+    {
+      "y0": 1500,
+      "y1": 2000,
+      "pct": 0
+    },
+    {
+      "y0": 2000,
+      "y1": 2500,
+      "pct": 0
+    },
+    {
+      "y0": 2500,
+      "y1": 3000,
+      "pct": 0.2
+    },
+    {
+      "y0": 3000,
+      "y1": 3500,
+      "pct": 2.7
+    },
+    {
+      "y0": 3500,
+      "y1": 4000,
+      "pct": 2.8
+    },
+    {
+      "y0": 4000,
+      "y1": 4500,
+      "pct": 1.7
+    },
+    {
+      "y0": 4500,
+      "y1": 5000,
+      "pct": 1.5
+    },
+    {
+      "y0": 5000,
+      "y1": 5500,
+      "pct": 1.4
+    },
+    {
+      "y0": 5500,
+      "y1": 6000,
+      "pct": 0.3
+    },
+    {
+      "y0": 6000,
+      "y1": 6057,
+      "pct": 0
+    }
+  ],
+  "verdict": "aligned",
+  "aligned": {
+    "used": true,
+    "pct": 0.28,
+    "differingPixels": 6176,
+    "compared": {
+      "width": 360,
+      "height": 6060,
+      "mode": "aligned"
+    },
+    "steps": [
+      {
+        "y": 3022,
+        "shift": -1,
+        "cumulative": -1
+      },
+      {
+        "y": 4123,
+        "shift": 1,
+        "cumulative": 0
+      },
+      {
+        "y": 4346,
+        "shift": -1,
+        "cumulative": -1
+      },
+      {
+        "y": 5506,
+        "shift": 1,
+        "cumulative": 0
+      },
+      {
+        "y": 6057,
+        "shift": 1,
+        "cumulative": 1
+      }
+    ],
+    "maxOffset": 1,
+    "totalShift": 5,
+    "insertedRows": 3,
+    "deletedRows": 2,
+    "bands": [
+      {
+        "y0": 0,
+        "y1": 500,
+        "pct": 0.1,
+        "unaligned": 0.1
+      },
+      {
+        "y0": 500,
+        "y1": 1000,
+        "pct": 0.2,
+        "unaligned": 0.2
+      },
+      {
+        "y0": 1000,
+        "y1": 1500,
+        "pct": 0.2,
+        "unaligned": 0.2
+      },
+      {
+        "y0": 1500,
+        "y1": 2000,
+        "pct": 0,
+        "unaligned": 0
+      },
+      {
+        "y0": 2000,
+        "y1": 2500,
+        "pct": 0,
+        "unaligned": 0
+      },
+      {
+        "y0": 2500,
+        "y1": 3000,
+        "pct": 0.2,
+        "unaligned": 0.2
+      },
+      {
+        "y0": 3000,
+        "y1": 3500,
+        "pct": 0.2,
+        "unaligned": 2.7
+      },
+      {
+        "y0": 3500,
+        "y1": 4000,
+        "pct": 0,
+        "unaligned": 2.8
+      },
+      {
+        "y0": 4000,
+        "y1": 4500,
+        "pct": 0.4,
+        "unaligned": 1.7
+      },
+      {
+        "y0": 4500,
+        "y1": 5000,
+        "pct": 0.9,
+        "unaligned": 1.5
+      },
+      {
+        "y0": 5000,
+        "y1": 5500,
+        "pct": 0.4,
+        "unaligned": 1.4
+      },
+      {
+        "y0": 5500,
+        "y1": 6000,
+        "pct": 0.5,
+        "unaligned": 0.3
+      },
+      {
+        "y0": 6000,
+        "y1": 6057,
+        "pct": 1.7,
+        "unaligned": 0
+      }
+    ],
+    "diff": "stardust/replica/gates/prototypes-360/index/diff-aligned.png",
+    "reason": null
+  },
+  "offsets": {
+    "bound": 8,
+    "totalShift": 5,
+    "pass": true
+  },
+  "reason": null,
+  "capturesDropped": {
+    "masks": [],
+    "edsUrl": "http://localhost:8791/index-proposed.html",
+    "key": {
+      "v": 3,
+      "build": "http://localhost:8791/index-proposed.html",
+      "source": "https://michener.ca/",
+      "masks": "74234e98afe7498f",
+      "presence": "74234e98afe7498f",
+      "clipAllow": "74234e98afe7498f",
+      "override": "74234e98afe7498f",
+      "units": "4f53cda18c2baa0c",
+      "options": "f8db89973f508ac3",
+      "reference": "ef2b356271b0522b",
+      "archetype": "4e8d382e2b22520c",
+      "captures": "153edceb84f2f7aa",
+      "instruments": "d2a04275ebc8a03a",
+      "prototype": "457f90de893901f7",
+      "page content": "68a25d562bd77be0"
+    },
+    "probes": {
+      "clip": {
+        "counts": {
+          "textClipped": 0,
+          "textHidden": 0,
+          "controlHidden": 0,
+          "controlClipped": 0,
+          "clamped": 3,
+          "collapsed": 0,
+          "scrollHidden": 0,
+          "horizontal": 0,
+          "offPage": 0,
+          "textNodes": 45,
+          "controls": 27,
+          "total": 0
+        },
+        "groups": [
+          {
+            "kind": "TEXT CLAMPED",
+            "advisory": true,
+            "n": 3,
+            "clipper": "p.news-card__text",
+            "path": "div.news__cards.animate__animated > article.news-card > div.news-card__body > p.news-card__text",
+            "text": "connect with employers at michener career fair november 2026",
+            "cutMin": null,
+            "cutMax": null
+          }
+        ],
+        "source": "clip-probe",
+        "tier": "chrome"
+      }
+    },
+    "at": "2026-11-30T17:38:07.459Z"
+  }
+}

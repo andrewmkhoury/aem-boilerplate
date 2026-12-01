@@ -1,0 +1,138 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:rollout/optimize",
+    "writtenAt": "2026-11-30T18:37:34.511Z",
+    "stardustVersion": "0.0.0"
+  },
+  "runs": [
+    {
+      "id": "run-1",
+      "at": "2026-11-30T18:35:50.244Z",
+      "scopePages": [
+        "index",
+        "search"
+      ],
+      "layersRun": [
+        "accessibility",
+        "seo",
+        "ai-search",
+        "cross-page"
+      ],
+      "trigger": "deliver",
+      "source": "https://main--fd1bbf1a--aemcoder.aem.live"
+    },
+    {
+      "id": "run-2",
+      "at": "2026-11-30T18:37:34.511Z",
+      "scopePages": [
+        "index",
+        "search"
+      ],
+      "layersRun": [
+        "accessibility",
+        "seo",
+        "ai-search",
+        "cross-page"
+      ],
+      "trigger": "deliver",
+      "source": "https://main--fd1bbf1a--aemcoder.aem.live"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-1a1c61b902",
+      "source": "rollout:baseline",
+      "layer": "ai-search",
+      "check": "jsonld",
+      "severity": "P2",
+      "fixability": "platform-migration",
+      "scope": {
+        "level": "page",
+        "ids": [
+          "search"
+        ]
+      },
+      "evidence": "no JSON-LD structured data",
+      "recommendedMove": "Emit page-type JSON-LD in the head (metadata-and-jsonld).",
+      "autofix": {
+        "available": true,
+        "target": "aem-eds",
+        "strategy": "eds-jsonld",
+        "kind": "manual",
+        "status": "manual",
+        "appliedBy": "autofix-aem",
+        "at": "2026-11-30T18:36:26.379Z",
+        "detail": "JSON-LD must be placed via head.html / metadata pipeline (run the marketing:schema skill for the payload)."
+      },
+      "status": "open",
+      "firstSeenRun": "run-1",
+      "resolvedBy": null
+    },
+    {
+      "id": "f-54be5a397f",
+      "source": "rollout:baseline",
+      "layer": "ai-search",
+      "check": "jsonld",
+      "severity": "P2",
+      "fixability": "platform-migration",
+      "scope": {
+        "level": "page",
+        "ids": [
+          "index"
+        ]
+      },
+      "evidence": "no JSON-LD structured data",
+      "recommendedMove": "Emit page-type JSON-LD in the head (metadata-and-jsonld).",
+      "autofix": {
+        "available": true,
+        "target": "aem-eds",
+        "strategy": "eds-jsonld",
+        "kind": "manual",
+        "status": "manual",
+        "appliedBy": "autofix-aem",
+        "at": "2026-11-30T18:36:26.379Z",
+        "detail": "JSON-LD must be placed via head.html / metadata pipeline (run the marketing:schema skill for the payload)."
+      },
+      "status": "fixed",
+      "firstSeenRun": "run-1",
+      "resolvedBy": {
+        "phase": "deploy",
+        "at": "2026-11-30T18:37:34.511Z",
+        "note": "no longer detected on delivered page"
+      }
+    },
+    {
+      "id": "f-8e6d3bae12",
+      "source": "rollout:baseline",
+      "layer": "seo",
+      "check": "meta-description",
+      "severity": "P2",
+      "fixability": "platform-migration",
+      "scope": {
+        "level": "page",
+        "ids": [
+          "search"
+        ]
+      },
+      "evidence": "no <meta name=\"description\">",
+      "recommendedMove": "Add a Description row to the metadata block (deploy #34).",
+      "autofix": {
+        "available": true,
+        "target": "aem-eds",
+        "strategy": "eds-metadata-description",
+        "kind": "content-draft",
+        "status": "applied",
+        "appliedBy": "autofix-aem",
+        "at": "2026-11-30T18:36:26.379Z",
+        "detail": "Description set (30 chars, draft)"
+      },
+      "status": "fixed",
+      "firstSeenRun": "run-1",
+      "resolvedBy": {
+        "phase": "deploy",
+        "at": "2026-11-30T18:37:34.511Z",
+        "note": "no longer detected on delivered page"
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:migrate",
+    "writtenAt": "2026-11-30T17:38:48Z",
+    "stardustVersion": "0.49.0"
+  },
+  "site": {
+    "originUrl": "https://michener.ca/",
+    "deployUrl": null,
+    "extractedAt": "2026-11-30T16:43:42.896Z",
+    "pageCap": 100,
+    "totalDiscovered": 1,
+    "crawled": 1
+  },
+  "direction": {
+    "resolvedAt": "2026-11-30T16:47:32.821Z",
+    "phrase": "same-design migration (replica, hands-off)",
+    "directionFile": "stardust/direction.md",
+    "iaFidelity": "verbatim"
+  },
+  "handsOff": true,
+  "flow": "replica",
+  "flowChosenAt": "2026-11-30T16:43:42.896Z",
+  "flowSource": "user-phrase",
+  "pages": [
+    {
+      "slug": "index",
+      "url": "https://michener.ca/",
+      "title": "Applied Health Sciences Education | The Michener Institute",
+      "type": "landing",
+      "status": "migrated",
+      "history": [
+        {
+          "status": "extracted",
+          "at": "2026-11-30T16:43:42.896Z"
+        },
+        {
+          "status": "directed",
+          "at": "2026-11-30T16:47:34Z"
+        },
+        {
+          "status": "prototyped",
+          "at": "2026-11-30T17:36:52Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-30T17:38:20Z",
+          "approvedBy": "hands-off"
+        },
+        {
+          "status": "migrated",
+          "at": "2026-11-30T17:38:48Z"
+        }
+      ],
+      "stale": false,
+      "staleReason": null,
+      "currentStatePath": "stardust/current/pages/index.json",
+      "prototypePath": "stardust/prototypes/index-proposed.html",
+      "migratedPath": "stardust/migrated/index.html"
+    }
+  ],
+  "migrate": {
+    "at": "2026-11-30T17:38:45Z",
+    "outputDir": "stardust/migrated/",
+    "selfContained": true,
+    "pageMap": [
+      {
+        "sourceUrl": "/",
+        "outputPath": "index.html",
+        "slug": "index",
+        "outputPathDefault": null
+      }
+    ],
+    "totalAssetsBundled": 37,
+    "bundledAssets": [
+      "favicon.png",
+      "fonts/web/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aOvG4w-.woff2",
+      "fonts/web/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aevGw.woff2",
+      "fonts/web/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aivG4w-.woff2",
+      "fonts/web/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8amvG4w-.woff2",
+      "fonts/web/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aqvG4w-.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwAT9nA2.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwQT9g.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwcT9nA2.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwgT9nA2.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwkT9nA2.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwoT9nA2.woff2",
+      "fonts/web/UcCm3FwrK3iLTcvnUwsT9nA2.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvhYwYL8g.woff2",
+      "fonts/web/UcCo3FwrK3iLTcviYwY.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvmYwYL8g.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvsYwYL8g.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvtYwYL8g.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvuYwYL8g.woff2",
+      "fonts/web/UcCo3FwrK3iLTcvvYwYL8g.woff2",
+      "fonts/web/fonts.css",
+      "index-proposed.css",
+      "index-proposed.js",
+      "media/26_YIR_Cover.png",
+      "media/AdobeStock_519169541.jpg",
+      "media/AdobeStock_857416913.jpg",
+      "media/CE_01.png",
+      "media/CareerFair-1536x531.jpg",
+      "media/HomePage_02-1536x1027.jpg",
+      "media/icon-building.png",
+      "media/icon-graduation.png",
+      "media/michener-logo-dark-1536x295.png",
+      "media/michener-logo-light-300x57.png",
+      "media/ontario-logo-full-300x112.png",
+      "media/pexels-pavel-danilyuk-7120911-1536x1026.jpeg",
+      "media/sanja_beca_c-1536x1536.jpg",
+      "media/simulation_01.png"
+    ],
+    "pages": [
+      {
+        "slug": "index",
+        "file": "stardust/migrated/index.html",
+        "assetsBundled": 37
+      }
+    ],
+    "missingAssets": [],
+    "cleanedAssets": [],
+    "lastRun": {
+      "at": "2026-11-30T17:38:45Z",
+      "rendered": [
+        "index"
+      ],
+      "unchanged": [],
+      "refused": [],
+      "passthrough": []
+    }
+  }
+}

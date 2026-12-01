@@ -1,0 +1,16 @@
+chrome-parity @ 1440px, tolerance 1px
+  live:  https://michener.ca/ (live side from cache stardust/replica/gates/index-1440/chrome-live.json, probed 2026-11-30T16:51:17.265Z — delete the file to re-probe)
+  build: https://main--fd1bbf1a--aemcoder.aem.page/
+
+■ header: ✓ parity — 13 paired of 13/13 texts, 2/2 icons
+  region live:  header.header — outermost <header>, box 0,0 1440×205; selector body > header
+  region build: header.header-wrapper — outermost <header>, box 0,0 1440×205; selector body > header
+  🟢 EXTRA        "Skip to Main Content"  build hidden text "Skip to Main Content" on <a> has no live source in any channel  — accepted: Foundation (frozen header block, C0): visually-hidden skip link is an accessibility addition of the EDS header; logged in stardust/rollout/foundation-requests.md.
+  🟢 EXTRA        "Michener"  build hidden text "Michener" on <span> has no live source in any channel  — accepted: Foundation (frozen header block, C0): the live hidden <h1>Michener</h1> is carried as a hidden span because the page document owns the single <h1> (run decision); logged in stardust/rollout/foundation-requests.md.
+
+■ footer: ✓ parity — 0 paired of 0/0 texts, 0/0 icons
+  region live:  footer.footer[role=contentinfo] — [role=contentinfo] landmark, box 0,3561 1440×548; selector body > footer
+  region build: footer.footer-wrapper — outermost <footer>, box 0,3561 1440×548; selector body > footer
+  advisory     REST STATE: 8 live / 10 build text(s) inside panels not shown at rest left out (live: opacity:0 8; build: opacity:0 10) — --strict-names counts them
+
+✓ chrome parity within tolerance, 1 advisory group(s), 2 accepted — run crop-compare (pass bar item 5) to confirm in pixels.

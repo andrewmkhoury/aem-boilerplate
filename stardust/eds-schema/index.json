@@ -1,0 +1,311 @@
+{
+ "source": "file:///workspace/fd1bbf1a/stardust/prototypes/index-proposed.html",
+ "width": 1280,
+ "profile": "eds",
+ "sections": [
+  {
+   "section": "hero",
+   "items": [
+    {
+     "role": "heading",
+     "order": 0,
+     "text": "We Get You Working"
+    },
+    {
+     "role": "body",
+     "order": 1,
+     "text": "Get hands-on training and real-world experience through Canada's only post-secondary institution devoted exclusively to applied health sciences education. At Michener, we make healthcare happen."
+    },
+    {
+     "role": "cta",
+     "order": 2,
+     "text": "Explore Full-Time and Part-Time Programs",
+     "href": "/programs-courses?_sft_audience=ftpt"
+    },
+    {
+     "role": "cta",
+     "order": 3,
+     "text": "Explore Continuing Education",
+     "href": "/programs-courses?_sft_audience=ce"
+    }
+   ],
+   "imgCount": 1,
+   "editableTexts": 2,
+   "repeats": []
+  },
+  {
+   "section": "stats",
+   "items": [
+    {
+     "role": "body",
+     "order": 0,
+     "text": "Adding to the workforce each year"
+    },
+    {
+     "role": "body",
+     "order": 1,
+     "text": "over 400 healthcare professionals"
+    },
+    {
+     "role": "body",
+     "order": 2,
+     "text": "Unmatched hands‑on learning with across Ontario"
+    },
+    {
+     "role": "body",
+     "order": 3,
+     "text": "175+ clinical placements"
+    },
+    {
+     "role": "body",
+     "order": 4,
+     "text": "prepare students for"
+    },
+    {
+     "role": "body",
+     "order": 5,
+     "text": "Immersive simulation labs"
+    },
+    {
+     "role": "body",
+     "order": 6,
+     "text": "real‑world practice"
+    },
+    {
+     "role": "body",
+     "order": 7,
+     "text": "for working health professionals"
+    },
+    {
+     "role": "body",
+     "order": 8,
+     "text": "150+ expert‑led continuing education courses"
+    },
+    {
+     "role": "cta",
+     "order": 9,
+     "text": "Learn More About Michener",
+     "href": "https://michener.ca/about-michener/our-story/"
+    }
+   ],
+   "imgCount": 4,
+   "editableTexts": 4,
+   "repeats": [
+    {
+     "unitSelector": "DIV.stat",
+     "count": 4,
+     "unit": {
+      "headings": 0,
+      "ctas": 0,
+      "imgs": 1,
+      "textRuns": 2
+     },
+     "uniform": false
+    }
+   ]
+  },
+  {
+   "section": "spotlight",
+   "items": [
+    {
+     "role": "heading",
+     "order": 0,
+     "text": "In the Spotlight at Michener"
+    },
+    {
+     "role": "cta",
+     "order": 1,
+     "text": "go to the Applications Now Open for September 2027 link",
+     "href": "https://michener.ca/programs-courses?_sft_audience=ftpt&_sft_program-type=full-time"
+    },
+    {
+     "role": "heading",
+     "order": 2,
+     "text": "Applications Now Open for September 2027"
+    },
+    {
+     "role": "body",
+     "order": 3,
+     "text": "Get the job-ready skills and experience you need to start your healthcare career. Apply today!"
+    },
+    {
+     "role": "cta",
+     "order": 4,
+     "text": "go to the Study Chiropody to Become a Foot Care Specialist link",
+     "href": "https://michener.ca/programs-courses/chiropody-program/"
+    },
+    {
+     "role": "heading",
+     "order": 5,
+     "text": "Study Chiropody to Become a Foot Care Specialist"
+    },
+    {
+     "role": "body",
+     "order": 6,
+     "text": "Learn hands-on care and help improve patient mobility, comfort and quality of life as a chiropodist."
+    },
+    {
+     "role": "cta",
+     "order": 7,
+     "text": "go to the 2025/2026 Year in Review link",
+     "href": "https://michener.ca/wp-content/uploads/2026/11/26_YIR_Final.pdf"
+    },
+    {
+     "role": "heading",
+     "order": 8,
+     "text": "2025/2026 Year in Review"
+    },
+    {
+     "role": "body",
+     "order": 9,
+     "text": "Explore Michener’s 2025 achievements in education, growth, innovation and student success."
+    }
+   ],
+   "imgCount": 0,
+   "editableTexts": 7,
+   "repeats": [
+    {
+     "unitSelector": "ARTICLE.spotlight-card",
+     "count": 3,
+     "unit": {
+      "headings": 1,
+      "ctas": 1,
+      "imgs": 0,
+      "textRuns": 3
+     },
+     "uniform": true
+    }
+   ]
+  },
+  {
+   "section": "testimonial",
+   "items": [
+    {
+     "role": "body",
+     "order": 0,
+     "text": "“My background coming from Michener is very well trusted. I've been given a lot of opportunities, so I'm very grateful for that.”"
+    },
+    {
+     "role": "body",
+     "order": 1,
+     "text": "Elena L., Ultrasound Alumna"
+    }
+   ],
+   "imgCount": 0,
+   "editableTexts": 2,
+   "repeats": []
+  },
+  {
+   "section": "news",
+   "items": [
+    {
+     "role": "heading",
+     "order": 0,
+     "text": "Announcements & News"
+    },
+    {
+     "role": "cta",
+     "order": 1,
+     "text": "go to the Michener Career Fair Fall 2026 link",
+     "href": "https://michener.ca/announcements-news/michener-career-fair-fall-2026/"
+    },
+    {
+     "role": "eyebrow",
+     "order": 2,
+     "text": "Oct 8, 2026"
+    },
+    {
+     "role": "heading",
+     "order": 3,
+     "text": "Michener Career Fair Fall 2026"
+    },
+    {
+     "role": "body",
+     "order": 4,
+     "text": "Connect with employers at Michener Career Fair November 2026 in Toronto. Join us November 10 to explore jobs, clinical sites & career opportunities."
+    },
+    {
+     "role": "cta",
+     "order": 5,
+     "text": "go to the Information Sessions 2027 – 28 link",
+     "href": "https://michener.ca/announcements-news/information-sessions-2027-28/"
+    },
+    {
+     "role": "eyebrow",
+     "order": 6,
+     "text": "Oct 5, 2026"
+    },
+    {
+     "role": "heading",
+     "order": 7,
+     "text": "Information Sessions 2027 – 28"
+    },
+    {
+     "role": "body",
+     "order": 8,
+     "text": "Online information sessions on programs, student services, admission requirements and more."
+    },
+    {
+     "role": "cta",
+     "order": 9,
+     "text": "go to the Dr. Sanja Beca appointed Vice Principal, Academic link",
+     "href": "https://michener.ca/announcements-news/dr-sanja-beca-appointed-vice-principal-academic-at-michener/"
+    },
+    {
+     "role": "eyebrow",
+     "order": 10,
+     "text": "Sep 28, 2026"
+    },
+    {
+     "role": "heading",
+     "order": 11,
+     "text": "Dr. Sanja Beca appointed Vice Principal, Academic"
+    },
+    {
+     "role": "body",
+     "order": 12,
+     "text": "Dr. Sanja Beca will be joining The Michener Institute of Education at UHN as its new Vice Principal, Academic, effective November 2, 2026."
+    },
+    {
+     "role": "cta",
+     "order": 13,
+     "text": "Read all Announcements & News",
+     "href": "https://michener.ca/about-michener/announcements-news"
+    }
+   ],
+   "imgCount": 3,
+   "editableTexts": 7,
+   "repeats": [
+    {
+     "unitSelector": "ARTICLE.news-card",
+     "count": 3,
+     "unit": {
+      "headings": 1,
+      "ctas": 1,
+      "imgs": 1,
+      "textRuns": 4
+     },
+     "uniform": true
+    }
+   ]
+  },
+  {
+   "section": "virtual-tour",
+   "items": [
+    {
+     "role": "heading",
+     "order": 0,
+     "text": "Explore Virtual Tours"
+    },
+    {
+     "role": "body",
+     "order": 1,
+     "text": "Experience an immersive exploration of our programs"
+    }
+   ],
+   "imgCount": 0,
+   "editableTexts": 2,
+   "repeats": []
+  }
+ ]
+}

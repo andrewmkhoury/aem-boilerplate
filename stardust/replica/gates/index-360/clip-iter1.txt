@@ -1,0 +1,4 @@
+clip-probe http://localhost:8791/index-proposed.html @ 360px — docH 6058, 45 text nodes, 27 controls (HTTP 200, chrome)
+  (none)
+Clipped: 0 (text clipped 0, text hidden 0, controls hidden 0, controls clipped 0; advisory: clamped 3, collapsed 0, scroll-hidden 0, horizontal 0)
+json → stardust/replica/gates/index-360/clip-iter1.json

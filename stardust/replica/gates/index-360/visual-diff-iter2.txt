@@ -1,0 +1,485 @@
+
+Visual diff @ 360px (profile "generic") — screenshots in stardust/replica/gates/index-360/vdiff-iter2/
+
+build red flags (advisory): 
+  • FLUSH-LEFT TEXT: <p> "“My background coming from M" sits at left 0px (no padding). Left-anchored text at the viewport edge — likely a dropped max-width / centering container.
+
+Full metrics JSON (compare source vs build: heading colors, eyebrow colors, image dims, full-bleed):
+{
+ "source": {
+  "viewport": 360,
+  "blankRender": false,
+  "mainHeight": 5010,
+  "textLen": 1785,
+  "images": [
+   {
+    "src": "michener-logo-dark-768x148.png",
+    "natural": "359x69",
+    "rendered": "175x34",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "HomePage_02-768x514.jpg",
+    "natural": "359x240",
+    "rendered": "540x660",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-graduation.png",
+    "natural": "128x78",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-building.png",
+    "natural": "106x88",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "simulation_01.png",
+    "natural": "359x254",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CE_01.png",
+    "natural": "360x293",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CareerFair-768x266.jpg",
+    "natural": "359x124",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "pexels-pavel-danilyuk-7120911-768x513.jpeg",
+    "natural": "359x240",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "sanja_beca_c-768x768.jpg",
+    "natural": "359x359",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "michener-logo-light.png",
+    "natural": "0x0",
+    "rendered": "245x46",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "ontario-logo-full.png",
+    "natural": "0x0",
+    "rendered": "180x67",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "adsct?bci=3&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=cbb23a82-729c-417f-98d6-aa33d67134a2&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=c6e413e0-3ecb-481a-ae5c-fad035fdacfc&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=7&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=2&tw_sale_amount=0&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=cbb23a82-729c-417f-98d6-aa33d67134a2&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=c6e413e0-3ecb-481a-ae5c-fad035fdacfc&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=7&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=2&tw_sale_amount=0&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&cv=100%261&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=d5dde1f6-195d-44ce-86b8-60766d6aefe1&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=c6e413e0-3ecb-481a-ae5c-fad035fdacfc&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=10004&tw_iframe_status=0&tw_pid_src=2&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&cv=100%261&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=d5dde1f6-195d-44ce-86b8-60766d6aefe1&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=c6e413e0-3ecb-481a-ae5c-fad035fdacfc&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=10004&tw_iframe_status=0&tw_pid_src=2&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   }
+  ],
+  "headings": [
+   {
+    "tag": "h2",
+    "text": "We Get You Working",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "38px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "In the Spotlight at Michener",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Announcements & News",
+    "color": "rgb(25, 41, 88)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Michener Career Fair Fall 2026",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Information Sessions 2027 – 28",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Dr. Sanja Beca appointed Vice Pr",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Explore Virtual Tours",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   }
+  ],
+  "eyebrows": [
+   {
+    "text": "Oct 8, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Oct 5, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Sep 28, 2026",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "flushText": [
+   {
+    "tag": "p",
+    "text": "“My background coming from M",
+    "left": 0
+   }
+  ],
+  "contentBoxes": [
+   {
+    "sel": "banner--content",
+    "width": 360,
+    "left": 0
+   },
+   {
+    "sel": "statistics--cards",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "testimonial--container",
+    "width": 340,
+    "left": 0
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   }
+  ]
+ },
+ "build": {
+  "viewport": 360,
+  "blankRender": false,
+  "mainHeight": 5010,
+  "textLen": 1785,
+  "images": [
+   {
+    "src": "michener-logo-dark-1536x295.png",
+    "natural": "1536x295",
+    "rendered": "175x34",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "HomePage_02-1536x1027.jpg",
+    "natural": "1536x1027",
+    "rendered": "540x660",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-graduation.png",
+    "natural": "128x78",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-building.png",
+    "natural": "106x88",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "simulation_01.png",
+    "natural": "754x533",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CE_01.png",
+    "natural": "608x496",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CareerFair-1536x531.jpg",
+    "natural": "1536x531",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "pexels-pavel-danilyuk-7120911-1536x1026.jpeg",
+    "natural": "1536x1026",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "sanja_beca_c-1536x1536.jpg",
+    "natural": "1536x1536",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "michener-logo-light-300x57.png",
+    "natural": "300x57",
+    "rendered": "245x47",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "ontario-logo-full-300x112.png",
+    "natural": "300x112",
+    "rendered": "180x67",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   }
+  ],
+  "headings": [
+   {
+    "tag": "h2",
+    "text": "We Get You Working",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "38px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "In the Spotlight at Michener",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Announcements & News",
+    "color": "rgb(25, 41, 88)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Michener Career Fair Fall 2026",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Information Sessions 2027 – 28",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Dr. Sanja Beca appointed Vice Pr",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Explore Virtual Tours",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   }
+  ],
+  "eyebrows": [
+   {
+    "text": "Oct 8, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Oct 5, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Sep 28, 2026",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "flushText": [
+   {
+    "tag": "p",
+    "text": "“My background coming from M",
+    "left": 0
+   }
+  ],
+  "contentBoxes": [
+   {
+    "sel": "hero__content",
+    "width": 360,
+    "left": 0
+   },
+   {
+    "sel": "stats__list",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "spotlight-card__text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "spotlight-card__text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "spotlight-card__text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "testimonial__blockquote",
+    "width": 340,
+    "left": 0
+   },
+   {
+    "sel": "news-card__body",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "news-card__body",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "news-card__body",
+    "width": 290,
+    "left": 70
+   }
+  ]
+ }
+}

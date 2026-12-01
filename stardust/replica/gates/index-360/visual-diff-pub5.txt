@@ -1,0 +1,609 @@
+[live-session] waiting to pace live navigations to michener.ca (2000 ms apart, 1 max parallel; STARDUST_LIVE_PACE_MS / STARDUST_LIVE_MAX_PARALLEL; 0 disables either) — first wait 100 ms
+
+Visual diff @ 360px (profile "generic") — screenshots in stardust/replica/gates/index-360/vdiff-pub5/
+
+build red flags (advisory): 
+  • IMAGE DID NOT LOAD: media_17b44dacd619ebc24792ddbdcf955ceb4c6736f56.png?width=750&format=png&optimize=medium rendered 260x137 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: media_1e2d08caa765ff3266d13f463d8e74f77e03cbb6b.jpg?width=750&format=jpg&optimize=medium rendered 290x175 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: media_152abcf5fcb88d5002d97fbfbc72af541c7934f83.jpg?width=750&format=jpg&optimize=medium rendered 290x175 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: media_11d05deaa481734ca0496b50455ec8e1e16e329e0.jpg?width=750&format=jpg&optimize=medium rendered 290x175 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: facebook.svg rendered 20x20 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: instagram.svg rendered 20x20 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: x.svg rendered 20x20 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: linkedin.svg rendered 20x20 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: youtube.svg rendered 20x20 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: media_1a55b80785f9ea127b40ba84b6072c01c9a0154ad.png?width=750&format=png&optimize=medium rendered 245x47 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+  • IMAGE DID NOT LOAD: media_12bcdceb5a26e41008a6b9bd3b24de14e64e2f10c.png?width=750&format=png&optimize=medium rendered 180x67 but natural 0x0. Rendered a box but natural 0×0 — the image URL failed to load; fix the src.
+
+Full metrics JSON (compare source vs build: heading colors, eyebrow colors, image dims, full-bleed):
+{
+ "source": {
+  "viewport": 360,
+  "blankRender": false,
+  "mainHeight": 5010,
+  "textLen": 1785,
+  "images": [
+   {
+    "src": "michener-logo-dark-768x148.png",
+    "natural": "359x69",
+    "rendered": "175x34",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "HomePage_02-768x514.jpg",
+    "natural": "359x240",
+    "rendered": "540x660",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-graduation.png",
+    "natural": "128x78",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "icon-building.png",
+    "natural": "106x88",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "simulation_01.png",
+    "natural": "359x254",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CE_01.png",
+    "natural": "360x293",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "CareerFair-768x266.jpg",
+    "natural": "359x124",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "pexels-pavel-danilyuk-7120911-768x513.jpeg",
+    "natural": "359x240",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "sanja_beca_c-768x768.jpg",
+    "natural": "359x359",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "michener-logo-light.png",
+    "natural": "0x0",
+    "rendered": "245x46",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "ontario-logo-full.png",
+    "natural": "0x0",
+    "rendered": "180x67",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "adsct?bci=3&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=c10d19cd-6c2e-4d53-a409-a82603f4bbdb&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=70492cba-232a-4abd-9e8b-b21513c2d257&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=11&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=2&tw_sale_amount=0&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=c10d19cd-6c2e-4d53-a409-a82603f4bbdb&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=70492cba-232a-4abd-9e8b-b21513c2d257&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=11&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=2&tw_sale_amount=0&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&cv=100%261&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=fc93869e-fe70-4432-a788-215fba739686&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=70492cba-232a-4abd-9e8b-b21513c2d257&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=10002&tw_iframe_status=0&tw_pid_src=2&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   },
+   {
+    "src": "adsct?bci=3&cv=100%261&dv=UTC%26en-US%2Cen%26Google%20Inc.%26Linux%20x86_64%26255%26360%261000%264%2624%26360%261000%260%26na%261&eci=2&event_id=fc93869e-fe70-4432-a788-215fba739686&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=70492cba-232a-4abd-9e8b-b21513c2d257&tw_document_href=https%3A%2F%2Fmichener.ca%2F&tw_engaged_ms=10002&tw_iframe_status=0&tw_pid_src=2&tw_session_count=1&tw_session_id=1796057263502-930358503&twpid=tw.1796057263501.905015152766736969&txn_id=o1c3f&type=javascript&version=2.4.12",
+    "natural": "1x1",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": 0,
+    "failedToLoad": false
+   }
+  ],
+  "headings": [
+   {
+    "tag": "h2",
+    "text": "We Get You Working",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "38px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "In the Spotlight at Michener",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Announcements & News",
+    "color": "rgb(25, 41, 88)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Michener Career Fair Fall 2026",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Information Sessions 2027 – 28",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Dr. Sanja Beca appointed Vice Pr",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "Inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Explore Virtual Tours",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "Inter",
+    "fontLoaded": true
+   }
+  ],
+  "eyebrows": [
+   {
+    "text": "Oct 8, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Oct 5, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Sep 28, 2026",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "flushText": [
+   {
+    "tag": "p",
+    "text": "“My background coming from M",
+    "left": 0
+   }
+  ],
+  "contentBoxes": [
+   {
+    "sel": "banner--content",
+    "width": 360,
+    "left": 0
+   },
+   {
+    "sel": "statistics--cards",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "card--content-inner",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "testimonial--container",
+    "width": 340,
+    "left": 0
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "card--content",
+    "width": 290,
+    "left": 70
+   }
+  ]
+ },
+ "build": {
+  "viewport": 360,
+  "blankRender": false,
+  "mainHeight": 5010,
+  "textLen": 2114,
+  "images": [
+   {
+    "src": "media_10944ce50e201863f4a10f030ad214a5491f5b2e6.png?width=750&format=webply&optimize=medium",
+    "natural": "750x144",
+    "rendered": "175x34",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "search.svg",
+    "natural": "0x0",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "search.svg",
+    "natural": "0x0",
+    "rendered": "0x0",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_12b7229bbbd09cd600cf366c3eafa9b45de1ad4f7.jpg?width=750&format=webply&optimize=medium",
+    "natural": "750x501",
+    "rendered": "540x660",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_187dfc9c1bb2fa2ca1318fd56fd882010c6633559.png?width=750&format=webply&optimize=medium",
+    "natural": "128x78",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_17049131edf1547643405b35be8c719bdc35a8fb4.png?width=750&format=webply&optimize=medium",
+    "natural": "106x88",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_1dd711f5a80cfc7ca9fc0889e71b4896087a24c01.png?width=750&format=webply&optimize=medium",
+    "natural": "750x530",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_106dd91894ac62ac13c1ef5cd2581d037698f35ac.png?width=750&format=webply&optimize=medium",
+    "natural": "608x496",
+    "rendered": "25x25",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_1db40383d0448904a45bad4803f98c90d7ea66643.jpg?width=750&format=webply&optimize=medium",
+    "natural": "750x500",
+    "rendered": "340x151",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_133588a3c61cb8e3197495aa07b425a63aadf38e2.jpg?width=750&format=webply&optimize=medium",
+    "natural": "750x563",
+    "rendered": "280x108",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": false
+   },
+   {
+    "src": "media_17b44dacd619ebc24792ddbdcf955ceb4c6736f56.png?width=750&format=png&optimize=medium",
+    "natural": "0x0",
+    "rendered": "260x137",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "media_1e2d08caa765ff3266d13f463d8e74f77e03cbb6b.jpg?width=750&format=jpg&optimize=medium",
+    "natural": "0x0",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "media_152abcf5fcb88d5002d97fbfbc72af541c7934f83.jpg?width=750&format=jpg&optimize=medium",
+    "natural": "0x0",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "media_11d05deaa481734ca0496b50455ec8e1e16e329e0.jpg?width=750&format=jpg&optimize=medium",
+    "natural": "0x0",
+    "rendered": "290x175",
+    "fit": "cover",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "facebook.svg",
+    "natural": "0x0",
+    "rendered": "20x20",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "instagram.svg",
+    "natural": "0x0",
+    "rendered": "20x20",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "x.svg",
+    "natural": "0x0",
+    "rendered": "20x20",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "linkedin.svg",
+    "natural": "0x0",
+    "rendered": "20x20",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "youtube.svg",
+    "natural": "0x0",
+    "rendered": "20x20",
+    "fit": "fill",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "media_1a55b80785f9ea127b40ba84b6072c01c9a0154ad.png?width=750&format=png&optimize=medium",
+    "natural": "0x0",
+    "rendered": "245x47",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   },
+   {
+    "src": "media_12bcdceb5a26e41008a6b9bd3b24de14e64e2f10c.png?width=750&format=png&optimize=medium",
+    "natural": "0x0",
+    "rendered": "180x67",
+    "fit": "contain",
+    "stretched": false,
+    "failedToLoad": true
+   }
+  ],
+  "headings": [
+   {
+    "tag": "h1",
+    "text": "We Get You Working",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "38px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h2",
+    "text": "In the Spotlight at Michener",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Applications Now Open for Septem",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Study Chiropody to Become a Foot",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "2025/2026 Year in Review",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h2",
+    "text": "Announcements & News",
+    "color": "rgb(25, 41, 88)",
+    "fontSize": "28px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Michener Career Fair Fall 2026",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Information Sessions 2027 – 28",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Dr. Sanja Beca appointed Vice Pr",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "20px",
+    "family": "inter",
+    "fontLoaded": true
+   },
+   {
+    "tag": "h3",
+    "text": "Explore Virtual Tours",
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "28px",
+    "family": "inter",
+    "fontLoaded": true
+   }
+  ],
+  "eyebrows": [
+   {
+    "text": "Oct 8, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Oct 5, 2026",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "text": "Sep 28, 2026",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "flushText": [],
+  "contentBoxes": [
+   {
+    "sel": "hero-content",
+    "width": 360,
+    "left": 0
+   },
+   {
+    "sel": "hero-actions",
+    "width": 320,
+    "left": 0
+   },
+   {
+    "sel": "stat-tiles-list",
+    "width": 290,
+    "left": 70
+   },
+   {
+    "sel": "stat-tiles-more",
+    "width": 280,
+    "left": 40
+   },
+   {
+    "sel": "spotlight-cards-title",
+    "width": 280,
+    "left": 40
+   },
+   {
+    "sel": "spotlight-card-link",
+    "width": 280,
+    "left": 40
+   },
+   {
+    "sel": "spotlight-card-text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "spotlight-card-link",
+    "width": 280,
+    "left": 40
+   },
+   {
+    "sel": "spotlight-card-text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "spotlight-card-link",
+    "width": 280,
+    "left": 40
+   },
+   {
+    "sel": "spotlight-card-text",
+    "width": 220,
+    "left": 70
+   },
+   {
+    "sel": "testimonial-quote-text",
+    "width": 300,
+    "left": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+  "units": {
+    "foundation": {
+      "status": "done",
+      "kind": "foundation",
+      "templates": [
+        "index"
+      ],
+      "pages": 0,
+      "blocks": 2,
+      "gates": {
+        "note": "no shell page exists before the archetype; the foundation-first pixel/crop/chrome gate runs on the archetype preview URL in unit archetype-index",
+        "nav": "/nav.plain.html 200 preview+live",
+        "footer": "/footer.plain.html 200 preview+live"
+      },
+      "startedAt": "2026-11-30T17:39:17Z",
+      "endedAt": "2026-11-30T17:52:17Z",
+      "verdict": "foundation: files 40, nav/footer live yes, lint pass, pushed dd5e240"
+    },
+    "archetype-index": {
+      "status": "done",
+      "kind": "archetype",
+      "templates": [
+        "index"
+      ],
+      "pages": 1,
+      "startedAt": "2026-11-30T17:52:27.973Z",
+      "blocks": 6,
+      "endedAt": "2026-11-30T18:20:50Z",
+      "gates": {
+        "360": {
+          "archetype": "aligned 0.31%",
+          "dh": -1,
+          "clipped": 0,
+          "contentRed": 0
+        },
+        "1440": {
+          "archetype": "0.05%",
+          "dh": 0,
+          "clipped": 0,
+          "contentRed": 0
+        },
+        "crop": "1440 header 100.00/footer 100.00; 360 header 99.43/footer 98.36",
+        "chrome": "within tolerance, 2 accepted deltas"
+      },
+      "rounds": "4 per width (1 extend decision each)",
+      "verdict": "archetype-index: pages 1/1 live, blocks 6, gate 1440 0.05% / 360 0.31%, requests 3"
+    },
+    "cluster-index": {
+      "status": "done",
+      "kind": "cluster",
+      "templates": [
+        "index"
+      ],
+      "pages": 0,
+      "blocks": 0,
+      "gates": {
+        "note": "template index has no sibling pages in scope (1/1 page is the archetype, delivered and gated in unit archetype-index); nothing to render or deploy"
+      },
+      "startedAt": "2026-11-30T18:21:44.761Z",
+      "endedAt": "2026-11-30T18:21:44.761Z",
+      "verdict": "cluster-index: pages 0/0 live (no siblings; archetype 1/1 live), blocks 0, gate 1440 0.05% / 360 0.31% (archetype), requests 0"
+    },
+    "gate-all-1440": {
+      "status": "done",
+      "kind": "final",
+      "templates": [
+        "index"
+      ],
+      "pages": 1,
+      "startedAt": "2026-11-30T18:24:28.674Z",
+      "gates": {
+        "1440": {
+          "archetype": "0.05%",
+          "dh": 0,
+          "clipped": 0,
+          "contentRed": 0
+        },
+        "prelude": "freeze check unchanged; 3 foundation requests applied once (2 applied, 1 kept accepted); archetype re-gate pub5 on preview: 1440 0.05% dh0, 360 aligned 0.31%, content 0/0, clipped 0"
+      },
+      "endedAt": "2026-11-30T18:25:28.983Z",
+      "verdict": "gate-all-1440: 1 PASS / 0 FAIL of 1 (index 0.05%, dh 0, clipped 0, content 0)"
+    },
+    "gate-all-360": {
+      "status": "done",
+      "kind": "final",
+      "templates": [
+        "index"
+      ],
+      "pages": 1,
+      "startedAt": "2026-11-30T18:25:36.721Z",
+      "endedAt": "2026-11-30T18:26:40.986Z",
+      "gates": {
+        "360": {
+          "archetype": "aligned 0.31%",
+          "dh": -1,
+          "clipped": 0,
+          "contentRed": 0
+        }
+      },
+      "verdict": "gate-all-360: 1 PASS / 0 FAIL of 1 (index aligned 0.31%, dh -1, clipped 0, content 0)"
+    },
+    "gate-all-wide": {
+      "status": "done",
+      "kind": "final",
+      "templates": [
+        "index"
+      ],
+      "pages": 1,
+      "startedAt": "2026-11-30T18:26:49.130Z",
+      "endedAt": "2026-11-30T18:29:06.825Z",
+      "verdict": "wide 2560px: 1 PASS / 0 FAIL of 1 (index 0.03%, dh 0; report, not a delivery criterion)"
+    },
+    "final": {
+      "status": "done",
+      "kind": "final",
+      "templates": [
+        "index"
+      ],
+      "pages": 1,
+      "startedAt": "2026-11-30T18:24:28.674Z",
+      "endedAt": "2026-11-30T18:29:06.825Z",
+      "gates": {
+        "360": {
+          "archetype": "aligned 0.31%",
+          "dh": -1
+        },
+        "1440": {
+          "archetype": "0.05%",
+          "dh": 0
+        },
+        "wide": "2560 0.03%"
+      },
+      "verdict": "final: freeze check clean; 3 foundation requests resolved (2 applied, 1 kept accepted); gate-all 1440 1/1, 360 1/1, wide 1/1 PASS; coverage updated from both tables"
+    }
+  }
+}

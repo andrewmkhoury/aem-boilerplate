@@ -1,0 +1,1 @@
+reference: frozen 360×6057, primed, noise floor 0.00%, no variable region; timers held: 3

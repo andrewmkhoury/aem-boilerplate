@@ -1,0 +1,85 @@
+{
+  "writtenBy": "skills/replica/scripts/reference.mjs freeze",
+  "schema": 1,
+  "capturedAt": "2026-11-30T18:28:06.126Z",
+  "url": "https://michener.ca/",
+  "width": 2560,
+  "vh": 900,
+  "height": 5210,
+  "settle": true,
+  "chunks": 6,
+  "fontsFailed": [],
+  "deadFaces": [],
+  "fixedLayers": {
+    "capture": "once",
+    "count": 0,
+    "late": 0
+  },
+  "timers": {
+    "hold": 2000,
+    "held": 3,
+    "intervals": 3,
+    "chains": 0,
+    "delays": [
+      86400000
+    ]
+  },
+  "primed": true,
+  "prime": {
+    "height": 5210,
+    "pct": 1.94,
+    "heightDelta": 0
+  },
+  "captures": 2,
+  "heights": [
+    5210,
+    5210
+  ],
+  "noiseFloor": 1.94,
+  "heightSpread": 0,
+  "outside": 0,
+  "variable": [
+    {
+      "y": 1192,
+      "h": 36,
+      "pct": 1
+    },
+    {
+      "y": 1892,
+      "h": 196,
+      "pct": 13.1
+    },
+    {
+      "y": 2692,
+      "h": 196,
+      "pct": 9
+    },
+    {
+      "y": 3592,
+      "h": 296,
+      "pct": 30.9
+    }
+  ],
+  "variableShare": 13.9,
+  "maskArg": "1192:36,1892:196,2692:196,3592:296",
+  "stable": true,
+  "reason": null,
+  "frozenAt": "2026-11-30T18:28:51.004Z",
+  "flags": {
+    "consent": null,
+    "dismiss": null,
+    "noDismiss": false,
+    "locale": "en-US",
+    "vh": null,
+    "headed": true,
+    "holdTimers": 2000
+  },
+  "thresholds": {
+    "floorMax": 1,
+    "heightMax": 8,
+    "variableMax": 50,
+    "band": 20,
+    "bandMin": 0.5,
+    "pad": 8
+  }
+}

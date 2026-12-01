@@ -1,0 +1,9 @@
+[live-session] waiting to pace live navigations to main--fd1bbf1a--aemcoder.aem.page (1000 ms apart, 2 max parallel; STARDUST_LIVE_PACE_MS / STARDUST_LIVE_MAX_PARALLEL; 0 disables either) — first wait 359 ms
+measure  https://main--fd1bbf1a--aemcoder.aem.page/
+  widths 360 · 1 selector(s) · 1 props · first match
+
+@ 360px
+  root  scrollWidth   360  viewport 360  scrollHeight   6058
+  html
+       x     0  y      0  w   360  h  6058  vis  "Skip to Main Content Michener We Get Yo…"
+      display: block

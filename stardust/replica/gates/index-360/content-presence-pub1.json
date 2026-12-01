@@ -1,0 +1,3467 @@
+{
+ "_provenance": {
+  "writtenBy": "content-presence.mjs",
+  "at": "2026-11-30T18:05:53.339Z",
+  "width": 360,
+  "variable": [],
+  "tier": "chrome"
+ },
+ "origin": {
+  "url": "https://michener.ca/",
+  "at": "2026-11-30T18:05:53.258Z",
+  "status": 200,
+  "settlePasses": 2,
+  "docH": 6057,
+  "root": "main#main",
+  "items": [
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a.skip--to-content",
+    "x": 10,
+    "y": -150,
+    "w": 186,
+    "h": 40,
+    "text": "skip to main content",
+    "href": "/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "header.header > div.header--left > a.logo--link.no-delay",
+    "x": 50,
+    "y": 50,
+    "w": 300,
+    "h": 34,
+    "text": "uhn michener institute of education logo",
+    "href": "/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.header--left > a.logo--link.no-delay > img.attachment-full.size-full",
+    "x": 50,
+    "y": 50,
+    "w": 175,
+    "h": 34,
+    "text": "uhn michener institute of education logo",
+    "file": "michener-logo-dark-768x148"
+   },
+   {
+    "kind": "button",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "header.header > div.header--right > button.mobile--menu-btn.light--focus",
+    "x": 280,
+    "y": 60,
+    "w": 50,
+    "h": 25,
+    "text": "toggle the mobile menu open and close"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--banner-module > div.banner--content > h2.banner--header.no-delay",
+    "x": 40,
+    "y": 159,
+    "w": 280,
+    "h": 84,
+    "level": 2,
+    "text": "we get you working"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--banner-module > div.banner--content > p.banner--text.no-delay",
+    "x": 40,
+    "y": 272,
+    "w": 260,
+    "h": 168,
+    "text": "Get hands-on training and real-world experience through Canada's only post-secon"
+   },
+   {
+    "kind": "image",
+    "state": "hidden",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--banner-module > div.banner--image > img.attachment-full.size-full",
+    "x": 0,
+    "y": 361,
+    "w": 540,
+    "h": 660,
+    "text": "three people in lab coats operate medical equipment, observe",
+    "file": "HomePage_02-768x514"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--banner-module > div.banner--buttons.no-delay > a#explore-programs-btn",
+    "x": 0,
+    "y": 730,
+    "w": 320,
+    "h": 153,
+    "text": "explore full-time and part-time programs",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--banner-module > div.banner--buttons.no-delay > a#explore-continuing-btn",
+    "x": 0,
+    "y": 882,
+    "w": 320,
+    "h": 129,
+    "text": "explore continuing education",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--icon > img.attachment-full.size-full",
+    "x": 60,
+    "y": 1157,
+    "w": 25,
+    "h": 25,
+    "text": "icon of a simple graduation cap with a tassel.",
+    "file": "icon-graduation"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--content > p",
+    "x": 125,
+    "y": 1121,
+    "w": 195,
+    "h": 97,
+    "text": "Adding to the workforce each year"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--icon > img.attachment-full.size-full",
+    "x": 60,
+    "y": 1304,
+    "w": 25,
+    "h": 25,
+    "text": "icon of a hospital building with a cross sign on the roof an",
+    "file": "icon-building"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--content > p",
+    "x": 125,
+    "y": 1268,
+    "w": 195,
+    "h": 97,
+    "text": "Unmatched hands‑on learning with across Ontario"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--icon > img.attachment-full.size-full",
+    "x": 60,
+    "y": 1439,
+    "w": 25,
+    "h": 25,
+    "text": "",
+    "file": "simulation_01"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--content > p",
+    "x": 125,
+    "y": 1415,
+    "w": 195,
+    "h": 73,
+    "text": "prepare students for"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--icon > img.attachment-full.size-full",
+    "x": 60,
+    "y": 1574,
+    "w": 25,
+    "h": 25,
+    "text": "",
+    "file": "CE_01"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.statistic.animate__animated > div.statistic--content > p",
+    "x": 125,
+    "y": 1538,
+    "w": 195,
+    "h": 97,
+    "text": "for working health professionals"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "main#main > div.hp--statistics-module > a#learn-more-about-michener",
+    "x": 40,
+    "y": 1675,
+    "w": 280,
+    "h": 95,
+    "text": "learn more about michener",
+    "href": "/about-michener/our-story/"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "main#main > div.hp--link-banner-module > h3.link--banner-header.animate__animated",
+    "x": 40,
+    "y": 1890,
+    "w": 280,
+    "h": 70,
+    "level": 3,
+    "text": "in the spotlight at michener"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.link--banner-cards.animate__animated > div#applications-now-open-for-september-2027 > a#applications-now-open-for-september-2027",
+    "x": 40,
+    "y": 1990,
+    "w": 280,
+    "h": 398,
+    "text": "go to the applications now open for september 2027 link",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > h4.card--header",
+    "x": 70,
+    "y": 2020,
+    "w": 220,
+    "h": 81,
+    "level": 4,
+    "text": "applications now open for september 2027"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > p.card--content",
+    "x": 70,
+    "y": 2121,
+    "w": 220,
+    "h": 86,
+    "text": "Get the job-ready skills and experience you need to start your healthcare career"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.link--banner-cards.animate__animated > div#study-chiropody-to-become-a-foot-care-specialist > a#study-chiropody-to-become-a-foot-care-specialist",
+    "x": 40,
+    "y": 2418,
+    "w": 280,
+    "h": 365,
+    "text": "go to the study chiropody to become a foot care specialist link",
+    "href": "/programs-courses/chiropody-program/"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > h4.card--header",
+    "x": 70,
+    "y": 2566,
+    "w": 220,
+    "h": 81,
+    "level": 4,
+    "text": "study chiropody to become a foot care specialist"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > p.card--content",
+    "x": 70,
+    "y": 2667,
+    "w": 220,
+    "h": 86,
+    "text": "Learn hands-on care and help improve patient mobility, comfort and quality of li"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.link--banner-cards.animate__animated > div#20252026-year-in-review > a#20252026-year-in-review",
+    "x": 40,
+    "y": 2813,
+    "w": 280,
+    "h": 367,
+    "text": "go to the 2025/2026 year in review link",
+    "href": "/wp-content/uploads/2026/11/26_YIR_Final.pdf"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > h4.card--header",
+    "x": 70,
+    "y": 2843,
+    "w": 220,
+    "h": 54,
+    "level": 4,
+    "text": "2025/2026 year in review"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.card--content-container > div.card--content-inner > p.card--content",
+    "x": 70,
+    "y": 2917,
+    "w": 220,
+    "h": 86,
+    "text": "Explore Michener’s 2025 achievements in education, growth, innovation and studen"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--testimonial-module > div.testimonial--container.animate__animated > p.testimonial--content",
+    "x": 0,
+    "y": 3246,
+    "w": 300,
+    "h": 235,
+    "text": "“My background coming from Michener is very well trusted. I've been given a lot "
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--testimonial-module > div.testimonial--container.animate__animated > p.testimonial--author",
+    "x": 60,
+    "y": 3431,
+    "w": 280,
+    "h": 100,
+    "text": "Elena L., Ultrasound Alumna"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "main#main > div.hp--an-module > h3.an--header.animate__animated",
+    "x": 40,
+    "y": 3591,
+    "w": 230,
+    "h": 70,
+    "level": 3,
+    "text": "announcements & news"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.an--cards.animate__animated > div#michener-career-fair-fall-2026 > a#michener-career-fair-fall-2026",
+    "x": 70,
+    "y": 3691,
+    "w": 290,
+    "h": 432,
+    "text": "go to the michener career fair fall 2026 link",
+    "href": "/announcements-news/michener-career-fair-fall-2026/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#michener-career-fair-fall-2026 > div.card--image > img.attachment-full.size-full",
+    "x": 70,
+    "y": 3691,
+    "w": 290,
+    "h": 175,
+    "text": "people interact and network at a career fair, some standing ",
+    "file": "CareerFair-768x266"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#michener-career-fair-fall-2026 > div.card--content > span.card--date",
+    "x": 100,
+    "y": 3911,
+    "w": 230,
+    "h": 21,
+    "text": "Oct 8, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#michener-career-fair-fall-2026 > div.card--content > h3.card--header",
+    "x": 100,
+    "y": 3942,
+    "w": 230,
+    "h": 54,
+    "level": 3,
+    "text": "michener career fair fall 2026"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#michener-career-fair-fall-2026 > div.card--content > p.card--text",
+    "x": 100,
+    "y": 4006,
+    "w": 230,
+    "h": 72,
+    "text": "Connect with employers at Michener Career Fair November 2026 in Toronto. Join us"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.an--cards.animate__animated > div#information-sessions-2027-%e2%80%93-28 > a#information-sessions-2027-%e2%80%93-28",
+    "x": 70,
+    "y": 4123,
+    "w": 290,
+    "h": 432,
+    "text": "go to the information sessions 2027 – 28 link",
+    "href": "/announcements-news/information-sessions-2027-28/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#information-sessions-2027-%e2%80%93-28 > div.card--image > img.attachment-full.size-full",
+    "x": 70,
+    "y": 4123,
+    "w": 290,
+    "h": 175,
+    "text": "a person wearing headphones takes notes in a notebook while ",
+    "file": "pexels-pavel-danilyuk-7120911-768x513"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#information-sessions-2027-%e2%80%93-28 > div.card--content > span.card--date",
+    "x": 100,
+    "y": 4343,
+    "w": 230,
+    "h": 21,
+    "text": "Oct 5, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#information-sessions-2027-%e2%80%93-28 > div.card--content > h3.card--header",
+    "x": 100,
+    "y": 4374,
+    "w": 230,
+    "h": 54,
+    "level": 3,
+    "text": "information sessions 2027 – 28"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#information-sessions-2027-%e2%80%93-28 > div.card--content > p.card--text",
+    "x": 100,
+    "y": 4438,
+    "w": 230,
+    "h": 72,
+    "text": "Online information sessions on programs, student services, admission requirement"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.an--cards.animate__animated > div#dr-sanja-beca-appointed-vice-principal-academic > a#dr-sanja-beca-appointed-vice-principal-academic",
+    "x": 70,
+    "y": 4555,
+    "w": 290,
+    "h": 459,
+    "text": "go to the dr. sanja beca appointed vice principal, academic link",
+    "href": "/announcements-news/dr-sanja-beca-appointed-vice-principal-academic-at-michener/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#dr-sanja-beca-appointed-vice-principal-academic > div.card--image > img.attachment-full.size-full",
+    "x": 70,
+    "y": 4555,
+    "w": 290,
+    "h": 175,
+    "text": "",
+    "file": "sanja_beca_c-768x768"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#dr-sanja-beca-appointed-vice-principal-academic > div.card--content > span.card--date",
+    "x": 100,
+    "y": 4775,
+    "w": 230,
+    "h": 21,
+    "text": "Sep 28, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#dr-sanja-beca-appointed-vice-principal-academic > div.card--content > h3.card--header",
+    "x": 100,
+    "y": 4806,
+    "w": 230,
+    "h": 81,
+    "level": 3,
+    "text": "dr. sanja beca appointed vice principal, academic"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div#dr-sanja-beca-appointed-vice-principal-academic > div.card--content > p.card--text",
+    "x": 100,
+    "y": 4897,
+    "w": 230,
+    "h": 72,
+    "text": "Dr. Sanja Beca will be joining The Michener Institute of Education at UHN as its"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hp--an-module > div.an--cards.animate__animated > a#read-all-announcements-news",
+    "x": 40,
+    "y": 5014,
+    "w": 300,
+    "h": 95,
+    "text": "read all announcements & news",
+    "href": "/about-michener/announcements-news"
+   },
+   {
+    "kind": "button",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "footer.footer > button.back--to-top.light--focus",
+    "x": 290,
+    "y": 5099,
+    "w": 70,
+    "h": 70,
+    "text": "go back to the top of the page"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.links--container > a#mymichener",
+    "x": 84,
+    "y": 5229,
+    "w": 191,
+    "h": 50,
+    "text": "mymichener",
+    "href": "/sites/MyMichener"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.links--container > a#self-service",
+    "x": 84,
+    "y": 5299,
+    "w": 191,
+    "h": 50,
+    "text": "self-service",
+    "href": "/PowerCampusSelfService/Home/LogIn"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.links--container > a#michbrite",
+    "x": 95,
+    "y": 5369,
+    "w": 170,
+    "h": 50,
+    "text": "michbrite",
+    "href": "/d2l/login"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > p.social--header",
+    "x": 40,
+    "y": 5459,
+    "w": 280,
+    "h": 28,
+    "text": "Connect with us:"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > a#facebook-link",
+    "x": 70,
+    "y": 5506,
+    "w": 20,
+    "h": 23,
+    "text": "visit the external link to the michener facebook account",
+    "href": "/TheMichenerInstitute"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > a#instagram-link",
+    "x": 120,
+    "y": 5506,
+    "w": 20,
+    "h": 23,
+    "text": "visit the external link to the michener instagram account",
+    "href": "/themichenerinstitute/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > a#x-link",
+    "x": 170,
+    "y": 5506,
+    "w": 20,
+    "h": 23,
+    "text": "visit the external link to the michener x account",
+    "href": "/MichenerInst"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > a#linkedin-link",
+    "x": 220,
+    "y": 5506,
+    "w": 20,
+    "h": 23,
+    "text": "visit the external link to the michener linkedin account",
+    "href": "/school/themichenerinstitute/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--top.no-delay > div.social--container > a#youtube-link",
+    "x": 270,
+    "y": 5506,
+    "w": 20,
+    "h": 23,
+    "text": "visit the external link to the michener youtube account",
+    "href": "/@TheMichenerInstitute"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "footer.footer > div.footer--center.no-delay > a.michener--logo.light--focus",
+    "x": 65,
+    "y": 5610,
+    "w": 230,
+    "h": 46,
+    "text": "uhn michener institute of education logo",
+    "href": "/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--center.no-delay > a.michener--logo.light--focus > img.attachment-full.size-full",
+    "x": 65,
+    "y": 5610,
+    "w": 245,
+    "h": 46,
+    "text": "uhn michener institute of education logo",
+    "file": "michener-logo-light-300x57"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul#menu-footer-menu > li#menu-item-107 > a#menu-student-crisis-support",
+    "x": 104,
+    "y": 5707,
+    "w": 151,
+    "h": 17,
+    "text": "student crisis support",
+    "href": "/student-crisis-support/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul#menu-footer-menu > li#menu-item-106 > a#menu-accessibility",
+    "x": 137,
+    "y": 5740,
+    "w": 85,
+    "h": 17,
+    "text": "accessibility",
+    "href": "/accessibility/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul#menu-footer-menu > li#menu-item-104 > a#menu-privacy-terms-of-use",
+    "x": 102,
+    "y": 5774,
+    "w": 156,
+    "h": 17,
+    "text": "privacy & terms of use",
+    "href": "/privacy-terms-of-use/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "footer.footer > div.footer--center.no-delay > a.ontario--logo.light--focus",
+    "x": 65,
+    "y": 5841,
+    "w": 230,
+    "h": 67,
+    "text": "the ontario logo with text stating \"funded by the ministry of health\"",
+    "href": "/page/ministry-health"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer--center.no-delay > a.ontario--logo.light--focus > img.attachment-full.size-full",
+    "x": 90,
+    "y": 5841,
+    "w": 180,
+    "h": 67,
+    "text": "the ontario logo with text stating \"funded by the ministry o",
+    "file": "ontario-logo-full-300x112"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "footer.footer > div.footer--bottom.no-delay > p.copyright--text",
+    "x": 40,
+    "y": 5978,
+    "w": 280,
+    "h": 39,
+    "text": "© 2026 Copyright The Michener Institute of Education at UHN. All Rights Reserved"
+   }
+  ],
+  "clip": {
+   "counts": {
+    "textClipped": 0,
+    "textHidden": 0,
+    "controlHidden": 0,
+    "controlClipped": 0,
+    "clamped": 3,
+    "collapsed": 0,
+    "scrollHidden": 0,
+    "horizontal": 0,
+    "offPage": 0,
+    "textNodes": 45,
+    "controls": 27,
+    "total": 0
+   },
+   "groups": [
+    {
+     "kind": "TEXT CLAMPED",
+     "advisory": true,
+     "n": 3,
+     "clipper": "p.card--text",
+     "path": "div.an--cards.animate__animated > div#michener-career-fair-fall-2026 > div.card--content > p.card--text",
+     "text": "connect with employers at michener career fair november 2026",
+     "cutMin": null,
+     "cutMax": null
+    }
+   ]
+  }
+ },
+ "eds": {
+  "url": "https://main--fd1bbf1a--aemcoder.aem.page/",
+  "at": "2026-11-30T18:05:23.354Z",
+  "status": 200,
+  "settlePasses": 2,
+  "docH": 6058,
+  "root": "main#main",
+  "items": [
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "header.header-wrapper > div.header.block > a.skip-link",
+    "x": 10,
+    "y": -150,
+    "w": 186,
+    "h": 40,
+    "text": "skip to main content",
+    "href": "/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-header > div.site-header-brand > a.site-header-logo",
+    "x": 50,
+    "y": 50,
+    "w": 300,
+    "h": 34,
+    "text": "uhn michener institute of education logo",
+    "href": "/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a.site-header-logo > picture > img",
+    "x": 50,
+    "y": 50,
+    "w": 175,
+    "h": 34,
+    "text": "uhn michener institute of education logo",
+    "file": "media_10944ce50e201863f4a10f030ad214a549"
+   },
+   {
+    "kind": "button",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-header > div.site-header-bar > button.site-header-burger",
+    "x": 280,
+    "y": 60,
+    "w": 50,
+    "h": 25,
+    "text": "toggle the mobile menu open and close"
+   },
+   {
+    "kind": "control",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-header > div.site-header-bar > button.site-header-burger",
+    "x": 280,
+    "y": 60,
+    "w": 50,
+    "h": 25,
+    "label": "toggle the mobile menu open and close",
+    "value": "toggle the mobile menu open and close",
+    "via": "trigger"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hero.block > div.hero-content > h1#we-get-you-working",
+    "x": 40,
+    "y": 159,
+    "w": 280,
+    "h": 84,
+    "level": 1,
+    "text": "we get you working"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hero.block > div.hero-content > p",
+    "x": 40,
+    "y": 273,
+    "w": 260,
+    "h": 168,
+    "text": "Get hands-on training and real-world experience through Canada's only post-secon"
+   },
+   {
+    "kind": "image",
+    "state": "hidden",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hero-media > picture > img",
+    "x": 0,
+    "y": 362,
+    "w": 540,
+    "h": 660,
+    "text": "three people in lab coats operate medical equipment, observe",
+    "file": "media_12b7229bbbd09cd600cf366c3eafa9b45d"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hero-cta.hero-cta-1 > p > a",
+    "x": 0,
+    "y": 731,
+    "w": 320,
+    "h": 153,
+    "text": "explore full-time and part-time programs",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.hero-cta.hero-cta-2 > p > a",
+    "x": 0,
+    "y": 882,
+    "w": 320,
+    "h": 129,
+    "text": "explore continuing education",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat-icon > picture > img",
+    "x": 60,
+    "y": 1157,
+    "w": 25,
+    "h": 25,
+    "text": "icon of a simple graduation cap with a tassel.",
+    "file": "media_187dfc9c1bb2fa2ca1318fd56fd882010c"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat.animate-animated > div.stat-text > p",
+    "x": 125,
+    "y": 1121,
+    "w": 195,
+    "h": 97,
+    "text": "Adding to the workforce each year"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat-icon > picture > img",
+    "x": 60,
+    "y": 1304,
+    "w": 25,
+    "h": 25,
+    "text": "icon of a hospital building with a cross sign on the roof an",
+    "file": "media_17049131edf1547643405b35be8c719bdc"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat.animate-animated > div.stat-text > p",
+    "x": 125,
+    "y": 1268,
+    "w": 195,
+    "h": 97,
+    "text": "Unmatched hands‑on learning with across Ontario"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat-icon > picture > img",
+    "x": 60,
+    "y": 1439,
+    "w": 25,
+    "h": 25,
+    "text": "",
+    "file": "media_1dd711f5a80cfc7ca9fc0889e71b489608"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat.animate-animated > div.stat-text > p",
+    "x": 125,
+    "y": 1415,
+    "w": 195,
+    "h": 73,
+    "text": "prepare students for"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat-icon > picture > img",
+    "x": 60,
+    "y": 1574,
+    "w": 25,
+    "h": 25,
+    "text": "",
+    "file": "media_106dd91894ac62ac13c1ef5cd2581d0376"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat.animate-animated > div.stat-text > p",
+    "x": 125,
+    "y": 1538,
+    "w": 195,
+    "h": 97,
+    "text": "for working health professionals"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.stat-tiles-more > p > a",
+    "x": 40,
+    "y": 1721,
+    "w": 240,
+    "h": 50,
+    "text": "learn more about michener",
+    "href": "/about-michener/our-story/"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-cards.block > div.spotlight-cards-title.animate-animated > h2#in-the-spotlight-at-michener",
+    "x": 40,
+    "y": 1891,
+    "w": 280,
+    "h": 70,
+    "level": 2,
+    "text": "in the spotlight at michener"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-link > p > a",
+    "x": 40,
+    "y": 1991,
+    "w": 280,
+    "h": 398,
+    "text": "go to the applications now open for september 2027 link",
+    "href": "/programs-courses"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > h3#applications-now-open-for-september-2027",
+    "x": 70,
+    "y": 2021,
+    "w": 220,
+    "h": 81,
+    "level": 3,
+    "text": "applications now open for september 2027"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > p",
+    "x": 70,
+    "y": 2122,
+    "w": 220,
+    "h": 86,
+    "text": "Get the job-ready skills and experience you need to start your healthcare career"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-shape > picture > img",
+    "x": -20,
+    "y": 2268,
+    "w": 340,
+    "h": 151,
+    "text": "",
+    "file": "media_1db40383d0448904a45bad4803f98c90d7"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-link > p > a",
+    "x": 40,
+    "y": 2418,
+    "w": 280,
+    "h": 365,
+    "text": "go to the study chiropody to become a foot care specialist link",
+    "href": "/programs-courses/chiropody-program/"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > h3#study-chiropody-to-become-a-foot-care-specialist",
+    "x": 70,
+    "y": 2566,
+    "w": 220,
+    "h": 81,
+    "level": 3,
+    "text": "study chiropody to become a foot care specialist"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > p",
+    "x": 70,
+    "y": 2667,
+    "w": 220,
+    "h": 86,
+    "text": "Learn hands-on care and help improve patient mobility, comfort and quality of li"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-shape > picture > img",
+    "x": 40,
+    "y": 2418,
+    "w": 280,
+    "h": 108,
+    "text": "",
+    "file": "media_133588a3c61cb8e3197495aa07b425a63a"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-link > p > a",
+    "x": 40,
+    "y": 2813,
+    "w": 280,
+    "h": 367,
+    "text": "go to the 2025/2026 year in review link",
+    "href": "/wp-content/uploads/2026/11/26_YIR_Final.pdf"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > h3#year-in-review",
+    "x": 70,
+    "y": 2843,
+    "w": 220,
+    "h": 54,
+    "level": 3,
+    "text": "2025/2026 year in review"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-body > div.spotlight-card-text > p",
+    "x": 70,
+    "y": 2917,
+    "w": 220,
+    "h": 86,
+    "text": "Explore Michener’s 2025 achievements in education, growth, innovation and studen"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.spotlight-card-shape > picture > img",
+    "x": 80,
+    "y": 3044,
+    "w": 260,
+    "h": 137,
+    "text": "",
+    "file": "media_17b44dacd619ebc24792ddbdcf955ceb4c"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "blockquote.testimonial-quote-blockquote > div.testimonial-quote-text > p",
+    "x": 40,
+    "y": 3286,
+    "w": 220,
+    "h": 135,
+    "text": "“My background coming from Michener is very well trusted. I've been given a lot "
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "figcaption.testimonial-quote-caption > div.testimonial-quote-author > p",
+    "x": 120,
+    "y": 3461,
+    "w": 190,
+    "h": 40,
+    "text": "Elena L., Ultrasound Alumna"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-cards.block > div.news-cards-title.animate-animated > h2#announcements--news",
+    "x": 40,
+    "y": 3591,
+    "w": 230,
+    "h": 70,
+    "level": 2,
+    "text": "announcements & news"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-link > p > a",
+    "x": 70,
+    "y": 3691,
+    "w": 290,
+    "h": 432,
+    "text": "go to the michener career fair fall 2026 link",
+    "href": "/announcements-news/michener-career-fair-fall-2026/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-media > picture > img",
+    "x": 70,
+    "y": 3691,
+    "w": 290,
+    "h": 175,
+    "text": "people interact and network at a career fair, some standing ",
+    "file": "media_1e2d08caa765ff3266d13f463d8e74f77e"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-date > p",
+    "x": 165,
+    "y": 3913,
+    "w": 86,
+    "h": 17,
+    "text": "Oct 8, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "article.news-card.news-card-1 > div.news-card-body > h3#michener-career-fair-fall-2026",
+    "x": 100,
+    "y": 3942,
+    "w": 230,
+    "h": 54,
+    "level": 3,
+    "text": "michener career fair fall 2026"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-text > p",
+    "x": 100,
+    "y": 4008,
+    "w": 219,
+    "h": 140,
+    "text": "Connect with employers at Michener Career Fair November 2026 in Toronto. Join us"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-link > p > a",
+    "x": 70,
+    "y": 4123,
+    "w": 290,
+    "h": 432,
+    "text": "go to the information sessions 2027 – 28 link",
+    "href": "/announcements-news/information-sessions-2027-28/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-media > picture > img",
+    "x": 70,
+    "y": 4123,
+    "w": 290,
+    "h": 175,
+    "text": "a person wearing headphones takes notes in a notebook while ",
+    "file": "media_152abcf5fcb88d5002d97fbfbc72af541c"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-date > p",
+    "x": 165,
+    "y": 4345,
+    "w": 86,
+    "h": 17,
+    "text": "Oct 5, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "article.news-card.news-card-2 > div.news-card-body > h3#information-sessions-2027--28",
+    "x": 100,
+    "y": 4374,
+    "w": 230,
+    "h": 54,
+    "level": 3,
+    "text": "information sessions 2027 – 28"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-text > p",
+    "x": 100,
+    "y": 4440,
+    "w": 207,
+    "h": 92,
+    "text": "Online information sessions on programs, student services, admission requirement"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-link > p > a",
+    "x": 70,
+    "y": 4555,
+    "w": 290,
+    "h": 459,
+    "text": "go to the dr. sanja beca appointed vice principal, academic link",
+    "href": "/announcements-news/dr-sanja-beca-appointed-vice-principal-academic-at-michener/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-media > picture > img",
+    "x": 70,
+    "y": 4555,
+    "w": 290,
+    "h": 175,
+    "text": "",
+    "file": "media_11d05deaa481734ca0496b50455ec8e1e1"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-date > p",
+    "x": 165,
+    "y": 4777,
+    "w": 91,
+    "h": 17,
+    "text": "Sep 28, 2026"
+   },
+   {
+    "kind": "heading",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "article.news-card.news-card-3 > div.news-card-body > h3#dr-sanja-beca-appointed-vice-principal-academic",
+    "x": 100,
+    "y": 4806,
+    "w": 230,
+    "h": 81,
+    "level": 3,
+    "text": "dr. sanja beca appointed vice principal, academic"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-card-body > div.news-card-text > p",
+    "x": 100,
+    "y": 4899,
+    "w": 226,
+    "h": 116,
+    "text": "Dr. Sanja Beca will be joining The Michener Institute of Education at UHN as its"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": true,
+    "inChrome": false,
+    "path": "div.news-cards-more > p > a",
+    "x": 40,
+    "y": 5059,
+    "w": 260,
+    "h": 50,
+    "text": "read all announcements & news",
+    "href": "/about-michener/announcements-news"
+   },
+   {
+    "kind": "button",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.footer.block > div.site-footer > button.site-footer-top-btn.no-delay",
+    "x": 290,
+    "y": 5099,
+    "w": 70,
+    "h": 70,
+    "text": "go back to the top of the page"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a.pill-link",
+    "x": 84,
+    "y": 5229,
+    "w": 191,
+    "h": 50,
+    "text": "mymichener",
+    "href": "/sites/MyMichener"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a.pill-link",
+    "x": 84,
+    "y": 5299,
+    "w": 191,
+    "h": 50,
+    "text": "self-service",
+    "href": "/PowerCampusSelfService/Home/LogIn"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a.pill-link",
+    "x": 95,
+    "y": 5369,
+    "w": 170,
+    "h": 50,
+    "text": "michbrite",
+    "href": "/d2l/login"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-footer-top.no-delay > div.site-footer-social > p",
+    "x": 40,
+    "y": 5459,
+    "w": 280,
+    "h": 28,
+    "text": "Connect with us:"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 70,
+    "y": 5510,
+    "w": 20,
+    "h": 20,
+    "text": "visit the external link to the michener facebook account",
+    "href": "/TheMichenerInstitute"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a > span.icon.icon-facebook > img",
+    "x": 70,
+    "y": 5506,
+    "w": 20,
+    "h": 20,
+    "text": "",
+    "file": "facebook"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 120,
+    "y": 5510,
+    "w": 20,
+    "h": 20,
+    "text": "visit the external link to the michener instagram account",
+    "href": "/themichenerinstitute/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a > span.icon.icon-instagram > img",
+    "x": 120,
+    "y": 5506,
+    "w": 20,
+    "h": 20,
+    "text": "",
+    "file": "instagram"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 170,
+    "y": 5510,
+    "w": 20,
+    "h": 20,
+    "text": "visit the external link to the michener x account",
+    "href": "/MichenerInst"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a > span.icon.icon-x > img",
+    "x": 170,
+    "y": 5506,
+    "w": 20,
+    "h": 20,
+    "text": "",
+    "file": "x"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 220,
+    "y": 5510,
+    "w": 20,
+    "h": 20,
+    "text": "visit the external link to the michener linkedin account",
+    "href": "/school/themichenerinstitute/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a > span.icon.icon-linkedin > img",
+    "x": 220,
+    "y": 5506,
+    "w": 20,
+    "h": 20,
+    "text": "",
+    "file": "linkedin"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 270,
+    "y": 5510,
+    "w": 20,
+    "h": 20,
+    "text": "visit the external link to the michener youtube account",
+    "href": "/@TheMichenerInstitute"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a > span.icon.icon-youtube > img",
+    "x": 270,
+    "y": 5506,
+    "w": 20,
+    "h": 20,
+    "text": "",
+    "file": "youtube"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-footer > div.site-footer-center.no-delay > a.site-footer-logo",
+    "x": 65,
+    "y": 5610,
+    "w": 230,
+    "h": 47,
+    "text": "uhn michener institute of education logo",
+    "href": "/"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a.site-footer-logo > picture > img",
+    "x": 65,
+    "y": 5610,
+    "w": 245,
+    "h": 47,
+    "text": "uhn michener institute of education logo",
+    "file": "media_1a55b80785f9ea127b40ba84b6072c01c9"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 104,
+    "y": 5707,
+    "w": 151,
+    "h": 17,
+    "text": "student crisis support",
+    "href": "/student-crisis-support/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 137,
+    "y": 5741,
+    "w": 85,
+    "h": 17,
+    "text": "accessibility",
+    "href": "/accessibility/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "ul > li > a",
+    "x": 102,
+    "y": 5774,
+    "w": 156,
+    "h": 17,
+    "text": "privacy & terms of use",
+    "href": "/privacy-terms-of-use/"
+   },
+   {
+    "kind": "link",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-footer > div.site-footer-center.no-delay > a.site-footer-ontario",
+    "x": 65,
+    "y": 5842,
+    "w": 230,
+    "h": 67,
+    "text": "the ontario logo with text stating \"funded by the ministry of health\"",
+    "href": "/page/ministry-health"
+   },
+   {
+    "kind": "image",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "a.site-footer-ontario > picture > img",
+    "x": 90,
+    "y": 5842,
+    "w": 180,
+    "h": 67,
+    "text": "the ontario logo with text stating \"funded by the ministry o",
+    "file": "media_12bcdceb5a26e41008a6b9bd3b24de14e6"
+   },
+   {
+    "kind": "text",
+    "state": "visible",
+    "variable": false,
+    "inRoot": false,
+    "inChrome": true,
+    "path": "div.site-footer > div.site-footer-bottom.no-delay > p",
+    "x": 40,
+    "y": 5979,
+    "w": 280,
+    "h": 39,
+    "text": "© 2026 Copyright The Michener Institute of Education at UHN. All Rights Reserved"
+   }
+  ],
+  "clip": {
+   "counts": {
+    "textClipped": 0,
+    "textHidden": 0,
+    "controlHidden": 0,
+    "controlClipped": 0,
+    "clamped": 3,
+    "collapsed": 0,
+    "scrollHidden": 0,
+    "horizontal": 0,
+    "offPage": 0,
+    "textNodes": 45,
+    "controls": 27,
+    "total": 0
+   },
+   "groups": [
+    {
+     "kind": "TEXT CLAMPED",
+     "advisory": true,
+     "n": 3,
+     "clipper": "div.news-card-text",
+     "path": "article.news-card.news-card-1 > div.news-card-body > div.news-card-text > p",
+     "text": "connect with employers at michener career fair november 2026",
+     "cutMin": null,
+     "cutMax": null
+    }
+   ],
+   "findings": [
+    {
+     "kind": "TEXT CLAMPED",
+     "advisory": true,
+     "hiddenLines": 3,
+     "path": "article.news-card.news-card-1 > div.news-card-body > div.news-card-text > p",
+     "text": "connect with employers at michener career fair november 2026",
+     "clipper": "div.news-card-text",
+     "rect": {
+      "l": 100,
+      "t": 4008,
+      "r": 300,
+      "b": 4028,
+      "w": 200,
+      "h": 20
+     },
+     "clip": {
+      "l": 100,
+      "t": 4006,
+      "r": 330,
+      "b": 4078,
+      "w": 230,
+      "h": 72
+     },
+     "lines": 6
+    },
+    {
+     "kind": "TEXT CLAMPED",
+     "advisory": true,
+     "hiddenLines": 1,
+     "path": "article.news-card.news-card-2 > div.news-card-body > div.news-card-text > p",
+     "text": "online information sessions on programs, student services, a",
+     "clipper": "div.news-card-text",
+     "rect": {
+      "l": 100,
+      "t": 4440,
+      "r": 307,
+      "b": 4460,
+      "w": 207,
+      "h": 20
+     },
+     "clip": {
+      "l": 100,
+      "t": 4438,
+      "r": 330,
+      "b": 4510,
+      "w": 230,
+      "h": 72
+     },
+     "lines": 4
+    },
+    {
+     "kind": "TEXT CLAMPED",
+     "advisory": true,
+     "hiddenLines": 2,
+     "path": "article.news-card.news-card-3 > div.news-card-body > div.news-card-text > p",
+     "text": "dr. sanja beca will be joining the michener institute of edu",
+     "clipper": "div.news-card-text",
+     "rect": {
+      "l": 100,
+      "t": 4899,
+      "r": 315,
+      "b": 4919,
+      "w": 215,
+      "h": 20
+     },
+     "clip": {
+      "l": 100,
+      "t": 4897,
+      "r": 330,
+      "b": 4969,
+      "w": 230,
+      "h": 72
+     },
+     "lines": 5
+    }
+   ]
+  }
+ },
+ "bands": [
+  {
+   "index": 0,
+   "heading": "(top)",
+   "variable": false,
+   "origin": {
+    "link": 0,
+    "button": 0,
+    "text": 0,
+    "image": 0
+   },
+   "eds": {
+    "link": 0,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 0,
+    "textHidden": 0,
+    "image": 0,
+    "imageHidden": 0
+   },
+   "findings": []
+  },
+  {
+   "index": 1,
+   "heading": "we get you working",
+   "variable": false,
+   "origin": {
+    "link": 3,
+    "button": 0,
+    "text": 5,
+    "image": 4
+   },
+   "eds": {
+    "link": 3,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 5,
+    "textHidden": 0,
+    "image": 4,
+    "imageHidden": 1
+   },
+   "findings": []
+  },
+  {
+   "index": 2,
+   "heading": "in the spotlight at michener",
+   "variable": false,
+   "origin": {
+    "link": 3,
+    "button": 0,
+    "text": 5,
+    "image": 0
+   },
+   "eds": {
+    "link": 3,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 5,
+    "textHidden": 0,
+    "image": 3,
+    "imageHidden": 0
+   },
+   "findings": [
+    "COUNT IMAGES"
+   ]
+  },
+  {
+   "index": 3,
+   "heading": "announcements & news",
+   "variable": false,
+   "origin": {
+    "link": 1,
+    "button": 0,
+    "text": 1,
+    "image": 1
+   },
+   "eds": {
+    "link": 1,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 1,
+    "textHidden": 0,
+    "image": 1,
+    "imageHidden": 0
+   },
+   "findings": []
+  },
+  {
+   "index": 4,
+   "heading": "michener career fair fall 2026",
+   "variable": false,
+   "origin": {
+    "link": 1,
+    "button": 0,
+    "text": 2,
+    "image": 1
+   },
+   "eds": {
+    "link": 1,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 2,
+    "textHidden": 0,
+    "image": 1,
+    "imageHidden": 0
+   },
+   "findings": []
+  },
+  {
+   "index": 5,
+   "heading": "information sessions 2027 – 28",
+   "variable": false,
+   "origin": {
+    "link": 1,
+    "button": 0,
+    "text": 2,
+    "image": 1
+   },
+   "eds": {
+    "link": 1,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 2,
+    "textHidden": 0,
+    "image": 1,
+    "imageHidden": 0
+   },
+   "findings": []
+  },
+  {
+   "index": 6,
+   "heading": "dr. sanja beca appointed vice principal, academic",
+   "variable": false,
+   "origin": {
+    "link": 1,
+    "button": 0,
+    "text": 1,
+    "image": 0
+   },
+   "eds": {
+    "link": 1,
+    "linkHidden": 0,
+    "button": 0,
+    "buttonHidden": 0,
+    "text": 1,
+    "textHidden": 0,
+    "image": 0,
+    "imageHidden": 0
+   },
+   "findings": []
+  }
+ ],
+ "findings": [
+  {
+   "sev": "🟡",
+   "kind": "EXTRA HEADING",
+   "msg": "served h3 \"applications now open for september 2027\" (y 2021) has no origin heading",
+   "text": "applications now open for september 2027"
+  },
+  {
+   "sev": "🟡",
+   "kind": "EXTRA HEADING",
+   "msg": "served h3 \"study chiropody to become a foot care specialist\" (y 2566) has no origin heading",
+   "text": "study chiropody to become a foot care specialist"
+  },
+  {
+   "sev": "🟡",
+   "kind": "EXTRA HEADING",
+   "msg": "served h3 \"2025/2026 year in review\" (y 2843) has no origin heading",
+   "text": "2025/2026 year in review"
+  },
+  {
+   "sev": "🟡",
+   "kind": "COUNT IMAGES",
+   "msg": "band \"in the spotlight at michener\": 0 origin → 3 served visible",
+   "band": 2,
+   "origin": 0,
+   "eds": 3,
+   "hidden": 0
+  }
+ ],
+ "totals": {
+  "missingHeadings": 0,
+  "hiddenHeadings": 0,
+  "extraHeadings": 3,
+  "missingLinks": 0,
+  "hiddenLinks": 0,
+  "movedLinks": 0,
+  "extraLinks": 0,
+  "missingButtons": 0,
+  "hiddenButtons": 0,
+  "controlState": 0,
+  "countDeltas": 1,
+  "findings": 4,
+  "structural": 0,
+  "missing": 0,
+  "hidden": 0
+ },
+ "textBoxes": {
+  "origin": [
+   {
+    "x": 25,
+    "y": -140,
+    "w": 156,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 156,
+    "w": 195,
+    "h": 46
+   },
+   {
+    "x": 40,
+    "y": 198,
+    "w": 142,
+    "h": 46
+   },
+   {
+    "x": 40,
+    "y": 274,
+    "w": 235,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 298,
+    "w": 192,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 322,
+    "w": 230,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 346,
+    "w": 244,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 370,
+    "w": 260,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 394,
+    "w": 249,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 418,
+    "w": 61,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 771,
+    "w": 149,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 796,
+    "w": 121,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 820,
+    "w": 83,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 923,
+    "w": 163,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 948,
+    "w": 86,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1122,
+    "w": 64,
+    "h": 21
+   },
+   {
+    "x": 189,
+    "y": 1122,
+    "w": 79,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1146,
+    "w": 93,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1170,
+    "w": 118,
+    "h": 21
+   },
+   {
+    "x": 243,
+    "y": 1170,
+    "w": 53,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1195,
+    "w": 172,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1269,
+    "w": 180,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1293,
+    "w": 112,
+    "h": 21
+   },
+   {
+    "x": 237,
+    "y": 1293,
+    "w": 41,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1318,
+    "w": 167,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1342,
+    "w": 122,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1416,
+    "w": 186,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1440,
+    "w": 36,
+    "h": 21
+   },
+   {
+    "x": 161,
+    "y": 1440,
+    "w": 147,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1465,
+    "w": 28,
+    "h": 21
+   },
+   {
+    "x": 153,
+    "y": 1465,
+    "w": 164,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1539,
+    "w": 136,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1563,
+    "w": 184,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1588,
+    "w": 70,
+    "h": 21
+   },
+   {
+    "x": 195,
+    "y": 1588,
+    "w": 100,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1612,
+    "w": 168,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 1724,
+    "w": 137,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 1745,
+    "w": 72,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 1890,
+    "w": 231,
+    "h": 34
+   },
+   {
+    "x": 40,
+    "y": 1925,
+    "w": 124,
+    "h": 34
+   },
+   {
+    "x": 70,
+    "y": 2021,
+    "w": 169,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2048,
+    "w": 194,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2075,
+    "w": 50,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2121,
+    "w": 206,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2143,
+    "w": 215,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2164,
+    "w": 173,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2186,
+    "w": 94,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2567,
+    "w": 186,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2594,
+    "w": 191,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2621,
+    "w": 94,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2667,
+    "w": 189,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2688,
+    "w": 153,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2710,
+    "w": 213,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2732,
+    "w": 170,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2844,
+    "w": 179,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2871,
+    "w": 69,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2917,
+    "w": 186,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2939,
+    "w": 205,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2960,
+    "w": 171,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2982,
+    "w": 127,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 3289,
+    "w": 201,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3316,
+    "w": 216,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3343,
+    "w": 207,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3370,
+    "w": 213,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3397,
+    "w": 177,
+    "h": 21
+   },
+   {
+    "x": 120,
+    "y": 3461,
+    "w": 153,
+    "h": 20
+   },
+   {
+    "x": 120,
+    "y": 3481,
+    "w": 59,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 3591,
+    "w": 217,
+    "h": 34
+   },
+   {
+    "x": 40,
+    "y": 3626,
+    "w": 98,
+    "h": 34
+   },
+   {
+    "x": 165,
+    "y": 3913,
+    "w": 86,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 3943,
+    "w": 201,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 3970,
+    "w": 89,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4008,
+    "w": 200,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4032,
+    "w": 158,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4056,
+    "w": 206,
+    "h": 20
+   },
+   {
+    "x": 165,
+    "y": 4345,
+    "w": 86,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 4375,
+    "w": 203,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4402,
+    "w": 94,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4440,
+    "w": 207,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4464,
+    "w": 160,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4488,
+    "w": 148,
+    "h": 20
+   },
+   {
+    "x": 165,
+    "y": 4777,
+    "w": 91,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 4807,
+    "w": 137,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4834,
+    "w": 145,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4861,
+    "w": 191,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4899,
+    "w": 215,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4923,
+    "w": 188,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4947,
+    "w": 212,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 5062,
+    "w": 188,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 5084,
+    "w": 57,
+    "h": 20
+   },
+   {
+    "x": 116,
+    "y": 5245,
+    "w": 89,
+    "h": 17
+   },
+   {
+    "x": 116,
+    "y": 5315,
+    "w": 89,
+    "h": 17
+   },
+   {
+    "x": 127,
+    "y": 5385,
+    "w": 68,
+    "h": 17
+   },
+   {
+    "x": 87,
+    "y": 5458,
+    "w": 185,
+    "h": 29
+   },
+   {
+    "x": 104,
+    "y": 5707,
+    "w": 151,
+    "h": 17
+   },
+   {
+    "x": 137,
+    "y": 5740,
+    "w": 85,
+    "h": 17
+   },
+   {
+    "x": 102,
+    "y": 5774,
+    "w": 156,
+    "h": 17
+   },
+   {
+    "x": 44,
+    "y": 5979,
+    "w": 273,
+    "h": 17
+   },
+   {
+    "x": 43,
+    "y": 5999,
+    "w": 275,
+    "h": 17
+   }
+  ],
+  "eds": [
+   {
+    "x": 25,
+    "y": -140,
+    "w": 156,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 156,
+    "w": 195,
+    "h": 46
+   },
+   {
+    "x": 40,
+    "y": 198,
+    "w": 142,
+    "h": 46
+   },
+   {
+    "x": 40,
+    "y": 275,
+    "w": 235,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 299,
+    "w": 192,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 323,
+    "w": 230,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 347,
+    "w": 244,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 371,
+    "w": 260,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 395,
+    "w": 249,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 419,
+    "w": 61,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 772,
+    "w": 149,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 796,
+    "w": 121,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 820,
+    "w": 83,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 923,
+    "w": 163,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 948,
+    "w": 86,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1122,
+    "w": 64,
+    "h": 21
+   },
+   {
+    "x": 189,
+    "y": 1122,
+    "w": 79,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1146,
+    "w": 93,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1171,
+    "w": 118,
+    "h": 21
+   },
+   {
+    "x": 243,
+    "y": 1171,
+    "w": 53,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1195,
+    "w": 172,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1269,
+    "w": 180,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1294,
+    "w": 112,
+    "h": 21
+   },
+   {
+    "x": 237,
+    "y": 1294,
+    "w": 41,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1318,
+    "w": 167,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1342,
+    "w": 122,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1416,
+    "w": 186,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1441,
+    "w": 36,
+    "h": 21
+   },
+   {
+    "x": 161,
+    "y": 1441,
+    "w": 147,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1465,
+    "w": 28,
+    "h": 21
+   },
+   {
+    "x": 153,
+    "y": 1465,
+    "w": 164,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1539,
+    "w": 136,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1564,
+    "w": 184,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1588,
+    "w": 70,
+    "h": 21
+   },
+   {
+    "x": 195,
+    "y": 1588,
+    "w": 100,
+    "h": 21
+   },
+   {
+    "x": 125,
+    "y": 1612,
+    "w": 168,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 1724,
+    "w": 137,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 1746,
+    "w": 72,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 1891,
+    "w": 231,
+    "h": 34
+   },
+   {
+    "x": 40,
+    "y": 1926,
+    "w": 124,
+    "h": 34
+   },
+   {
+    "x": 70,
+    "y": 2022,
+    "w": 169,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2049,
+    "w": 194,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2076,
+    "w": 50,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2122,
+    "w": 206,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2143,
+    "w": 215,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2165,
+    "w": 173,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2186,
+    "w": 94,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2567,
+    "w": 186,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2594,
+    "w": 191,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2621,
+    "w": 94,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2667,
+    "w": 189,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2689,
+    "w": 153,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2710,
+    "w": 213,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2732,
+    "w": 170,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2844,
+    "w": 179,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2871,
+    "w": 69,
+    "h": 24
+   },
+   {
+    "x": 70,
+    "y": 2917,
+    "w": 186,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2939,
+    "w": 205,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2961,
+    "w": 171,
+    "h": 20
+   },
+   {
+    "x": 70,
+    "y": 2982,
+    "w": 127,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 3289,
+    "w": 201,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3316,
+    "w": 216,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3343,
+    "w": 207,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3370,
+    "w": 213,
+    "h": 21
+   },
+   {
+    "x": 40,
+    "y": 3397,
+    "w": 177,
+    "h": 21
+   },
+   {
+    "x": 120,
+    "y": 3461,
+    "w": 153,
+    "h": 20
+   },
+   {
+    "x": 120,
+    "y": 3481,
+    "w": 59,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 3591,
+    "w": 217,
+    "h": 34
+   },
+   {
+    "x": 40,
+    "y": 3626,
+    "w": 98,
+    "h": 34
+   },
+   {
+    "x": 165,
+    "y": 3913,
+    "w": 86,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 3943,
+    "w": 201,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 3970,
+    "w": 89,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4008,
+    "w": 200,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4032,
+    "w": 158,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4056,
+    "w": 206,
+    "h": 20
+   },
+   {
+    "x": 165,
+    "y": 4345,
+    "w": 86,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 4375,
+    "w": 203,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4402,
+    "w": 94,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4440,
+    "w": 207,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4464,
+    "w": 160,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4488,
+    "w": 148,
+    "h": 20
+   },
+   {
+    "x": 165,
+    "y": 4777,
+    "w": 91,
+    "h": 17
+   },
+   {
+    "x": 100,
+    "y": 4807,
+    "w": 137,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4834,
+    "w": 145,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4861,
+    "w": 191,
+    "h": 24
+   },
+   {
+    "x": 100,
+    "y": 4899,
+    "w": 215,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4923,
+    "w": 188,
+    "h": 20
+   },
+   {
+    "x": 100,
+    "y": 4947,
+    "w": 212,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 5062,
+    "w": 188,
+    "h": 20
+   },
+   {
+    "x": 40,
+    "y": 5084,
+    "w": 57,
+    "h": 20
+   },
+   {
+    "x": 116,
+    "y": 5245,
+    "w": 89,
+    "h": 17
+   },
+   {
+    "x": 116,
+    "y": 5315,
+    "w": 89,
+    "h": 17
+   },
+   {
+    "x": 127,
+    "y": 5385,
+    "w": 68,
+    "h": 17
+   },
+   {
+    "x": 87,
+    "y": 5458,
+    "w": 185,
+    "h": 29
+   },
+   {
+    "x": 104,
+    "y": 5707,
+    "w": 151,
+    "h": 17
+   },
+   {
+    "x": 137,
+    "y": 5741,
+    "w": 85,
+    "h": 17
+   },
+   {
+    "x": 102,
+    "y": 5774,
+    "w": 156,
+    "h": 17
+   },
+   {
+    "x": 44,
+    "y": 5980,
+    "w": 273,
+    "h": 17
+   },
+   {
+    "x": 43,
+    "y": 5999,
+    "w": 275,
+    "h": 17
+   }
+  ]
+ }
+}

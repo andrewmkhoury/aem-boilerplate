@@ -1,54 +1,158 @@
-/**
- * Header: brand logo + menu toggle that opens a full-screen overlay menu.
- * Content comes from the nav fragment (nav.plain.html):
- *   section 1: brand link (logo image)
- *   section 2: list of menu links (in-page anchors or page links)
+import { getMetadata } from '../../scripts/aem.js';
+import { loadFragment } from '../fragment/fragment.js';
+
+/*
+ * Michener header — template-slotted port of the gated prototype chrome
+ * (stardust/prototypes/index-proposed.html .site-header).
+ * Authored /nav: section 1 = logo picture + home link, section 2 = primary nav list
+ * (nested lists = sub menus), section 3 = utility links list.
+ * @ew-exempt the skip link, control labels and the search placeholder are UI strings,
+ * not authored content.
  */
 
-const OPEN_CLASS = 'is-open';
-const SCROLLED_CLASS = 'is-scrolled';
+const SEARCH_PATH = '/search';
+const SIZES = ['small', 'regular', 'large'];
 
-/**
- * Fetches the nav fragment: /content first (local preview), then the site root (DA/EDS).
- * @returns {Promise<{html: string, base: string}|null>}
- */
-async function fetchNav() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
-  if (!resp.ok) return null;
-  return { html: await resp.text(), base: resp.url };
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'class') node.className = v;
+    else node.setAttribute(k, v);
+  });
+  node.append(...children);
+  return node;
 }
 
-function toggleIcon() {
-  // Three lines that collapse, then two lines that rotate into an X
-  return `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-    <line class="line-1" x1="0" y1="13" x2="26" y2="13"/>
-    <line class="line-2" x1="9.631" y1="19.783" x2="26" y2="19.783"/>
-    <line class="line-3" x1="0" y1="6.217" x2="26" y2="6.217"/>
-    <line class="line-close-1" x1="0" y1="13" x2="26" y2="13"/>
-    <line class="line-close-2" x1="13" y1="0" x2="13" y2="26"/>
-  </svg>`;
+function searchIcon() {
+  const base = window.hlx?.codeBasePath || '';
+  return el('img', {
+    src: `${base}/icons/search.svg`, alt: '', width: 23, height: 23, loading: 'lazy',
+  });
 }
 
-function setOpen(nav, open) {
-  const toggle = nav.querySelector('.nav-toggle');
-  const menu = nav.querySelector('.nav-menu');
-  nav.classList.toggle(OPEN_CLASS, open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  menu.hidden = !open;
-  if (open) menu.querySelector('a')?.focus({ preventScroll: true });
+/** Moves a picture into the authored link (the link keeps its text, visually hidden). */
+function buildLogoLink(section, cls, label) {
+  if (!section) return null;
+  const picture = section.querySelector('picture') || section.querySelector('img');
+  const link = section.querySelector('a[href]');
+  if (!link) return picture;
+  const text = el('span', { class: 'visually-hidden' });
+  text.append(...link.childNodes);
+  link.className = cls;
+  link.setAttribute('aria-label', label);
+  if (picture) link.append(picture);
+  link.append(text);
+  const img = link.querySelector('img');
+  if (img) {
+    img.loading = 'eager';
+    img.setAttribute('fetchpriority', 'high');
+  }
+  return link;
 }
 
-/** Scrolls to an in-page target, leaving room for the (compact, scrolled) fixed header bar. */
-function scrollToTarget(target, nav) {
-  const styles = getComputedStyle(nav);
-  const barHeight = parseFloat(styles.getPropertyValue('--nav-bar-height')) || 0;
-  const pad = parseFloat(styles.getPropertyValue('--nav-pad-top-scrolled')) || 0;
-  const offset = barHeight + pad * 2;
-  const top = target.getBoundingClientRect().top + window.scrollY - offset;
-  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: Math.max(top, 0), behavior: smooth ? 'smooth' : 'auto' });
+/** Normalises the delivered `<li><p><a>` shape back to `<li><a>`. */
+function unwrapListParagraphs(list) {
+  list.querySelectorAll('li > p').forEach((p) => {
+    p.replaceWith(...p.childNodes);
+  });
+}
+
+function buildPrimaryNav(section) {
+  const nav = el('nav', { class: 'primary-nav', 'aria-label': 'header menu container' });
+  const list = section?.querySelector('ul');
+  if (!list) return nav;
+  unwrapListParagraphs(list);
+  list.classList.add('primary-nav-list');
+  [...list.children].forEach((li) => {
+    li.classList.add('primary-nav-item');
+    const link = li.querySelector(':scope > a');
+    if (link) link.dataset.text = link.textContent;
+    const sub = li.querySelector(':scope > ul');
+    if (sub) {
+      li.classList.add('primary-nav-item-parent');
+      sub.classList.add('primary-nav-sub');
+    }
+  });
+  nav.append(list);
+  return nav;
+}
+
+function readSizeCookie() {
+  const hit = document.cookie.split(';').map((c) => c.split('=')).find(([k]) => k.trim() === 'fontSize');
+  return hit && SIZES.includes(hit[1]) ? hit[1] : null;
+}
+
+function buildTextSize() {
+  const wrap = el('div', { class: 'text-size' });
+  const root = document.documentElement;
+  const buttons = SIZES.map((size) => el('button', {
+    class: `text-size-btn text-size-btn-${size}`,
+    type: 'button',
+    'data-size': size,
+    'aria-label': `${size} text size toggle`,
+  }, 'A'));
+  const apply = (size) => {
+    root.setAttribute('data-size', size);
+    buttons.forEach((b) => {
+      const on = b.dataset.size === size;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    apply(b.dataset.size);
+    document.cookie = `fontSize=${b.dataset.size}; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/`;
+  }));
+  wrap.append(...buttons);
+  apply(readSizeCookie() || 'regular');
+  return wrap;
+}
+
+function buildSearch(linksBar) {
+  const search = el('div', { class: 'site-search' });
+  const open = el(
+    'button',
+    {
+      class: 'site-search-open', type: 'button', 'aria-label': 'open the site search', 'aria-expanded': 'false',
+    },
+    el('span', { class: 'site-search-corner', 'aria-hidden': 'true' }),
+    searchIcon(),
+  );
+  const input = el('input', {
+    class: 'site-search-input', type: 'text', id: 'search', name: 'q', placeholder: 'Search',
+  });
+  const label = el('label', { for: 'search', hidden: '' }, 'Search');
+  const submit = el(
+    'button',
+    { class: 'site-search-submit', type: 'submit', 'aria-label': 'submit the keyword site search' },
+    searchIcon(),
+  );
+  const close = el(
+    'button',
+    { class: 'site-search-close', type: 'button', 'aria-label': 'close the site search' },
+  );
+  const form = el('form', {
+    class: 'site-search-form', action: SEARCH_PATH, method: 'get', role: 'search',
+  }, label, input, submit, close);
+  search.append(open, form);
+
+  const setSearch = (on) => {
+    search.classList.toggle('is-active', on);
+    open.setAttribute('aria-expanded', on);
+    linksBar.classList.toggle('is-hidden', on);
+  };
+  open.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSearch(!search.classList.contains('is-active'));
+  });
+  close.addEventListener('click', (e) => {
+    e.preventDefault();
+    setSearch(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (search.classList.contains('is-active') && !search.contains(e.target)) setSearch(false);
+  });
+  return search;
 }
 
 /**
@@ -56,92 +160,65 @@ function scrollToTarget(target, nav) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  const fragment = await fetchNav();
-  block.textContent = '';
+  const navMeta = getMetadata('nav');
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+  const fragment = await loadFragment(navPath);
   if (!fragment) return;
+  const sections = [...fragment.querySelectorAll(':scope > .section')];
+  const [brandSection, navSection, utilitySection] = sections;
 
-  const source = document.createElement('div');
-  source.innerHTML = fragment.html;
-  // Resolve relative image paths against the fragment's own URL
-  source.querySelectorAll('img[src]').forEach((img) => {
-    img.src = new URL(img.getAttribute('src'), fragment.base).href;
-  });
-  const [brandSection, menuSection] = source.querySelectorAll(':scope > div');
+  const main = document.querySelector('main');
+  if (main && !main.id) main.id = 'main';
+  const skip = el('a', { class: 'skip-link', href: '#main' }, 'Skip to Main Content');
 
-  const nav = document.createElement('nav');
-  nav.id = 'nav';
-  nav.setAttribute('aria-label', 'Main');
+  const brand = el('div', { class: 'site-header-brand' });
+  const logo = buildLogoLink(
+    brandSection,
+    'site-header-logo',
+    'return back to the homepage, michener institute of education logo',
+  );
+  if (logo) brand.append(logo);
 
-  // Bar: brand + toggle
-  const bar = document.createElement('div');
-  bar.className = 'nav-bar';
+  const burger = el(
+    'button',
+    {
+      class: 'site-header-burger',
+      type: 'button',
+      'aria-label': 'toggle the mobile menu open and close',
+      'aria-expanded': 'false',
+    },
+    el('span'),
+    el('span'),
+    el('span'),
+  );
 
-  const brand = document.createElement('div');
-  brand.className = 'nav-brand';
-  const brandLink = brandSection?.querySelector('a');
-  if (brandLink) {
-    brandLink.className = 'nav-brand-link';
-    if (!brandLink.getAttribute('aria-label')) {
-      brandLink.setAttribute('aria-label', 'Back to home');
-    }
-    brand.append(brandLink);
+  const utilityNav = el('nav', { class: 'utility-nav', 'aria-label': 'header menu container' });
+  const utilityList = utilitySection?.querySelector('ul');
+  if (utilityList) {
+    unwrapListParagraphs(utilityList);
+    utilityList.classList.add('utility-nav-list');
+    utilityNav.append(utilityList);
   }
+  const linksBar = el('div', { class: 'utility-bar-links' }, utilityNav, buildTextSize());
+  const utilityBar = el('div', { class: 'utility-bar' }, linksBar, buildSearch(linksBar));
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'nav-toggle';
-  toggle.setAttribute('aria-controls', 'nav-menu');
-  toggle.innerHTML = toggleIcon();
-
-  bar.append(brand, toggle);
-
-  // Overlay menu
-  const menu = document.createElement('div');
-  menu.className = 'nav-menu';
-  menu.id = 'nav-menu';
-  const list = menuSection?.querySelector('ul');
-  if (list) {
-    list.className = 'nav-menu-list';
-    menu.append(list);
-  }
-
-  nav.append(bar, menu);
-  setOpen(nav, false);
-
-  toggle.addEventListener('click', () => setOpen(nav, !nav.classList.contains(OPEN_CLASS)));
-
-  menu.addEventListener('click', (e) => {
-    const link = e.target.closest('a');
-    if (!link) return;
-    const hash = link.getAttribute('href')?.startsWith('#') ? link.getAttribute('href') : '';
-    setOpen(nav, false);
-    if (!hash) return;
-    const target = hash === '#home' ? document.body : document.getElementById(hash.slice(1));
-    if (!target) return;
-    e.preventDefault();
-    if (target === document.body) window.scrollTo({ top: 0, behavior: 'smooth' });
-    else scrollToTarget(target, nav);
-    window.history.replaceState(null, '', hash);
-    toggle.focus({ preventScroll: true });
+  const menus = el('div', { class: 'site-header-menus' }, buildPrimaryNav(navSection), utilityBar);
+  burger.addEventListener('click', () => {
+    const on = !burger.classList.contains('is-active');
+    burger.classList.toggle('is-active', on);
+    menus.classList.toggle('is-active', on);
+    burger.setAttribute('aria-expanded', on);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains(OPEN_CLASS)) {
-      setOpen(nav, false);
-      toggle.focus();
-    }
-  });
+  const bar = el('div', { class: 'site-header-bar' }, burger, menus);
+  const header = el(
+    'div',
+    { class: 'site-header' },
+    el('span', { class: 'site-header-corner', 'aria-hidden': 'true' }),
+    brand,
+    bar,
+  );
 
-  // Compact bar once the page is scrolled
-  const onScroll = () => nav.classList.toggle(SCROLLED_CLASS, window.scrollY > 0);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Close the menu when the layout switches between mobile and desktop
-  window.matchMedia('(width >= 900px)').addEventListener('change', () => setOpen(nav, false));
-
-  const wrapper = document.createElement('div');
-  wrapper.className = 'nav-wrapper';
-  wrapper.append(nav);
-  block.append(wrapper);
+  block.textContent = '';
+  block.append(skip, header);
 }
