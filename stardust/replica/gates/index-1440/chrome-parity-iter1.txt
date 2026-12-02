@@ -1,0 +1,33 @@
+chrome-parity @ 1440px, tolerance 1px
+  live:  https://michener.ca/ (live side from cache stardust/replica/gates/index-1440/chrome-live.json, probed 2026-11-30T16:51:17.265Z — delete the file to re-probe)
+  build: http://localhost:8791/index-proposed.html
+
+■ header: ✓ parity — 13 paired of 13/13 texts, 2/2 icons
+  region live:  header.header — outermost <header>, box 0,0 1440×205; selector body > header
+  region build: header.site-header — outermost <header>, box 0,0 1440×205; selector body > header
+
+■ footer: 19 delta(s) — 0 paired of 0/8 texts, 0/7 icons
+  region live:  footer.footer[role=contentinfo] — [role=contentinfo] landmark, box 0,3561 1440×548; selector body > footer
+  region build: footer.site-footer — outermost <footer>, box 0,3561 1440×548; selector body > footer
+  EXTRA        "MyMichener"  build <a> "MyMichener" has no live source
+  EXTRA        "Self-Service"  build <a> "Self-Service" has no live source
+  EXTRA        "MichBrite"  build <a> "MichBrite" has no live source
+  EXTRA        "Connect with us:"  build <p> "Connect with us:" has no live source
+  EXTRA        "Student Crisis Support"  build <a> "Student Crisis Support" has no live source
+  EXTRA        "Accessibility"  build <a> "Accessibility" has no live source
+  EXTRA        "Privacy & Terms of Use"  build <a> "Privacy & Terms of Use" has no live source
+  EXTRA        "© 2026 Copyright The Michener Institute "  build <p> "© 2026 Copyright The Michener Institute of Educa" has no live source
+  EXTRA        "go back to the top of the page"  build aria-label "go back to the top of the page" on <a> has no live source in any channel
+  EXTRA        "visit the external link to the michener "  build aria-label "visit the external link to the michener facebook" on <a> has no live source in any channel
+  EXTRA        "visit the external link to the michener "  build aria-label "visit the external link to the michener instagra" on <a> has no live source in any channel
+  EXTRA        "visit the external link to the michener "  build aria-label "visit the external link to the michener x accoun" on <a> has no live source in any channel
+  EXTRA        "visit the external link to the michener "  build aria-label "visit the external link to the michener linkedin" on <a> has no live source in any channel
+  EXTRA        "visit the external link to the michener "  build aria-label "visit the external link to the michener youtube " on <a> has no live source in any channel
+  EXTRA        "return back to the homepage, michener in"  build aria-label "return back to the homepage, michener institute " on <a> has no live source in any channel
+  EXTRA        "UHN Michener Institute of Education logo"  build alt "UHN Michener Institute of Education logo" on <a> has no live source in any channel
+  EXTRA        "go to the government of ontario website,"  build aria-label "go to the government of ontario website, externa" on <a> has no live source in any channel
+  EXTRA        "The Ontario logo with text stating "Fund"  build alt "The Ontario logo with text stating "Funded by th" on <a> has no live source in any channel
+  advisory     REST STATE: 8 live / 0 build text(s) inside panels not shown at rest left out (live: opacity:0 8; build: none) — --strict-names counts them
+  ICONS        0 live vs 7 build (svg/img) — harvest the live vectors verbatim (recreation-procedure.md § Asset harvest), never approximate
+
+✗ 19 delta(s), 1 advisory group(s) — fix these before any pixel iteration on chrome; re-run until quiet, then crop-compare confirms.

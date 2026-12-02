@@ -1,0 +1,107 @@
+{
+  "pages": {
+    "landing": {
+      "slug": "index",
+      "liveUrl": "https://michener.ca/",
+      "prototype": "stardust/prototypes/index-proposed.html",
+      "css": "stardust/prototypes/index-proposed.css",
+      "js": "stardust/prototypes/index-proposed.js",
+      "main": "#main",
+      "sourceSpec": {
+        "1440": "exit 0 (0 sections off, 0 nodes off)",
+        "360": "exit 0 (total offset 1px, 0 nodes off)"
+      },
+      "rounds": {
+        "1440": 4,
+        "360": 3
+      },
+      "gate": {
+        "1440": {
+          "round": "iter4 (--full, final; extra round via rounds.mjs decide extend)",
+          "contentDiff": {
+            "red": 0,
+            "yellow": 0
+          },
+          "pixel": {
+            "differingPct": 0.0,
+            "alignedPct": 0.0,
+            "deltaH": 0,
+            "offsetSteps": 0
+          },
+          "clipped": 0,
+          "overflow": "none (scrollWidth 1440)",
+          "chromeParity": "pass (header 13/13 texts, footer rest-state 8/8 opacity:0 on both sides)",
+          "cropCompare": {
+            "header": "100.00%",
+            "footer": "100.00%"
+          },
+          "verdict": "PASS"
+        },
+        "360": {
+          "round": "iter3 (--full, confirmation)",
+          "contentDiff": {
+            "red": 0,
+            "yellow": 0
+          },
+          "pixel": {
+            "differingPct": 0.92,
+            "alignedPct": 0.28,
+            "deltaH": -1,
+            "offsetSteps": 5,
+            "totalShiftPx": 5
+          },
+          "clipped": 0,
+          "overflow": "none (scrollWidth 360)",
+          "chromeParity": "pass",
+          "cropCompare": {
+            "header": "99.95%",
+            "footer": "99.27%"
+          },
+          "verdict": "PASS"
+        },
+        "capProbe": "PASS at 2560 (0 of 6 rows failed)"
+      },
+      "headerContract": {
+        "recorded": "stardust/chrome/header-contract.json (live), stardust/chrome/header-build.json (prototype)",
+        "rounds": 3,
+        "result": "PASS (compare-3: 0 errors, 0 warnings); desktop search panel 650x39 at x641 (input 605x31, close 34x34) identical on both sides",
+        "rootCause": "the live open-state was recorded under html[data-size=large]{zoom:110%} (explorer clicked the A+ toggle; fontSize cookie persists). Lifted CSS (input 550px, line-height 1.15, close 31px) kept; text-size toggle + cookie implemented as on live",
+        "decision": "rounds.mjs decide extend on index-1440/prototype (evidence header-contract-iter3.txt) for one final confirmation round"
+      },
+      "residuals": [
+        "360: 1px offset steps from fractional live heights (spotlight bottom 3350.x) — aligned 0.28%, within the 8px bound",
+        "fonts: Inter/Mulish self-hosted as the variable woff2 faces Google serves to Chrome (same OFL family the live page renders, opsz axis) instead of the static TTF instances captured by extract",
+        "news/spotlight/hero images use the 1536w renditions at every width (live serves 768w at 360 via srcset)",
+        "hero and header load-time fadeIn (classes in the live markup) were not observed by motion-observe (ran after load) and are not implemented"
+      ],
+      "motion": {
+        "observed": [
+          "scroll-entrance fadeIn (animate.css 1750ms, fill both) added once on viewport entry to 13 elements: 4 statistics, spotlight title + cards, testimonial, news title + cards, back-to-top, footer top/center/bottom",
+          "hover: arrow-link icon background (300ms), footer pill links background/color (300ms)",
+          "transitions on hover: background-position-x, transform, font-weight, text-decoration-color, right (search corner) — counts match",
+          "360 drawer: burger toggle, menu fadeIn 1750ms, burger spans transform/width 300ms",
+          "1440 search: trigger toggles form + hides utility links; closes by toggle/close button/click outside"
+        ],
+        "implemented": [
+          "IntersectionObserver (threshold 0, once) removing .scrolling and adding animate__animated animate__fadeIn — mirrors the live in-viewport check",
+          "hover rules lifted from source CSS",
+          "burger drawer toggle (is-active) with lifted open-state CSS",
+          "desktop search open/close state machine",
+          "back-to-top click scrolls to top",
+          "text-size toggle: html[data-size] small 90% / large 110% zoom, fontSize cookie restored on load"
+        ],
+        "dead": [
+          "header scroll-morph (header static on live)",
+          "primary-nav dropdowns (no hover/click reveal recorded by chrome-explore)"
+        ],
+        "compare": "motion-compare: 12 parity, 0 missing, 0 extra"
+      },
+      "portations": [
+        "spotlight card clip-shape SVGs (6 per card, as live) lifted verbatim from the captured DOM",
+        "icon glyphs inlined as the source's own data-URI SVGs",
+        "virtual-tour module and search form carried over hidden (display:none on the live home page)"
+      ],
+      "updatedAt": "2026-11-30"
+    }
+  }
+}

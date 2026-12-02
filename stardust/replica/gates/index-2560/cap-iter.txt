@@ -1,0 +1,15 @@
+cap-probe  base 1440 → probe 2560 (from DESIGN.json)
+live   https://michener.ca/
+  modules  5 sections: capped 1400 ×1, 1335 ×1, 1200 ×1, 1150 ×1, 990 ×1 · full-bleed ×0
+  contentMaxWidth fluid · shellMaxWidth fluid · root #main
+build  http://localhost:8791/index-proposed.html
+  modules  5 sections: capped 1400 ×1, 1335 ×1, 1200 ×1, 1150 ×1, 990 ×1 · full-bleed ×0
+  contentMaxWidth fluid · shellMaxWidth fluid · root #main
+rows
+  ✓ content cap: fluid on both sides — no wrapper, no shared module cap
+  ✓ module 1/5: 990px = 990px
+  ✓ module 2/5: 1400px = 1400px
+  ✓ module 3/5: 1150px = 1150px
+  ✓ module 4/5: 1335px = 1335px
+  ✓ module 5/5: 1200px = 1200px
+cap-probe: PASS at 2560 — 0 of 6 rows failed (evidence stardust/replica/gates/index-2560/cap-iter.json)

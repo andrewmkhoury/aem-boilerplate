@@ -1,0 +1,407 @@
+{
+  "_provenance": {
+    "writtenBy": "skills/replica/scripts/cap-probe.mjs",
+    "writtenAt": "2026-11-30T17:29:35.280Z",
+    "baseWidth": 1440,
+    "urls": [
+      "https://michener.ca/",
+      "http://localhost:8791/index-proposed.html"
+    ],
+    "probeWidth": 2560,
+    "probeNote": "from DESIGN.json",
+    "tolerance": 20
+  },
+  "urls": [
+    "https://michener.ca/",
+    "http://localhost:8791/index-proposed.html"
+  ],
+  "probeNote": "from DESIGN.json",
+  "live": {
+    "baseWidth": 1440,
+    "probeWidth": 2560,
+    "root": {
+      "selector": "#main",
+      "isBody": false,
+      "leaves": 34,
+      "w2": 2560
+    },
+    "origins": [
+      {
+        "kind": "module",
+        "px": 930,
+        "via": "other",
+        "selector": "#main > div.hp--banner-module > div.banner--content",
+        "tier": 2,
+        "share": 0.06,
+        "section": 0,
+        "w1": 730,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 500,
+        "via": "fixed",
+        "selector": "#main > div.hp--banner-module > div.banner--content > p.banner--text.no-delay",
+        "tier": 3,
+        "share": 0.03,
+        "section": 0,
+        "w1": 500,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 990,
+        "via": "other",
+        "selector": "#main > div.hp--banner-module > div.banner--buttons.no-delay",
+        "tier": 2,
+        "share": 0.06,
+        "section": 0,
+        "w1": 890,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 1400,
+        "via": "max-width",
+        "selector": "#main > div.hp--statistics-module > div.statistics--cards",
+        "tier": 2,
+        "share": 0.26,
+        "section": 1,
+        "w1": 1130,
+        "maxWidth": "1200px"
+      },
+      {
+        "kind": "module",
+        "px": 410,
+        "via": "other",
+        "selector": "#learn-more-about-michener",
+        "tier": 2,
+        "share": 0.03,
+        "section": 1,
+        "w1": 310,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 300,
+        "via": "max-width",
+        "selector": "#main > div.hp--link-banner-module > h3.link--banner-header.scrolling",
+        "tier": 2,
+        "share": 0.03,
+        "section": 2,
+        "w1": 250,
+        "maxWidth": "300px"
+      },
+      {
+        "kind": "module",
+        "px": 1150,
+        "via": "max-width",
+        "selector": "#main > div.hp--link-banner-module > div.link--banner-cards.scrolling",
+        "tier": 2,
+        "share": 0.18,
+        "section": 2,
+        "w1": 1180,
+        "maxWidth": "1150px"
+      },
+      {
+        "kind": "module",
+        "px": 1335,
+        "via": "max-width",
+        "selector": "#main > div.hp--testimonial-module > div.testimonial--container.scrolling > p.testimonial--content",
+        "tier": 3,
+        "share": 0.03,
+        "section": 3,
+        "w1": 1005,
+        "maxWidth": "1335px"
+      },
+      {
+        "kind": "module",
+        "px": 466,
+        "via": "other",
+        "selector": "#main > div.hp--testimonial-module > div.testimonial--container.scrolling > p.testimonial--author",
+        "tier": 3,
+        "share": 0.03,
+        "section": 3,
+        "w1": 351,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 425,
+        "via": "other",
+        "selector": "#main > div.hp--an-module > h3.an--header.scrolling",
+        "tier": 2,
+        "share": 0.03,
+        "section": 4,
+        "w1": 320,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 1200,
+        "via": "max-width",
+        "selector": "#main > div.hp--an-module > div.an--cards.scrolling",
+        "tier": 2,
+        "share": 0.29,
+        "section": 4,
+        "w1": 1020,
+        "maxWidth": "1200px"
+      }
+    ],
+    "modules": [
+      {
+        "index": 0,
+        "selector": "#main > div.hp--banner-module",
+        "px": 990,
+        "capSelector": "#main > div.hp--banner-module > div.banner--buttons.no-delay"
+      },
+      {
+        "index": 1,
+        "selector": "#main > div.hp--statistics-module",
+        "px": 1400,
+        "capSelector": "#main > div.hp--statistics-module > div.statistics--cards"
+      },
+      {
+        "index": 2,
+        "selector": "#main > div.hp--link-banner-module",
+        "px": 1150,
+        "capSelector": "#main > div.hp--link-banner-module > div.link--banner-cards.scrolling"
+      },
+      {
+        "index": 3,
+        "selector": "#main > div.hp--testimonial-module",
+        "px": 1335,
+        "capSelector": "#main > div.hp--testimonial-module > div.testimonial--container.scrolling > p.testimonial--content"
+      },
+      {
+        "index": 4,
+        "selector": "#main > div.hp--an-module",
+        "px": 1200,
+        "capSelector": "#main > div.hp--an-module > div.an--cards.scrolling"
+      }
+    ],
+    "shellMaxWidth": null,
+    "contentMaxWidth": null,
+    "contentFrom": null,
+    "maxCap": 1400,
+    "fluid": false,
+    "probeNote": "pinned",
+    "candidates": 91
+  },
+  "build": {
+    "baseWidth": 1440,
+    "probeWidth": 2560,
+    "root": {
+      "selector": "#main",
+      "isBody": false,
+      "leaves": 34,
+      "w2": 2560
+    },
+    "origins": [
+      {
+        "kind": "module",
+        "px": 930,
+        "via": "other",
+        "selector": "#main > section.hero > div.hero__content",
+        "tier": 2,
+        "share": 0.06,
+        "section": 0,
+        "w1": 730,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 500,
+        "via": "fixed",
+        "selector": "#main > section.hero > div.hero__content > p.hero__lede",
+        "tier": 3,
+        "share": 0.03,
+        "section": 0,
+        "w1": 500,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 990,
+        "via": "other",
+        "selector": "#main > section.hero > div.hero__actions",
+        "tier": 2,
+        "share": 0.06,
+        "section": 0,
+        "w1": 890,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 1400,
+        "via": "max-width",
+        "selector": "#main > section.stats > div.stats__list",
+        "tier": 2,
+        "share": 0.26,
+        "section": 1,
+        "w1": 1130,
+        "maxWidth": "1200px"
+      },
+      {
+        "kind": "module",
+        "px": 410,
+        "via": "other",
+        "selector": "#main > section.stats > a.arrow-link.stats__more",
+        "tier": 2,
+        "share": 0.03,
+        "section": 1,
+        "w1": 310,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 300,
+        "via": "max-width",
+        "selector": "#main > section.spotlight > h3.spotlight__title.scrolling",
+        "tier": 2,
+        "share": 0.03,
+        "section": 2,
+        "w1": 250,
+        "maxWidth": "300px"
+      },
+      {
+        "kind": "module",
+        "px": 1150,
+        "via": "max-width",
+        "selector": "#main > section.spotlight > div.spotlight__cards.scrolling",
+        "tier": 2,
+        "share": 0.18,
+        "section": 2,
+        "w1": 1180,
+        "maxWidth": "1150px"
+      },
+      {
+        "kind": "module",
+        "px": 1335,
+        "via": "max-width",
+        "selector": "section.testimonial > figure.testimonial__box.scrolling > blockquote.testimonial__blockquote > p.testimonial__quote",
+        "tier": 4,
+        "share": 0.03,
+        "section": 3,
+        "w1": 1005,
+        "maxWidth": "1335px"
+      },
+      {
+        "kind": "module",
+        "px": 466,
+        "via": "other",
+        "selector": "section.testimonial > figure.testimonial__box.scrolling > figcaption > p.testimonial__author",
+        "tier": 4,
+        "share": 0.03,
+        "section": 3,
+        "w1": 351,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 425,
+        "via": "other",
+        "selector": "#main > section.news > h3.news__title.scrolling",
+        "tier": 2,
+        "share": 0.03,
+        "section": 4,
+        "w1": 320,
+        "maxWidth": "none"
+      },
+      {
+        "kind": "module",
+        "px": 1200,
+        "via": "max-width",
+        "selector": "#main > section.news > div.news__cards.scrolling",
+        "tier": 2,
+        "share": 0.29,
+        "section": 4,
+        "w1": 1020,
+        "maxWidth": "1200px"
+      }
+    ],
+    "modules": [
+      {
+        "index": 0,
+        "selector": "#main > section.hero",
+        "px": 990,
+        "capSelector": "#main > section.hero > div.hero__actions"
+      },
+      {
+        "index": 1,
+        "selector": "#main > section.stats",
+        "px": 1400,
+        "capSelector": "#main > section.stats > div.stats__list"
+      },
+      {
+        "index": 2,
+        "selector": "#main > section.spotlight",
+        "px": 1150,
+        "capSelector": "#main > section.spotlight > div.spotlight__cards.scrolling"
+      },
+      {
+        "index": 3,
+        "selector": "#main > section.testimonial",
+        "px": 1335,
+        "capSelector": "section.testimonial > figure.testimonial__box.scrolling > blockquote.testimonial__blockquote > p.testimonial__quote"
+      },
+      {
+        "index": 4,
+        "selector": "#main > section.news",
+        "px": 1200,
+        "capSelector": "#main > section.news > div.news__cards.scrolling"
+      }
+    ],
+    "shellMaxWidth": null,
+    "contentMaxWidth": null,
+    "contentFrom": null,
+    "maxCap": 1400,
+    "fluid": false,
+    "probeNote": "pinned",
+    "candidates": 92
+  },
+  "compare": {
+    "probeWidth": 2560,
+    "rows": [
+      {
+        "ok": true,
+        "label": "content cap",
+        "detail": "fluid on both sides — no wrapper, no shared module cap",
+        "advisory": false
+      },
+      {
+        "ok": true,
+        "label": "module 1/5",
+        "detail": "990px = 990px",
+        "advisory": false
+      },
+      {
+        "ok": true,
+        "label": "module 2/5",
+        "detail": "1400px = 1400px",
+        "advisory": false
+      },
+      {
+        "ok": true,
+        "label": "module 3/5",
+        "detail": "1150px = 1150px",
+        "advisory": false
+      },
+      {
+        "ok": true,
+        "label": "module 4/5",
+        "detail": "1335px = 1335px",
+        "advisory": false
+      },
+      {
+        "ok": true,
+        "label": "module 5/5",
+        "detail": "1200px = 1200px",
+        "advisory": false
+      }
+    ],
+    "fails": 0,
+    "pass": true
+  },
+  "evidence": "stardust/replica/gates/index-2560/cap-iter.json"
+}

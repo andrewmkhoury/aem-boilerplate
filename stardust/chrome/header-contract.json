@@ -1,0 +1,1019 @@
+{
+ "tool": "chrome-explore",
+ "url": "https://michener.ca/",
+ "at": "2026-11-30T17:15:21.533Z",
+ "shots": "stardust/.work/chrome/header-contract",
+ "widths": {
+  "360": {
+   "root": "body>header",
+   "controls": [
+    {
+     "name": "return back to the homepage, michener institute of education logo",
+     "key": "return back to the homepage michener institute of education logo",
+     "role": "link",
+     "kind": "link",
+     "sel": "body>header>div:nth-of-type(1)>a",
+     "href": "https://michener.ca/",
+     "expanded": null,
+     "rect": [
+      50,
+      50,
+      300,
+      34
+     ],
+     "actions": {}
+    },
+    {
+     "name": "toggle the mobile menu open and close",
+     "key": "toggle the mobile menu open and close",
+     "role": "toggle",
+     "kind": "drawer",
+     "sel": "body>header>div:nth-of-type(2)>button",
+     "expanded": null,
+     "rect": [
+      280,
+      60,
+      50,
+      25
+     ],
+     "actions": {
+      "click": {
+       "opened": true,
+       "hidden": 0,
+       "panel": {
+        "links": [
+         {
+          "text": "Programs & Courses",
+          "href": "https://michener.ca/programs-courses/"
+         },
+         {
+          "text": "Admission & Registration",
+          "href": "https://michener.ca/admission-registration/"
+         },
+         {
+          "text": "Events",
+          "href": "https://michener.ca/events/"
+         },
+         {
+          "text": "Student Life",
+          "href": "https://michener.ca/student-life/"
+         },
+         {
+          "text": "About Michener",
+          "href": "https://michener.ca/about-michener/"
+         },
+         {
+          "text": "Continuing Education",
+          "href": "https://michener.ca/continuing-education/"
+         },
+         {
+          "text": "Alumni",
+          "href": "https://michener.ca/alumni/"
+         },
+         {
+          "text": "Partners",
+          "href": "https://michener.ca/partners/"
+         },
+         {
+          "text": "Helpful Links",
+          "href": "https://michener.ca/helpful-links/"
+         },
+         {
+          "text": "Donate",
+          "href": "https://michener.ca/donate-to-michener/"
+         }
+        ],
+        "headings": [],
+        "images": 0,
+        "inputs": [
+         "text"
+        ],
+        "buttons": [
+         "A",
+         "A",
+         "A",
+         "submit the keyword site search"
+        ],
+        "options": 0,
+        "rect": [
+         30,
+         30,
+         330,
+         808
+        ]
+       },
+       "expanded": null,
+       "focus": "trigger",
+       "scrollLock": false,
+       "motion": [
+        {
+         "kind": "transition",
+         "prop": "transform",
+         "ms": null,
+         "delay": null,
+         "easing": null,
+         "target": "span.arrow--icon"
+        },
+        {
+         "kind": "transition",
+         "prop": "transform",
+         "ms": 300,
+         "delay": 0,
+         "easing": "ease",
+         "target": "span"
+        },
+        {
+         "kind": "transition",
+         "prop": "width",
+         "ms": 300,
+         "delay": 0,
+         "easing": "ease",
+         "target": "span"
+        },
+        {
+         "kind": "animation",
+         "prop": "fadeIn",
+         "ms": 1750,
+         "delay": 0,
+         "easing": "linear",
+         "target": "div.menu--container"
+        }
+       ],
+       "shot": "360-001-toggle-the-mobile-menu-open-and-close-cl.png"
+      },
+      "key": {
+       "opened": true,
+       "hidden": 0,
+       "panel": {
+        "links": [
+         {
+          "text": "Programs & Courses",
+          "href": "https://michener.ca/programs-courses/"
+         },
+         {
+          "text": "Admission & Registration",
+          "href": "https://michener.ca/admission-registration/"
+         },
+         {
+          "text": "Events",
+          "href": "https://michener.ca/events/"
+         },
+         {
+          "text": "Student Life",
+          "href": "https://michener.ca/student-life/"
+         },
+         {
+          "text": "About Michener",
+          "href": "https://michener.ca/about-michener/"
+         },
+         {
+          "text": "Continuing Education",
+          "href": "https://michener.ca/continuing-education/"
+         },
+         {
+          "text": "Alumni",
+          "href": "https://michener.ca/alumni/"
+         },
+         {
+          "text": "Partners",
+          "href": "https://michener.ca/partners/"
+         },
+         {
+          "text": "Helpful Links",
+          "href": "https://michener.ca/helpful-links/"
+         },
+         {
+          "text": "Donate",
+          "href": "https://michener.ca/donate-to-michener/"
+         }
+        ],
+        "headings": [],
+        "images": 0,
+        "inputs": [
+         "text"
+        ],
+        "buttons": [
+         "A",
+         "A",
+         "A",
+         "submit the keyword site search"
+        ],
+        "options": 0,
+        "rect": [
+         30,
+         30,
+         330,
+         808
+        ]
+       },
+       "expanded": null,
+       "focus": "trigger",
+       "scrollLock": false,
+       "motion": [
+        {
+         "kind": "transition",
+         "prop": "transform",
+         "ms": 300,
+         "delay": 0,
+         "easing": "ease",
+         "target": "span"
+        },
+        {
+         "kind": "transition",
+         "prop": "width",
+         "ms": 300,
+         "delay": 0,
+         "easing": "ease",
+         "target": "span"
+        },
+        {
+         "kind": "animation",
+         "prop": "fadeIn",
+         "ms": 1750,
+         "delay": 0,
+         "easing": "linear",
+         "target": "div.menu--container"
+        }
+       ],
+       "shot": "360-002-toggle-the-mobile-menu-open-and-close-ke.png",
+       "tabReachesPanel": true
+      }
+     },
+     "close": {
+      "escape": false,
+      "focusReturn": false,
+      "outside": null,
+      "toggle": true
+     },
+     "children": [
+      {
+       "name": "Admission & Registration",
+       "key": "admission registration",
+       "role": "link",
+       "kind": "link",
+       "sel": "#menu-admission-registration",
+       "href": "https://michener.ca/admission-registration/",
+       "expanded": null,
+       "rect": [
+        78,
+        203,
+        235,
+        18
+       ],
+       "actions": {}
+      },
+      {
+       "name": "About Michener",
+       "key": "about michener",
+       "role": "link",
+       "kind": "link",
+       "sel": "#menu-about-michener",
+       "href": "https://michener.ca/about-michener/",
+       "expanded": null,
+       "rect": [
+        115,
+        347,
+        159,
+        18
+       ],
+       "actions": {}
+      },
+      {
+       "name": "A",
+       "key": "a",
+       "role": "toggle",
+       "kind": "menu",
+       "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(1)",
+       "expanded": null,
+       "rect": [
+        145,
+        678,
+        30,
+        30
+       ],
+       "actions": {
+        "click": null,
+        "key": null
+       }
+      },
+      {
+       "name": "A",
+       "key": "a",
+       "role": "toggle",
+       "kind": "menu",
+       "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(2)",
+       "expanded": null,
+       "rect": [
+        180,
+        678,
+        30,
+        30
+       ],
+       "actions": {
+        "click": null,
+        "key": null
+       }
+      },
+      {
+       "name": "A",
+       "key": "a",
+       "role": "toggle",
+       "kind": "menu",
+       "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(3)",
+       "expanded": null,
+       "rect": [
+        215,
+        678,
+        30,
+        30
+       ],
+       "actions": {
+        "click": null,
+        "key": null
+       }
+      },
+      {
+       "name": "Search",
+       "key": "search",
+       "role": "input",
+       "kind": "search",
+       "sel": "#search",
+       "expanded": null,
+       "rect": [
+        60,
+        780,
+        270,
+        28
+       ],
+       "actions": {},
+       "search": {
+        "probe": "programs",
+        "typeahead": {
+         "links": 0,
+         "options": 0
+        },
+        "submit": "https://michener.ca/?s={q}"
+       }
+      },
+      {
+       "name": "submit the keyword site search",
+       "key": "submit the keyword site search",
+       "role": "toggle",
+       "kind": "search",
+       "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>form>button:nth-of-type(1)",
+       "expanded": null,
+       "rect": [
+        295,
+        763,
+        35,
+        35
+       ],
+       "actions": {
+        "click": {
+         "opened": false,
+         "navigates": "https://michener.ca/?s="
+        },
+        "key": {
+         "opened": false,
+         "navigates": "https://michener.ca/?s="
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "scroll": [
+    {
+     "at": "top",
+     "y": 0,
+     "top": 0,
+     "height": 153,
+     "position": "relative",
+     "inView": true
+    },
+    {
+     "at": "down",
+     "y": 1000,
+     "top": -1000,
+     "height": 153,
+     "position": "relative",
+     "inView": false
+    },
+    {
+     "at": "up",
+     "y": 700,
+     "top": -700,
+     "height": 153,
+     "position": "relative",
+     "inView": false
+    },
+    {
+     "at": "back",
+     "y": 0,
+     "top": 0,
+     "height": 153,
+     "position": "relative",
+     "inView": true
+    }
+   ],
+   "states": 2,
+   "truncated": null,
+   "loads": 2,
+   "requests": 60,
+   "maxRequests": 600,
+   "inputsSkipped": 0,
+   "watch": {
+    "status": "not-triggered"
+   }
+  },
+  "1440": {
+   "root": "body>header",
+   "controls": [
+    {
+     "name": "return back to the homepage, michener institute of education logo",
+     "key": "return back to the homepage michener institute of education logo",
+     "role": "link",
+     "kind": "link",
+     "sel": "body>header>div:nth-of-type(1)>a",
+     "href": "https://michener.ca/",
+     "expanded": null,
+     "rect": [
+      110,
+      110,
+      250,
+      56
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Programs & Courses",
+     "key": "programs courses",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-programs-courses",
+     "href": "https://michener.ca/programs-courses/",
+     "expanded": null,
+     "rect": [
+      680,
+      131,
+      159,
+      23
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Admission & Registration",
+     "key": "admission registration",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-admission-registration",
+     "href": "https://michener.ca/admission-registration/",
+     "expanded": null,
+     "rect": [
+      859,
+      131,
+      195,
+      23
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Events",
+     "key": "events",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-events",
+     "href": "https://michener.ca/events/",
+     "expanded": null,
+     "rect": [
+      1073,
+      131,
+      53,
+      23
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Student Life",
+     "key": "student life",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-student-life",
+     "href": "https://michener.ca/student-life/",
+     "expanded": null,
+     "rect": [
+      1146,
+      131,
+      94,
+      23
+     ],
+     "actions": {}
+    },
+    {
+     "name": "About Michener",
+     "key": "about michener",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-about-michener",
+     "href": "https://michener.ca/about-michener/",
+     "expanded": null,
+     "rect": [
+      1260,
+      131,
+      125,
+      23
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Continuing Education",
+     "key": "continuing education",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-continuing-education",
+     "href": "https://michener.ca/continuing-education/",
+     "expanded": null,
+     "rect": [
+      607,
+      30,
+      163,
+      16
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Alumni",
+     "key": "alumni",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-alumni",
+     "href": "https://michener.ca/alumni/",
+     "expanded": null,
+     "rect": [
+      800,
+      30,
+      52,
+      16
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Partners",
+     "key": "partners",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-partners",
+     "href": "https://michener.ca/partners/",
+     "expanded": null,
+     "rect": [
+      883,
+      30,
+      64,
+      16
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Helpful Links",
+     "key": "helpful links",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-helpful-links",
+     "href": "https://michener.ca/helpful-links/",
+     "expanded": null,
+     "rect": [
+      977,
+      30,
+      99,
+      16
+     ],
+     "actions": {}
+    },
+    {
+     "name": "Donate",
+     "key": "donate",
+     "role": "link",
+     "kind": "link",
+     "sel": "#menu-donate",
+     "href": "https://michener.ca/donate-to-michener/",
+     "expanded": null,
+     "rect": [
+      1106,
+      30,
+      54,
+      16
+     ],
+     "actions": {}
+    },
+    {
+     "name": "A",
+     "key": "a",
+     "role": "toggle",
+     "kind": "menu",
+     "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(1)",
+     "expanded": null,
+     "rect": [
+      1190,
+      20,
+      35,
+      35
+     ],
+     "actions": {
+      "hover": null,
+      "click": null,
+      "key": null
+     }
+    },
+    {
+     "name": "A",
+     "key": "a",
+     "role": "toggle",
+     "kind": "menu",
+     "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(2)",
+     "expanded": null,
+     "rect": [
+      1230,
+      20,
+      35,
+      35
+     ],
+     "actions": {
+      "hover": null,
+      "click": null,
+      "key": null
+     }
+    },
+    {
+     "name": "A",
+     "key": "a",
+     "role": "toggle",
+     "kind": "menu",
+     "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(3)",
+     "expanded": null,
+     "rect": [
+      1270,
+      20,
+      35,
+      35
+     ],
+     "actions": {
+      "hover": null,
+      "click": null,
+      "key": null
+     }
+    },
+    {
+     "name": "open the site search",
+     "key": "open the site search",
+     "role": "toggle",
+     "kind": "search",
+     "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>button",
+     "expanded": null,
+     "rect": [
+      1375,
+      23,
+      30,
+      30
+     ],
+     "actions": {
+      "hover": null,
+      "click": {
+       "opened": true,
+       "hidden": 8,
+       "panel": {
+        "links": [],
+        "headings": [],
+        "images": 0,
+        "inputs": [
+         "text"
+        ],
+        "buttons": [
+         "close the site search"
+        ],
+        "options": 0,
+        "rect": [
+         641,
+         17,
+         650,
+         39
+        ]
+       },
+       "expanded": null,
+       "focus": "trigger",
+       "scrollLock": false,
+       "motion": [
+        {
+         "kind": "transition",
+         "prop": "right",
+         "ms": null,
+         "delay": null,
+         "easing": null,
+         "target": "span"
+        }
+       ],
+       "shot": "1440-001-open-the-site-search-click.png"
+      },
+      "key": {
+       "opened": true,
+       "hidden": 8,
+       "panel": {
+        "links": [],
+        "headings": [],
+        "images": 0,
+        "inputs": [
+         "text"
+        ],
+        "buttons": [
+         "close the site search"
+        ],
+        "options": 0,
+        "rect": [
+         641,
+         17,
+         650,
+         39
+        ]
+       },
+       "expanded": null,
+       "focus": "trigger",
+       "scrollLock": false,
+       "motion": [],
+       "shot": "1440-002-open-the-site-search-key.png",
+       "tabReachesPanel": true
+      }
+     },
+     "close": {
+      "escape": false,
+      "focusReturn": false,
+      "outside": true,
+      "toggle": true
+     },
+     "children": [
+      {
+       "name": "Search",
+       "key": "search",
+       "role": "input",
+       "kind": "search",
+       "sel": "#search",
+       "expanded": null,
+       "rect": [
+        641,
+        20,
+        605,
+        31
+       ],
+       "actions": {},
+       "search": {
+        "probe": "programs",
+        "typeahead": {
+         "links": 0,
+         "options": 0
+        },
+        "submit": "https://michener.ca/?s={q}"
+       }
+      },
+      {
+       "name": "close the site search",
+       "key": "close the site search",
+       "role": "toggle",
+       "kind": "search",
+       "sel": "body>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>form>button:nth-of-type(2)",
+       "expanded": null,
+       "rect": [
+        1257,
+        19,
+        34,
+        34
+       ],
+       "actions": {
+        "hover": null,
+        "click": {
+         "opened": true,
+         "hidden": 2,
+         "panel": {
+          "links": [
+           {
+            "text": "Continuing Education",
+            "href": "https://michener.ca/continuing-education/"
+           },
+           {
+            "text": "Alumni",
+            "href": "https://michener.ca/alumni/"
+           },
+           {
+            "text": "Partners",
+            "href": "https://michener.ca/partners/"
+           },
+           {
+            "text": "Helpful Links",
+            "href": "https://michener.ca/helpful-links/"
+           },
+           {
+            "text": "Donate",
+            "href": "https://michener.ca/donate-to-michener/"
+           }
+          ],
+          "headings": [],
+          "images": 0,
+          "inputs": [],
+          "buttons": [
+           "A",
+           "A",
+           "A"
+          ],
+          "options": 0,
+          "rect": [
+           524,
+           22,
+           767,
+           39
+          ]
+         },
+         "expanded": null,
+         "focus": "body",
+         "scrollLock": false,
+         "motion": [
+          {
+           "kind": "transition",
+           "prop": "transform",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "right",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "span"
+          },
+          {
+           "kind": "transition",
+           "prop": "outline-color",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "outline-offset",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "outline-width",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "button.btn"
+          }
+         ],
+         "shot": "1440-003-close-the-site-search-click.png"
+        },
+        "key": {
+         "opened": true,
+         "hidden": 2,
+         "panel": {
+          "links": [
+           {
+            "text": "Continuing Education",
+            "href": "https://michener.ca/continuing-education/"
+           },
+           {
+            "text": "Alumni",
+            "href": "https://michener.ca/alumni/"
+           },
+           {
+            "text": "Partners",
+            "href": "https://michener.ca/partners/"
+           },
+           {
+            "text": "Helpful Links",
+            "href": "https://michener.ca/helpful-links/"
+           },
+           {
+            "text": "Donate",
+            "href": "https://michener.ca/donate-to-michener/"
+           }
+          ],
+          "headings": [],
+          "images": 0,
+          "inputs": [],
+          "buttons": [
+           "A",
+           "A",
+           "A"
+          ],
+          "options": 0,
+          "rect": [
+           524,
+           22,
+           767,
+           39
+          ]
+         },
+         "expanded": null,
+         "focus": "body",
+         "scrollLock": false,
+         "motion": [
+          {
+           "kind": "transition",
+           "prop": "outline-color",
+           "ms": 300,
+           "delay": 0,
+           "easing": "ease",
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "outline-offset",
+           "ms": 300,
+           "delay": 0,
+           "easing": "ease",
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "outline-width",
+           "ms": 300,
+           "delay": 0,
+           "easing": "ease",
+           "target": "button.btn"
+          },
+          {
+           "kind": "transition",
+           "prop": "transform",
+           "ms": null,
+           "delay": null,
+           "easing": null,
+           "target": "button.btn"
+          }
+         ],
+         "shot": "1440-004-close-the-site-search-key.png",
+         "tabReachesPanel": false
+        }
+       },
+       "close": {
+        "escape": false,
+        "focusReturn": false,
+        "outside": false,
+        "toggle": false
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "scroll": [
+    {
+     "at": "top",
+     "y": 0,
+     "top": 0,
+     "height": 226,
+     "position": "relative",
+     "inView": true
+    },
+    {
+     "at": "down",
+     "y": 1000,
+     "top": -1000,
+     "height": 226,
+     "position": "relative",
+     "inView": false
+    },
+    {
+     "at": "up",
+     "y": 700,
+     "top": -700,
+     "height": 226,
+     "position": "relative",
+     "inView": false
+    },
+    {
+     "at": "back",
+     "y": 0,
+     "top": 0,
+     "height": 226,
+     "position": "relative",
+     "inView": true
+    }
+   ],
+   "states": 4,
+   "truncated": null,
+   "loads": 1,
+   "requests": 31,
+   "maxRequests": 600,
+   "inputsSkipped": 0,
+   "watch": {
+    "status": "not-triggered"
+   }
+  }
+ },
+ "probe": "programs"
+}

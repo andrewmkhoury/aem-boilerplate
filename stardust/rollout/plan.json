@@ -1,0 +1,43 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:rollout/plan",
+    "writtenAt": "2026-11-30T17:38:52.576Z",
+    "readArtifacts": [
+      "stardust/rollout/coverage"
+    ],
+    "stardustVersion": "0.0.0"
+  },
+  "generatedAt": "2026-11-30T17:38:52.576Z",
+  "fragments": [],
+  "deliveryOrder": [
+    "index"
+  ],
+  "steps": [
+    {
+      "slug": "index",
+      "path": "/",
+      "templateId": "index",
+      "status": "pending",
+      "isRepresentative": true,
+      "convert": [
+        {
+          "id": "stat-tiles",
+          "edsBlockName": "stat-tiles"
+        },
+        {
+          "id": "spotlight-cards",
+          "edsBlockName": "spotlight-cards"
+        },
+        {
+          "id": "testimonial-quote",
+          "edsBlockName": "testimonial-quote"
+        },
+        {
+          "id": "news-cards",
+          "edsBlockName": "news-cards"
+        }
+      ],
+      "reuse": []
+    }
+  ]
+}

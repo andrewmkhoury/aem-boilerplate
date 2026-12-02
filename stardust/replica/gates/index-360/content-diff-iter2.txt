@@ -1,0 +1,21 @@
+[live-session] waiting to pace live navigations to michener.ca (4000 ms apart, 1 max parallel; STARDUST_LIVE_PACE_MS / STARDUST_LIVE_MAX_PARALLEL; 0 disables either) — first wait 3898 ms
+
+Content diff @ 360px (profile "generic", roots: #main, header, footer)
+root "#main"
+  source: 42 text nodes — 10 headings, 3 eyebrows, 10 CTAs, 19 body; 8 img
+  build: 42 text nodes — 10 headings, 3 eyebrows, 10 CTAs, 19 body; 8 img
+  editable texts (outermost h*/p/ul/ol): source 24 / build 24
+  attributes (placeholder/aria-label/title): source 17 / build 17; icons: source 27 / build 27
+root "header"
+  source: 30 text nodes — 1 headings, 0 eyebrows, 24 CTAs, 5 body; 1 img
+  build: 30 text nodes — 1 headings, 0 eyebrows, 24 CTAs, 5 body; 1 img
+  editable texts (outermost h*/p/ul/ol): source 3 / build 3
+  attributes (placeholder/aria-label/title): source 11 / build 11; icons: source 2 / build 2
+root "footer"
+  source: 9 text nodes — 0 headings, 0 eyebrows, 6 CTAs, 3 body; 2 img
+  build: 9 text nodes — 0 headings, 0 eyebrows, 6 CTAs, 3 body; 2 img
+  editable texts (outermost h*/p/ul/ol): source 3 / build 3
+  attributes (placeholder/aria-label/title): source 12 / build 12; icons: source 5 / build 5
+
+Findings: none — content + roles match
+Tiers: looks-same 🔴 0 · nothing-lost 🟡 0 · accepted 🟢 0 (owner 0, auto 0) · advisory 0

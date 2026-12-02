@@ -1,0 +1,160 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:dynamics",
+    "writtenAt": "2026-11-30T18:33:38.239Z",
+    "note": "probe values recorded on the source in replica Phase 2; checks replay in Phase 5; D2: search replay scoped to the run corpus (1 migrated page) — the source probe stays recorded under sourceProbe",
+    "updatedAt": "2026-11-30T18:33:27.484Z"
+  },
+  "method": "replica D2: query index from helix-query.yaml + /search widget; card bands static snapshot; tags scaffolded off pending owner; checks replayed on the aem.live origin",
+  "features": [
+    {
+      "id": "s-site-search-form",
+      "feature": "header search form (GET /?s=)",
+      "class": "S",
+      "pages": 1,
+      "disposition": "index-backed",
+      "reproducibility": "self",
+      "status": "done",
+      "checks": [
+        {
+          "type": "search-query",
+          "path": "/search",
+          "param": "q",
+          "term": "applied health",
+          "resultSelector": ".search-result",
+          "titleSelector": ".search-result h3 a",
+          "expectIncludes": "Applied Health Sciences Education | The Michener Institute",
+          "expectCount": 1,
+          "expectTitles": [
+            "Applied Health Sciences Education | The Michener Institute"
+          ],
+          "parityNote": "run scope is 1 page (site-plan); the index holds the 1 migrated page. Source probe (term ultrasound, 8 result pages x 6 on the full source corpus) is not reproducible inside this scope",
+          "sourceProbe": {
+            "term": "ultrasound",
+            "source": {
+              "resultPages": 8,
+              "perPage": 6
+            },
+            "expectTitles": [
+              "Ultrasound Program",
+              "Diaphragm Ultrasound: Physiology and Technique",
+              "Ultrasound Guided Thyroid Biopsy"
+            ],
+            "expectIncludes": "Ultrasound Program"
+          }
+        }
+      ],
+      "verifiedBy": "search-query PASS: 1 result for \"applied health\" = the 1 indexed page; /query-index.json total 1"
+    },
+    {
+      "id": "l-home-card-bands",
+      "feature": "Spotlight + News card bands (3 + 3)",
+      "class": "L",
+      "pages": 1,
+      "disposition": "static-snapshot",
+      "reproducibility": "needs-business-decision",
+      "status": "interim",
+      "checks": [
+        {
+          "type": "dom-count",
+          "path": "/",
+          "selector": ".spotlight-card",
+          "min": 3
+        },
+        {
+          "type": "dom-count",
+          "path": "/",
+          "selector": ".news-card",
+          "min": 3
+        }
+      ],
+      "verifiedBy": "dom-count PASS: 3 .spotlight-card, 3 .news-card"
+    },
+    {
+      "id": "a-cms-app-settings-object-datalayer",
+      "feature": "dataLayer settings object",
+      "class": "A",
+      "pages": 1,
+      "disposition": "static-snapshot",
+      "reproducibility": "self",
+      "status": "pending",
+      "checks": []
+    },
+    {
+      "id": "t-tags-analytics-marketing",
+      "feature": "GTM, Google Analytics/Ads, Meta, LinkedIn, X/Twitter, Metricool pixels (rows 6–16 + hosts www.google.com, px.ads.linkedin.com merged)",
+      "class": "T",
+      "pages": 1,
+      "disposition": "embed-passthrough",
+      "reproducibility": "needs-business-decision",
+      "status": "scaffolded-awaiting-owner",
+      "checks": [
+        {
+          "type": "consent-gate",
+          "path": "/",
+          "forbiddenHosts": [
+            "www.googletagmanager.com",
+            "www.google-analytics.com",
+            "connect.facebook.net",
+            "snap.licdn.com",
+            "static.ads-twitter.com",
+            "tracker.metricool.com"
+          ]
+        }
+      ],
+      "owner": "which tags run on the new host, property ids (martech not requested → scaffolded off)",
+      "verifiedBy": "consent-gate PASS: no request to 6 tag hosts"
+    },
+    {
+      "id": "t-ecwid-store-script",
+      "feature": "Ecwid store script (app.ecwid.com)",
+      "class": "T",
+      "pages": 1,
+      "disposition": "static-snapshot",
+      "reproducibility": "needs-business-decision",
+      "status": "interim",
+      "checks": [],
+      "owner": "is the Ecwid store used on migrated pages? none on home — undecided, revisit at rollout"
+    },
+    {
+      "id": "x-portal-links",
+      "feature": "MyMichener / Self-Service / MichBrite portal links",
+      "class": "X",
+      "pages": 1,
+      "disposition": "embed-passthrough",
+      "reproducibility": "self",
+      "status": "pending",
+      "checks": []
+    },
+    {
+      "id": "r-text-size-control",
+      "feature": "text-size control (A A A)",
+      "class": "R",
+      "pages": 1,
+      "disposition": "rebuild-native",
+      "reproducibility": "self",
+      "status": "done",
+      "checks": [
+        {
+          "type": "no-page-errors",
+          "paths": [
+            "/",
+            "/search?q=applied+health"
+          ]
+        }
+      ],
+      "verifiedBy": "no-page-errors PASS on / and /search; control behaviour gated in the header contract (recreate)"
+    },
+    {
+      "id": "r-cookie-consent",
+      "feature": "cookie notice (\"We Use Cookies\", Accept)",
+      "class": "R",
+      "pages": 1,
+      "disposition": "rebuild-native",
+      "reproducibility": "needs-business-decision",
+      "status": "interim",
+      "checks": [],
+      "owner": "CMP on the new host; interim = no tags fire, banner not shown until martech is enabled"
+    }
+  ]
+}

@@ -1,148 +1,198 @@
-@import url('brand.css');
-
-/* stylelint-disable no-descending-specificity -- consolidated variant file */
+/*
+ * Copyright 2020 Adobe. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
 
 /*
- * Clark Lanting - Edge Delivery Services
- * Design system migrated from https://clarklanting.com/ (tokens in brand.css).
- * Legacy WKND block styles remain in their blocks and use the same tokens.
+ * Michener (michener.ca) — same-design migration foundation.
+ * Tokens and base layer lifted verbatim from the gated replica prototype
+ * (stardust/prototypes/index-proposed.css). The prototype lays out with the
+ * UA default box model (content-box) and sets border-box per element, so no
+ * global border-box reset is added here: block CSS lifted from it keeps its geometry.
  */
 
 :root {
-  /* colors */
-  --background-color: var(--brand-background);
-  --text-color: var(--brand-text);
-  --heading-color: var(--brand-heading);
-  --text-color-muted: var(--brand-muted);
-  --text-color-subtle: var(--brand-text);
-  --accent-color: var(--brand-accent);
-  --light-color: var(--brand-surface);
-  --dark-color: var(--brand-background);
-  --cream-color: #f5f0e8;
-  --forest-color: #1a3a2e;
-  --border-color: var(--brand-border);
-  --border-color-light: var(--brand-border);
+  /* brand palette (prototype :root) */
+  --font-primary: inter, inter-fallback, sans-serif;
+  --font-secondary: mulish, mulish-fallback, sans-serif;
+  --black: #000;
+  --white: #fff;
+  --light-grey: #d3d3d3;
+  --light-grey-2: #f3f4f7;
+  --light-grey-3: #e4e4e4;
+  --dark-blue: #192958;
+  --light-blue: #255caa;
+  --red: #c0233c;
+  --light-red: #ca4858;
+  --dark-red: #5a101c;
+  --white-10: hsl(0deg 0% 100% / 10%);
+  --white-05: hsl(0deg 0% 100% / 5%);
+  --grey-25: hsl(0deg 0% 89.4% / 25%);
+  --grey-15: hsl(0deg 0% 89.4% / 15%);
+  --red-10: rgb(192 35 60 / 10%);
+  --dark-blue-50: rgb(25 41 88 / 50%);
+  --dark-blue-20: rgb(25 41 88 / 20%);
+  --dark-blue-15: rgb(25 41 88 / 15%);
+  --dark-blue-10: rgb(25 41 88 / 10%);
+  --dark-blue-05: rgb(25 41 88 / 5%);
+  --dark-blue-04: rgb(25 41 88 / 4%);
+  --light-blue-20: rgb(37 92 170 / 20%);
+  --light-blue-15: rgb(37 92 170 / 15%);
+  --light-blue-05: rgb(37 92 170 / 5%);
+  --light-blue-04: rgb(37 92 170 / 4%);
+  --page-wide: 40px;
 
-  /* fonts */
-  --body-font-family: var(--brand-body-font);
-  --heading-font-family: var(--brand-heading-font);
+  /* boilerplate aliases (stock blocks read these) */
+  --background-color: var(--light-grey-2);
+  --light-color: var(--light-grey-2);
+  --dark-color: var(--dark-blue);
+  --text-color: var(--black);
+  --link-color: var(--light-blue);
+  --link-hover-color: var(--dark-blue);
+  --body-font-family: var(--font-primary);
+  --heading-font-family: var(--font-primary);
 
-  /* body sizes (mobile-first) */
-  --body-font-size-m: 16px;
-  --body-font-size-s: 14px;
-  --body-font-size-xs: 12px;
-
-  /* heading sizes (mobile-first) */
-  --heading-font-size-xxl: var(--brand-h1-size);
-  --heading-font-size-xl: var(--brand-h2-size);
-  --heading-font-size-l: var(--brand-h3-size);
-  --heading-font-size-m: 18px;
-  --heading-font-size-s: 16px;
-  --heading-font-size-xs: 14px;
-
-  /* spacing */
-  --section-padding: var(--brand-section-space) 0;
-  --container-max-width: var(--brand-container-max);
-  --container-narrow-max-width: 768px;
-  --container-padding: 0 var(--brand-gutter);
-  --gap-xs: 12px;
-  --gap-sm: 8px;
-  --gap-md: 16px;
-  --gap-lg: 24px;
-  --gap-xl: 32px;
-  --gap-2xl: 48px;
-  --gap-3xl: 64px;
-
-  /* nav height */
-  --nav-height: 64px;
-
-  /* buttons */
-  --button-font-family: syncopate, syncopate-fallback, sans-serif;
-  --button-font-size: 14px;
-  --button-font-weight: 700;
-  --button-letter-spacing: 0.98px;
-  --button-border-radius: 9999px;
-  --button-padding: 13px 32px 11px;
-  --button-transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s,
-    color 0.15s, border-color 0.15s;
-  --btn-shadow: var(--accent-color);
-
-  /* links */
-  --link-color: var(--brand-link);
-  --link-hover-color: var(--brand-link-hover);
-
-  /* transitions */
-  --transition-fast: 0.15s;
-  --transition-normal: 0.3s ease;
-
-  /* border radii */
-  --border-radius-sm: 8px;
-  --card-border-radius: 20px;
-
-  /* card shared patterns */
-  --card-hover-shadow: 0 4px 20px rgb(0 0 0 / 8%);
-  --card-hover-transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
-
-  /* tag pill shared patterns — asymmetric padding optically centers uppercase text */
-  --tag-padding: 5px 8px 3px;
-  --tag-font-size: 10.4px;
-  --tag-letter-spacing: 0.52px;
-
-  /* text link (Syncopate underlined link pattern) */
-  --text-link-letter-spacing: 0.84px;
-  --text-link-underline-offset: 3px;
-
-  /* brand */
-  --logo-icon-size: 32px;
-  --brand-letter-spacing: 0.6px;
-
-  /* footer */
-  --footer-link-color: #999;
-
-  /* dark section / overlay text */
-  --text-on-dark: rgb(255 255 255 / 85%);
-  --text-on-dark-muted: rgb(255 255 255 / 55%);
-
-  /* glass card (dark section) */
-  --glass-bg: rgb(255 255 255 / 6%);
-  --glass-border: rgb(255 255 255 / 12%);
+  /* chrome reservation = the prototype header's rendered height per tier */
+  --nav-height: 139px;
 }
 
-/* fallback fonts (metric-adjusted local fonts to limit layout shift) */
+@media (width >= 650px) {
+  :root {
+    --page-wide: 100px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --page-wide: 160px;
+    --nav-height: 205px;
+  }
+}
+
+@media (width >= 1441px) {
+  :root {
+    --nav-height: 220px;
+  }
+}
+
+@media (width >= 1750px) {
+  :root {
+    --nav-height: 245px;
+  }
+}
+
+/* metric-matched fallbacks (Liberation Sans = Arial metrics, present on the Linux gate) */
 @font-face {
-  font-family: source-sans-fallback;
-  size-adjust: 92%;
-  src: local('Arial');
+  font-family: inter-fallback;
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 105.65%;
+  ascent-override: 91.7%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: geologica-fallback;
-  size-adjust: 104%;
-  src: local('Arial Black'), local('Arial');
+  font-family: mulish-fallback;
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 106.28%;
+  ascent-override: 94.56%;
+  descent-override: 23.52%;
+  line-gap-override: 0%;
 }
 
+/* ---------- base (prototype) ---------- */
+html {
+  font-family: var(--font-primary);
+  line-height: 1.15;
+  text-size-adjust: 100%;
+  font-size: 100%;
+}
 
-/* --- RESET & BASE --- */
+html,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
 
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
+  background-color: var(--light-grey-2);
   color: var(--text-color);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.7;
+  font-family: var(--font-primary);
 }
 
 body.appear {
   display: block;
 }
 
-/* The header bar is fixed and overlays the page (see blocks/header), so it takes no space */
+/* the dark band behind the top of every page (prototype .home-main::after) */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 300px;
+  background-color: var(--dark-blue);
+}
+
+img {
+  border-style: none;
+}
+
+a {
+  color: var(--light-blue);
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
+}
+
+[hidden] {
+  display: none;
+}
+
+/* text-size toggle (header A/A/A: html[data-size], persisted in the fontSize cookie) */
+html[data-size="small"] {
+  zoom: 90%;
+}
+
+html[data-size="large"] {
+  transform-origin: 0 0;
+  zoom: 110%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------- chrome reservation (boilerplate structural layer) ---------- */
 header {
-  height: 0;
+  height: var(--nav-height);
+}
+
+/* live header and footer regions are position:relative */
+body > header,
+body > footer {
   position: relative;
-  z-index: 100;
 }
 
 header .header,
@@ -155,161 +205,10 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
-/* --- TYPOGRAPHY --- */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: var(--heading-color);
-  font-family: var(--heading-font-family);
-  font-weight: 800;
-  line-height: 1.06;
-  scroll-margin: 80px;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: var(--heading-font-size-xxl);
-  line-height: 1;
-  letter-spacing: normal;
-}
-h2 { font-size: var(--heading-font-size-xl); }
-
-h3 {
-  font-size: var(--heading-font-size-l);
-  letter-spacing: normal;
-}
-
-/* Sub-section headings in default content (e.g. "Cover song samples") use the section heading scale */
-main .section .default-content-wrapper > h3 {
-  margin: 70px 0 40px;
-  font-size: var(--heading-font-size-xl);
-  letter-spacing: -0.045em;
-}
-
-@media (width >= 900px) {
-  main .section .default-content-wrapper > h3 {
-    margin: 140px 0 70px;
-  }
-}
-
-h4 {
-  font-size: var(--heading-font-size-m);
-  letter-spacing: 0;
-}
-
-h5 { font-size: var(--heading-font-size-s); }
-
-h6 {
-  font-size: var(--heading-font-size-xs);
-  letter-spacing: 0.08em;
-}
-
-p,
-dl,
-ol,
-ul,
-pre,
-blockquote {
-  margin-top: 0;
-  margin-bottom: var(--gap-md);
-}
-
-p {
-  color: var(--text-color);
-  line-height: 1.7;
-}
-
-/* --- VERTICAL RHYTHM: Default content flow --- */
-
-/* Remove trailing margin on last child in any container */
-main .default-content-wrapper > *:last-child,
-main .section > div > *:last-child {
-  margin-bottom: 0;
-}
-
-/* Button wrappers (CTA links) get 24px top margin for breathing room */
-main .default-content-wrapper p.button-wrapper {
-  margin-top: var(--gap-lg);
-  margin-bottom: 0;
-}
-
-/* Consecutive button wrappers: only the first gets the top gap */
-main .default-content-wrapper p.button-wrapper + p.button-wrapper {
-  margin-top: 0;
-}
-
-/* Headings following body paragraphs need extra space above (article flow) —
-   but NOT when following an eyebrow (first p in container) */
-main .default-content-wrapper p + p + h2,
-main .default-content-wrapper p + p + h3 {
-  margin-top: var(--gap-2xl);
-}
-
-main .default-content-wrapper p + p + h4,
-main .default-content-wrapper p + p + h5 {
-  margin-top: var(--gap-xl);
-}
-
-/* Section heading row: 32px below before content */
-main .section > div > h2:first-child {
-  margin-bottom: var(--gap-xl);
-}
-
-code,
-pre {
-  font-size: var(--body-font-size-s);
-}
-
-pre {
-  padding: var(--gap-md);
-  border-radius: var(--border-radius-sm);
-  background-color: var(--light-color);
-  overflow-x: auto;
-  white-space: pre;
-}
-
-/* blockquote — amber left border, italic */
-blockquote {
-  border-left: 4px solid var(--accent-color);
-  margin: var(--gap-lg) 0;
-  padding: var(--gap-md) var(--gap-lg);
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.6;
-}
-
-blockquote p {
-  margin-bottom: var(--gap-sm);
-  color: var(--text-color-subtle);
-}
-
-blockquote p:last-child {
-  margin-bottom: 0;
-}
-
-main > div {
-  margin: 0;
-}
-
-input,
-textarea,
-select,
-button {
-  font: inherit;
-}
-
-/* --- IMAGES --- */
-
+/* ---------- images ---------- */
 main img {
+  display: block;
   max-width: 100%;
-  width: auto;
   height: auto;
 }
 
@@ -324,354 +223,180 @@ main img {
   width: 100%;
 }
 
-/* --- TAG PILL: shared eyebrow / category label --- */
-
-.tag-pill {
-  display: inline-block;
-  font-family: var(--heading-font-family);
-  font-size: var(--tag-font-size);
-  font-weight: 600;
-  letter-spacing: var(--tag-letter-spacing);
-  background-color: var(--accent-color);
-  color: var(--background-color);
-  padding: var(--tag-padding);
-  border-radius: var(--button-border-radius);
-}
-
-/* --- LINKS --- */
-
-a:any-link {
-  color: var(--link-color);
-  text-decoration: none;
-  overflow-wrap: break-word;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--link-hover-color);
-  text-decoration: none;
-}
-
-/* focus ring — accessibility */
-*:focus-visible {
-  outline: 2px solid var(--heading-color);
-  outline-offset: 2px;
-}
-
-/* --- BUTTON SYSTEM --- */
-
-/* Button wrappers — display consecutive buttons as a row */
-main p.button-wrapper {
-  display: inline-flex;
-  margin: 0 var(--gap-md) 0 0;
-}
-
-main p.button-wrapper:last-child {
-  margin-right: 0;
-}
-
+/* ---------- buttons (authored strong/em links) ---------- */
 p.button-wrapper {
-  margin: 0;
+  margin: 12px 0;
 }
 
-/* Decorated buttons (via p.button-wrapper > a.button) */
-a.button:any-link {
-  box-sizing: border-box;
+a.button:any-link,
+button.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   max-width: 100%;
   margin: 0;
+  padding: 14px 30px;
   border: 2px solid transparent;
-  border-radius: var(--button-border-radius);
-  padding: var(--button-padding);
-  font-family: var(--button-font-family);
-  font-size: var(--button-font-size);
-  font-weight: var(--button-font-weight);
-  letter-spacing: var(--button-letter-spacing);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  box-shadow: 3px 3px 0 0 var(--btn-shadow, var(--accent-color));
-  transition: var(--button-transition);
+  transition: all 0.3s ease-in-out;
 }
 
-a.button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 0 var(--btn-shadow, var(--accent-color));
-  text-decoration: none;
+a.button.primary,
+button.button.primary {
+  border-radius: 0 50px 0 0;
+  background: var(--red);
+  color: var(--white);
 }
 
-a.button:active {
-  transform: translate(0, 0);
-  box-shadow: 0 0 0 0 var(--btn-shadow, var(--accent-color));
+a.button.primary:hover,
+a.button.primary:focus-visible,
+button.button.primary:hover,
+button.button.primary:focus-visible {
+  background: linear-gradient(228deg, var(--red) 60%, var(--dark-red));
+  text-decoration: underline;
 }
 
-
-/* Primary: dark bg, white text */
-a.button.primary {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--background-color);
+a.button.secondary,
+button.button.secondary {
+  border-color: var(--white);
+  border-radius: 50px;
+  background-color: var(--white);
+  color: var(--black);
 }
 
-/* Secondary/Ghost: transparent bg, border matches context */
-a.button.secondary {
-  border-color: var(--dark-color);
+a.button.secondary:hover,
+a.button.secondary:focus-visible,
+button.button.secondary:hover,
+button.button.secondary:focus-visible {
+  border-color: var(--dark-blue);
   background-color: transparent;
-  color: var(--dark-color);
+  color: var(--dark-blue);
 }
 
-a.button.secondary:hover {
-  background-color: var(--dark-color);
-  color: var(--background-color);
+a.button.accent,
+button.button.accent {
+  border-radius: 50px;
+  background-color: var(--light-blue);
+  color: var(--white);
 }
 
-/* Accent: orange bg, dark text (hero) */
-a.button.accent {
-  border-color: var(--accent-color);
-  background-color: var(--accent-color);
-  color: var(--dark-color);
+a.button.accent:hover,
+a.button.accent:focus-visible,
+button.button.accent:hover,
+button.button.accent:focus-visible {
+  background-color: var(--dark-blue);
 }
 
-
-/* button groups — stack on mobile */
-@media (width < 768px) {
-  .button-wrapper + .button-wrapper {
-    margin-top: var(--gap-sm);
-  }
-
-  .button-wrapper + .button-wrapper a.button,
-  .button-wrapper + .button-wrapper button.button {
-    width: 100%;
-  }
+a.button[aria-disabled="true"],
+button.button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.5;
 }
 
-/* --- SECTIONS --- */
-
+/* ---------- sections: blocks paint their own full-bleed sections ---------- */
 main > .section {
   margin: 0;
-  padding: var(--section-padding);
 }
 
 main > .section > div {
-  max-width: var(--container-max-width);
-  margin: auto;
-  padding: var(--container-padding);
+  margin: 0;
+  padding: 0;
 }
 
-/* Vertical spacing between adjacent block/content wrappers in the same section */
-main > .section > [class$="-wrapper"] + [class$="-wrapper"],
-main > .section > [class$="-wrapper"] + .default-content-wrapper,
-main > .section > .default-content-wrapper + [class$="-wrapper"] {
-  margin-top: 40px;
+main > .section > .default-content-wrapper {
+  padding: 0 var(--page-wide);
 }
 
-main > .section:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-}
-
-/* Hide empty sections */
-main > .section:not(:has(> *)) {
+main .section:empty {
   display: none;
 }
 
-/* --- SECTION METADATA STYLES --- */
-
-/* Spacing variants (clarklanting.com uses larger section spacing on some bands) */
-main > .section.spacious {
-  padding-top: var(--brand-section-space-large);
-  padding-bottom: var(--brand-section-space-large);
-}
-
-main > .section.spacious-top {
-  padding-top: var(--brand-section-space-large);
-}
-
-main > .section.spacious-bottom {
-  padding-bottom: var(--brand-section-space-large);
-}
-
-main > .section.flush-top {
-  padding-top: 0;
-}
-
-
-/* Highlight / Light: beige bg */
+/* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background-color: var(--white);
+  padding: 40px 0;
 }
 
-/* Dark: dark bg, white text */
-main > .section.dark {
-  background-color: var(--dark-color);
-  color: var(--background-color);
-
-  --btn-shadow: var(--accent-color);
+main .section.dark {
+  background-color: var(--dark-blue);
+  color: var(--white);
 }
 
-main > .section.dark h1,
-main > .section.dark h2,
-main > .section.dark h3,
-main > .section.dark h4,
-main > .section.dark h5,
-main > .section.dark h6 {
-  color: var(--background-color);
+/* ---------- motion (live: scroll-entrance fadeIn, class added on viewport entry) ---------- */
+.scrolling {
+  opacity: 0;
 }
 
-main > .section.dark p:not(.tag-pill) {
-  color: var(--text-on-dark);
+.animate-animated {
+  animation-duration: 1750ms;
+  animation-fill-mode: both;
 }
 
-main > .section.dark a:any-link:not(.button) {
-  color: var(--accent-color);
+.animate-animated.no-delay {
+  animation-delay: 0s !important;
 }
 
-/* dark section: primary button inverts to white fill + amber shadow */
-main > .section.dark a.button.primary {
-  border-color: var(--background-color);
-  background-color: var(--background-color);
-  color: var(--dark-color);
+.animate-fade-in {
+  animation-name: fade-in;
 }
 
-/* dark section: ghost button uses white outline */
-main > .section.dark a.button.secondary {
-  border-color: rgb(255 255 255 / 50%);
-  background-color: transparent;
-  color: var(--background-color);
-}
-
-main > .section.dark a.button.secondary:hover {
-  background-color: var(--background-color);
-  border-color: var(--background-color);
-  color: var(--dark-color);
-}
-
-/* dark section: focus ring uses white */
-main > .section.dark *:focus-visible {
-  outline-color: var(--background-color);
-}
-
-/* Accent: orange bg, dark text */
-main > .section.accent {
-  background-color: var(--accent-color);
-  color: var(--dark-color);
-
-  --btn-shadow: var(--background-color);
-}
-
-main > .section.accent h1,
-main > .section.accent h2,
-main > .section.accent h3,
-main > .section.accent h4,
-main > .section.accent h5,
-main > .section.accent h6 {
-  color: var(--dark-color);
-}
-
-main > .section.accent p {
-  color: var(--dark-color);
-}
-
-main > .section.accent > div > p:not(.tag-pill) {
-  font-size: 20px;
-}
-
-/* accent section: primary button uses black fill + white shadow */
-main > .section.accent a.button.primary {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--background-color);
-}
-
-main > .section.accent a.button.secondary {
-  border-color: var(--dark-color);
-  color: var(--dark-color);
-  background-color: transparent;
-}
-
-/* Secondary: light bg (kept for backward compatibility) */
-main > .section.secondary {
-  background-color: var(--light-color);
-}
-
-/* Narrow: constrains content to narrow max-width */
-main .section.narrow > div {
-  max-width: var(--container-narrow-max-width);
-}
-
-/* Center: explicit text + button centering (opt-in via section-metadata) */
-main > .section.center {
-  text-align: center;
-}
-
-main > .section.center .button-group {
-  justify-content: center;
-}
-
-main > .section.center .button-wrapper {
-  display: inline-block;
-  margin: 4px 8px;
-}
-
-/* Accent section: tag pill uses dark bg instead of accent */
-main .section.accent .tag-pill {
-  background-color: var(--dark-color);
-}
-
-/* Body paragraphs in dark/narrow sections */
-main .section.dark.narrow p:not(.tag-pill) {
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
-}
-
-main .section.dark.narrow h2 {
-  margin-bottom: var(--gap-lg);
-}
-
-/* --- ARTICLE BODY --- */
-
-/* article body — narrow reading column after hero (article) */
-.hero-container:has(.article) + .section > div {
-  max-width: var(--container-narrow-max-width);
-}
-
-/* image captions in article body */
-.hero-container:has(.article) + .section > div > p:has(> img) + p {
-  font-size: var(--body-font-size-s);
-  color: var(--text-color-muted);
-  font-style: italic;
-  margin-top: -8px;
-}
-
-/* --- BUTTON GROUP --- */
-
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-xs);
-  margin: var(--gap-xs) 0;
-}
-
-
-main .default-content-wrapper .button-group p.button-wrapper {
-  margin: 0;
-}
-
-/* --- REDUCED MOTION — ACCESSIBILITY --- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@keyframes fade-in {
+  0% {
+    opacity: 0;
   }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .animate-animated {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* stylelint-disable no-descending-specificity */
+
+/* ---------- Experience Workspace edit mode: repaint CTAs from their authored marks ---------- */
+.prosemirror-editor p > strong > a:any-link,
+.prosemirror-editor p > a:any-link:has(> strong:only-child) {
+  display: inline-flex;
+  padding: 14px 30px;
+  border-radius: 0 50px 0 0;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.prosemirror-editor p > em > a:any-link,
+.prosemirror-editor p > a:any-link:has(> em:only-child) {
+  display: inline-flex;
+  padding: 14px 30px;
+  border: 2px solid var(--white);
+  border-radius: 50px;
+  background-color: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.prosemirror-editor p > a:any-link > :is(strong, em) {
+  font-weight: inherit;
+  font-style: inherit;
+}
+
+a .prosemirror-editor a:any-link {
+  color: inherit;
+  text-decoration: none;
 }

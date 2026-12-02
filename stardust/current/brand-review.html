@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- stardust:provenance
+  writtenBy: stardust:extract
+  writtenAt: 2026-11-30T17:00:00Z
+  readArtifacts:
+    - stardust/current/_brand-extraction.json
+    - stardust/current/_computed-styles.json
+    - stardust/current/pages/index.json
+  synthesizedInputs: []
+  stardustVersion: 0.49.0
+-->
+<meta charset="utf-8"><title>Brand review — michener.ca (current state)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/fonts/google-fonts.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#000;background:#fff;font-size:16px;line-height:1.5}
+nav{position:sticky;top:0;background:#192958;color:#fff;padding:12px 32px;display:flex;gap:24px;z-index:1}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:32px}
+h1{font-size:64px;font-weight:700;color:#192958;margin:.2em 0}h2{font-size:39px;color:#192958;margin-top:64px}
+.cite{font-size:13px;color:#255caa}
+.sw{display:inline-block;width:140px;margin:0 12px 12px 0;border-radius:25px;overflow:hidden;border:1px solid #d3d3d3;vertical-align:top}
+.sw div{height:80px}.sw p{margin:8px 12px;font-size:14px}
+.card{border-radius:25px;border:1px solid #d3d3d3;padding:20px 24px;margin:12px 0}
+.tension{border-left:6px solid #c0233c}
+.cta{display:inline-block;background:linear-gradient(228deg,#c0233c 60%,#192958 110%);color:#fff;padding:16px 32px;border-radius:0 50px 0 0;font-weight:700}
+.pill{display:inline-block;border:1px solid #192958;border-radius:50px;padding:6px 18px;margin-right:8px}
+.coverage{background:#1929581a;border-radius:25px;padding:16px 24px}
+img.shot{width:100%;max-width:480px;border-radius:25px;border:1px solid #d3d3d3}
+</style></head><body>
+<nav><a href="#coverage">Coverage</a><a href="#tensions">Tensions</a><a href="#palette">Palette</a><a href="#type">Typography</a><a href="#motifs">Motifs</a><a href="#voice">Voice</a><a href="#components">Components</a></nav>
+<main>
+<img src="assets/logo.png" alt="UHN Michener Institute of Education logo" style="height:56px">
+<h1>Brand review — current state</h1>
+<p class="coverage" id="coverage">Scope: 1 of 1 planned page (home, https://michener.ca/), live Playwright render, HTTP 200. Cross-page aggregation and system-component fingerprinting are limited to this one page.</p>
+
+<h2 id="tensions">Tensions</h2>
+<div class="card tension"><strong>T-scale</strong> — Type scale is ad-hoc (64 → 39 → 38 → 28 → 22 → 20 → 18 → 16 px, no consistent ratio). <span class="cite">_brand-extraction.json § type.scaleAudit</span></div>
+<div class="card tension"><strong>T-logo-variants</strong> — Only raster logo variants captured (dark header PNG, light footer PNG); no SVG. <span class="cite">_brand-extraction.json § logo</span></div>
+
+<h2 id="palette">Palette</h2>
+<p class="cite">_brand-extraction.json § palette</p>
+<div class="sw"><div style="background:#192958"></div><p>#192958 primary</p></div><div class="sw"><div style="background:#c0233c"></div><p>#c0233c secondary</p></div><div class="sw"><div style="background:#255caa"></div><p>#255caa accent / links</p></div><div class="sw"><div style="background:#ffffff"></div><p>#ffffff background</p></div><div class="sw"><div style="background:#000"></div><p>#000000 text</p></div><div class="sw"><div style="background:#1929581a"></div><p>#1929581a tint</p></div><div class="sw"><div style="background:#ca4858"></div><p>#ca4858 border</p></div>
+
+<h2 id="type">Typography</h2>
+<p class="cite">_brand-extraction.json § type — Inter (OFL), heading and body</p>
+<p style="font-size:64px;font-weight:700;margin:0">64 / 700</p><p style="font-size:39px;font-weight:700;margin:0">39 / 700</p><p style="font-size:22px;font-weight:700;margin:0">22 / 700</p><p style="font-size:18px">18 / 400 — body large</p><p>16 / 400 — body</p>
+
+<h2 id="motifs">Motifs</h2>
+<p class="cite">_brand-extraction.json § motifs</p>
+<p><span class="cta">Explore Full-Time and Part-Time Programs</span></p>
+<p><span class="pill">MyMichener</span><span class="pill">Self-Service</span><span class="pill">MichBrite</span></p>
+<p>Radii: 100 % (icon chips), 25 px (cards), 0 50px 0 0 (CTAs), 50 px (pills), 50px 0 0 (section tops). No shadows. Gradients: red→navy CTA, soft white/blue card planes.</p>
+
+<h2 id="voice">Voice</h2>
+<p class="cite">_brand-extraction.json § voice</p>
+<div class="card"><strong>We Get You Working</strong><br>Get hands-on training and real-world experience through Canada's only post-secondary institution devoted exclusively to applied health sciences education. At Michener, we make healthcare happen.</div>
+
+<h2 id="components">System components</h2>
+<p class="cite">_brand-extraction.json § systemComponents</p>
+<ul><li>Site header — utility bar, main nav (5), text-size control</li><li>Site footer — quick-link pills, social row, Ontario funding logo, legal links</li><li>Back-to-top button</li></ul>
+<img class="shot" src="assets/screenshots/index-thumb.png" alt="Home page capture">
+</main></body></html>

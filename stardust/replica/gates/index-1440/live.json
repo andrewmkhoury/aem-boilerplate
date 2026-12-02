@@ -1,0 +1,11 @@
+{
+  "writtenBy": "gate.sh --gate-against-baseline",
+  "origin": "baseline",
+  "url": "https://michener.ca/",
+  "width": 1440,
+  "at": "2026-11-30T17:03:08.143Z",
+  "originBaseline": {
+    "capturedAt": "2026-11-30T17:03:08.143Z",
+    "height": 4109
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-11-30T16:46:13.294Z",
+    "stardustVersion": "0.49.0",
+    "readArtifacts": [
+      "stardust/current/_brand-extraction.json",
+      "stardust/current/_computed-styles.json"
+    ],
+    "synthesizedInputs": []
+  },
+  "name": "The Michener Institute of Education at UHN — current state",
+  "colors": {
+    "primary": "#192958",
+    "secondary": "#c0233c",
+    "accent": "#255caa",
+    "background": "#ffffff",
+    "text": "#000000",
+    "surface-tint": "#1929581a",
+    "border-accent": "#ca4858",
+    "neutral": "#d3d3d3"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Inter",
+      "fontSize": "64px",
+      "fontWeight": 700
+    },
+    "h2": {
+      "fontFamily": "Inter",
+      "fontSize": "39px",
+      "fontWeight": 700
+    },
+    "h3": {
+      "fontFamily": "Inter",
+      "fontSize": "22px",
+      "fontWeight": 700
+    },
+    "body-lg": {
+      "fontFamily": "Inter",
+      "fontSize": "18px",
+      "fontWeight": 400
+    },
+    "body": {
+      "fontFamily": "Inter",
+      "fontSize": "16px",
+      "fontWeight": 400
+    }
+  },
+  "rounded": {
+    "card": "25px",
+    "pill": "50px",
+    "cta-asym": "0 50px 0 0",
+    "section": "50px 0 0",
+    "circle": "100%"
+  },
+  "spacing": {},
+  "components": {
+    "button-primary": {
+      "background": "linear-gradient(228deg, #c0233c 60%, #192958 110%)",
+      "color": "#ffffff",
+      "radius": "0 50px 0 0",
+      "icon": "circle arrow 100%"
+    },
+    "quick-link-pill": {
+      "radius": "50px"
+    },
+    "card": {
+      "radius": "25px",
+      "background": "linear-gradient(40deg, #fff -232%, #fff 48%)"
+    }
+  },
+  "extensions": {
+    "componentStyle": [
+      "asymmetric corner radius on CTAs (0 50px 0 0)",
+      "pill quick-links (50px)",
+      "25px rounded cards",
+      "diagonal navy/red angled background planes",
+      "quote band with red square marker"
+    ],
+    "motifs": {
+      "radius": {
+        "mode": "100%",
+        "areaMode": "25px",
+        "pill": "100px 0px 0px 100px",
+        "values": [
+          {
+            "value": "100%",
+            "count": 22,
+            "area": 84859,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#explore-programs-btn > span"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#explore-continuing-btn > span"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "25px",
+            "count": 12,
+            "area": 1124046,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(3) > div > div:nth-of-type(1)"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(3) > div > div:nth-of-type(1) > div:nth-of-type(2)"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(3) > div > div:nth-of-type(2)"
+              }
+            ]
+          },
+          {
+            "value": "0px 50px 0px 0px",
+            "count": 7,
+            "area": 318233,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#explore-programs-btn"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#learn-more-about-michener"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#read-all-announcements-news"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#explore-continuing-btn"
+              }
+            ]
+          },
+          {
+            "value": "50px",
+            "count": 6,
+            "area": 55248,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#mymichener"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#self-service"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#michbrite"
+              }
+            ]
+          },
+          {
+            "value": "50px 0px 0px",
+            "count": 4,
+            "area": 785609,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(2) > div"
+              },
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "0px 15px 15px",
+            "count": 2,
+            "area": 63097,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(4) > div > p:nth-of-type(2)"
+              }
+            ]
+          },
+          {
+            "value": "0px 25px 0px 0px",
+            "count": 2,
+            "area": 287580,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "#main > div:nth-of-type(4) > div > p:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "100px 0px 0px 100px",
+            "count": 2,
+            "area": 65514,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "header > div:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "25px 0px 0px",
+            "count": 2,
+            "area": 9800,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "footer > button"
+              }
+            ]
+          },
+          {
+            "value": "50px 50px 0px 0px",
+            "count": 2,
+            "area": 303033,
+            "sources": [
+              {
+                "url": "https://michener.ca/",
+                "selector": "footer > div:nth-of-type(2)"
+              }
+            ]
+          }
+        ]
+      },
+      "shadows": [],
+      "gradients": [
+        {
+          "value": "linear-gradient(40deg, rgb(255, 255, 255) -232.14%, rgb(255, 255, 255) 47.71%)",
+          "count": 6,
+          "area": 944670,
+          "sources": [
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(1)"
+            },
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(2)"
+            },
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(3)"
+            }
+          ]
+        },
+        {
+          "value": "linear-gradient(228deg, rgb(192, 35, 60) 60%, rgb(25, 41, 88) 110%)",
+          "count": 4,
+          "area": 230683,
+          "sources": [
+            {
+              "url": "https://michener.ca/",
+              "selector": "#explore-programs-btn"
+            },
+            {
+              "url": "https://michener.ca/",
+              "selector": "#explore-continuing-btn"
+            }
+          ]
+        },
+        {
+          "value": "linear-gradient(40deg, rgb(37, 92, 170) -300%, rgb(255, 255, 255) 30%)",
+          "count": 3,
+          "area": 357000,
+          "sources": [
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(1) > div:nth-of-type(2)"
+            },
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(2)"
+            },
+            {
+              "url": "https://michener.ca/",
+              "selector": "#main > div:nth-of-type(5) > div > div:nth-of-type(3) > div:nth-of-type(2)"
+            }
+          ]
+        },
+        {
+          "value": "linear-gradient(245deg, rgb(192, 35, 60) 37.54%, rgb(192, 35, 60) 127.06%)",
+          "count": 2,
+          "area": 9800,
+          "sources": [
+            {
+              "url": "https://michener.ca/",
+              "selector": "footer > button"
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        "asymmetric corner radius on CTAs (0 50px 0 0)",
+        "pill quick-links (50px)",
+        "25px rounded cards",
+        "diagonal navy/red angled background planes",
+        "quote band with red square marker"
+      ]
+    },
+    "voice": {
+      "heroHeadline": "We Get You Working",
+      "heroLede": "Get hands-on training and real-world experience through Canada's only post-secondary institution devoted exclusively to applied health sciences education. At Michener, we make healthcare happen.",
+      "ctaSamples": [
+        "Explore Full-Time and Part-Time Programs",
+        "Explore Continuing Education",
+        "Learn More About Michener"
+      ],
+      "linkList": [
+        "Programs & Courses",
+        "Admission & Registration",
+        "Events",
+        "Student Life",
+        "About Michener"
+      ],
+      "heroImage": {
+        "url": "https://michener.ca/wp-content/uploads/2025/09/HomePage_02-1536x1027.jpg",
+        "alt": "Three people in lab coats operate medical equipment, observed through the opening of a large imaging machine."
+      },
+      "heroMedium": null
+    },
+    "systemComponents": [
+      {
+        "id": "site-header",
+        "evidence": "utility bar (Continuing Education, Alumni, Partners, Helpful Links, Donate, text-size A A A) + main nav (5 items) + logo",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "id": "site-footer",
+        "evidence": "quick-link pills (MyMichener, Self-Service, MichBrite), social row, Ontario funding logo, legal links",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "id": "back-to-top",
+        "evidence": "footer > button",
+        "pages": [
+          "index"
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "id": "stat-tiles",
+        "status": "candidate",
+        "instances": 1,
+        "repeats": 4,
+        "pages": [
+          "index"
+        ],
+        "slots": [
+          {
+            "name": "icon",
+            "type": "image",
+            "required": false
+          },
+          {
+            "name": "text",
+            "type": "richtext",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "spotlight-cards",
+        "status": "candidate",
+        "instances": 1,
+        "repeats": 3,
+        "pages": [
+          "index"
+        ],
+        "slots": [
+          {
+            "name": "image",
+            "type": "image",
+            "required": false
+          },
+          {
+            "name": "heading",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "link",
+            "type": "link",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "testimonial-quote",
+        "status": "candidate",
+        "instances": 1,
+        "pages": [
+          "index"
+        ],
+        "slots": [
+          {
+            "name": "quote",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "attribution",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "news-cards",
+        "status": "candidate",
+        "instances": 1,
+        "repeats": 3,
+        "pages": [
+          "index"
+        ],
+        "slots": [
+          {
+            "name": "image",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "date",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "heading",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "teaser",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "link",
+            "type": "link",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "siteName": "The Michener Institute",
+      "themeColor": "#192958",
+      "defaultLocale": "en-CA",
+      "favicon": "stardust/current/assets/favicon.png"
+    },
+    "breakpoints": {
+      "containerMaxWidth": null,
+      "probeWidth": 2560,
+      "shellMaxWidth": null,
+      "caps": [
+        {
+          "kind": "module",
+          "px": 1400,
+          "via": "max-width",
+          "selector": "#main > div.hp--statistics-module > div.statistics--cards",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 1335,
+          "via": "max-width",
+          "selector": "#main > div.hp--testimonial-module > div.testimonial--container.scrolling > p.testimonial--content",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 1200,
+          "via": "max-width",
+          "selector": "#main > div.hp--an-module > div.an--cards.scrolling",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 1150,
+          "via": "max-width",
+          "selector": "#main > div.hp--link-banner-module > div.link--banner-cards.scrolling",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 990,
+          "via": "other",
+          "selector": "#main > div.hp--banner-module > div.banner--buttons.no-delay",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 930,
+          "via": "other",
+          "selector": "#main > div.hp--banner-module > div.banner--content",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 500,
+          "via": "fixed",
+          "selector": "#main > div.hp--banner-module > div.banner--content > p.banner--text.no-delay",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 466,
+          "via": "other",
+          "selector": "#main > div.hp--testimonial-module > div.testimonial--container.scrolling > p.testimonial--author",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 410,
+          "via": "other",
+          "selector": "#learn-more-about-michener",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        },
+        {
+          "kind": "module",
+          "px": 300,
+          "via": "max-width",
+          "selector": "#main > div.hp--link-banner-module > h3.link--banner-header.scrolling",
+          "pages": [
+            "https://michener.ca/"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "url": "https://michener.ca/",
+          "section": 0,
+          "selector": "#main > div.hp--banner-module",
+          "px": 990
+        },
+        {
+          "url": "https://michener.ca/",
+          "section": 1,
+          "selector": "#main > div.hp--statistics-module",
+          "px": 1400
+        },
+        {
+          "url": "https://michener.ca/",
+          "section": 2,
+          "selector": "#main > div.hp--link-banner-module",
+          "px": 1150
+        },
+        {
+          "url": "https://michener.ca/",
+          "section": 3,
+          "selector": "#main > div.hp--testimonial-module",
+          "px": 1335
+        },
+        {
+          "url": "https://michener.ca/",
+          "section": 4,
+          "selector": "#main > div.hp--an-module",
+          "px": 1200
+        }
+      ],
+      "capRegister": [],
+      "capProvenance": {
+        "writtenBy": "skills/replica/scripts/cap-probe.mjs",
+        "writtenAt": "2026-11-30T16:46:38.007Z",
+        "baseWidth": 1440,
+        "urls": [
+          "https://michener.ca/"
+        ]
+      }
+    }
+  }
+}

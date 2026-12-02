@@ -1,0 +1,18 @@
+chrome-parity @ 1440px, tolerance 1px
+  live:  https://michener.ca/ (live side from cache stardust/replica/gates/index-1440/chrome-live.json, probed 2026-11-30T16:51:17.265Z — delete the file to re-probe)
+  build: https://main--fd1bbf1a--aemcoder.aem.page/
+
+■ header: 3 delta(s) — 13 paired of 13/13 texts, 2/2 icons
+  region live:  header.header — outermost <header>, box 0,0 1440×205; selector body > header
+  region build: header.header-wrapper — outermost <header>, box 0,0 1440×205; selector body > header
+  REGION STYLE position relative → static (fixed/sticky chrome must stay fixed/sticky — seam symmetry)
+  EXTRA        "Skip to Main Content"  build hidden text "Skip to Main Content" on <a> has no live source in any channel
+  EXTRA        "Michener"  build hidden text "Michener" on <span> has no live source in any channel
+
+■ footer: 1 delta(s) — 0 paired of 0/0 texts, 0/0 icons
+  region live:  footer.footer[role=contentinfo] — [role=contentinfo] landmark, box 0,3561 1440×548; selector body > footer
+  region build: footer.footer-wrapper — outermost <footer>, box 0,3561 1440×548; selector body > footer
+  REGION STYLE position relative → static (fixed/sticky chrome must stay fixed/sticky — seam symmetry)
+  advisory     REST STATE: 8 live / 10 build text(s) inside panels not shown at rest left out (live: opacity:0 8; build: opacity:0 10) — --strict-names counts them
+
+✗ 4 delta(s), 1 advisory group(s) — fix these before any pixel iteration on chrome; re-run until quiet, then crop-compare confirms.

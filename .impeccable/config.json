@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T18:21:09.399Z",
+        "reason": "replica run (same-design migration): Inter is the live michener.ca font, captured in stardust/current/_computed-styles.json; replica forbids design changes"
+      }
+    ]
+  }
+}

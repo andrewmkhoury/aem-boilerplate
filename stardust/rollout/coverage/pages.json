@@ -1,0 +1,78 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:rollout/inventory",
+    "writtenAt": "2026-11-30T17:38:49.097Z",
+    "readArtifacts": [
+      "stardust/migrated",
+      "stardust/state.json"
+    ],
+    "stardustVersion": "0.0.0"
+  },
+  "generatedAt": "2026-11-30T18:37:46.528Z",
+  "pages": [
+    {
+      "slug": "index",
+      "path": "/",
+      "title": "Applied Health Sciences Education | The Michener Institute",
+      "templateId": "index",
+      "source": {
+        "migratedHtml": "stardust/migrated/index.html",
+        "metaJson": "stardust/migrated/_meta.json",
+        "sourceHash": "sha256:4f28d9c6fde83916d872846fb567f72da044f8339a78d04c89597900207b369c",
+        "sourceUrl": "https://michener.ca/"
+      },
+      "blocks": [
+        "stat-tiles",
+        "spotlight-cards",
+        "testimonial-quote",
+        "news-cards"
+      ],
+      "widgets": [],
+      "delivery": {
+        "status": "verified",
+        "deployedUrl": "https://main--fd1bbf1a--aemcoder.aem.page/",
+        "deployedAt": "2026-11-30T18:20:02.014Z",
+        "verifiedAt": "2026-11-30T18:37:46.528Z",
+        "error": null,
+        "gate": {
+          "pass": true,
+          "pct": 0.67,
+          "heightDelta": -1,
+          "clipped": 0,
+          "content": {
+            "missing": 0,
+            "hidden": 0,
+            "controlState": 0,
+            "missingButtons": 0,
+            "hiddenButtons": 0,
+            "findings": 4,
+            "variable": []
+          },
+          "reasons": [],
+          "override": null,
+          "table": "stardust/replica/gates/all-360/summary.json",
+          "at": "2026-11-30T18:35:10.431Z"
+        }
+      }
+    },
+    {
+      "slug": "search",
+      "path": "/search",
+      "title": "Search | The Michener Institute",
+      "templateId": "search",
+      "source": {
+        "migratedHtml": "dynamics:search",
+        "metaJson": null,
+        "sourceHash": "sha256:43240b3767121a9aee969cf0e070b648bbec2b2faa42583d930319481c7b86eb"
+      },
+      "blocks": [],
+      "delivery": {
+        "status": "verified",
+        "deployedUrl": "https://main--fd1bbf1a--aemcoder.aem.live/search",
+        "deployedAt": "2026-11-30T18:34:10.091Z",
+        "verifiedAt": "2026-11-30T18:35:03.640Z",
+        "error": null
+      }
+    }
+  ]
+}

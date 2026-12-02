@@ -1,0 +1,18 @@
+content-presence @ 1440px (chrome) — origin https://michener.ca/ (docH 4109, 78 items, HTTP 200) vs served https://main--fd1bbf1a--aemcoder.aem.page/ (docH 4109, 88 items, HTTP 200)
+scope: main#main vs main#main (header/footer left to the chrome crop gate; --chrome to include)
+| band | heading | links O/E (+hidden) | buttons O/E (+hidden) | text O/E | images O/E | findings |
+|---|---|---|---|---|---|---|
+| 0 | (top) | 0/0 | 0/0 | 0/0 | 1/1 | - |
+| 1 | we get you working | 4/4 | 0/0 | 5/5 | 4/5 | - |
+| 2 | in the spotlight at michener | 2/2 | 0/0 | 5/5 | 0/2 | - |
+| 3 | announcements & news | 3/3 | 0/0 | 3/3 | 3/3 | - |
+| 4 | michener career fair fall 2026 | 0/0 | 0/0 | 0/0 | 0/0 | - |
+| 5 | information sessions 2027 – 28 | 0/0 | 0/0 | 0/0 | 0/0 | - |
+| 6 | dr. sanja beca appointed vice principal, | 1/1 | 0/0 | 3/3 | 0/0 | - |
+  🟡 EXTRA HEADING: served h3 "study chiropody to become a foot care specialist" (y 1760) has no origin heading
+  🟡 EXTRA HEADING: served h3 "applications now open for september 2027" (y 1979) has no origin heading
+  🟡 EXTRA HEADING: served h3 "2025/2026 year in review" (y 1979) has no origin heading
+Content: MISSING 0 (headings 0, links 0) / HIDDEN 0 (headings 0, links 0) / control-state 0 / buttons missing 0 hidden 0 / moved 0 extra 0 / count deltas 0
+Findings: 3 (0 structural 🔴)
+Clipped (served side): 0 — origin side 0
+json → stardust/replica/gates/index-1440/content-presence-pub1.json

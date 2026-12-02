@@ -1,0 +1,60 @@
+[live-session] waiting to pace live navigations to michener.ca (4000 ms apart, 1 max parallel; STARDUST_LIVE_PACE_MS / STARDUST_LIVE_MAX_PARALLEL; 0 disables either) — first wait 100 ms
+
+Content diff @ 1440px (profile "generic", roots: main, header, footer)
+root "main"
+  source: 42 text nodes — 10 headings, 3 eyebrows, 10 CTAs, 19 body; 8 img
+  build: 42 text nodes — 10 headings, 3 eyebrows, 10 CTAs, 19 body; 11 img
+  editable texts (outermost h*/p/ul/ol): source 24 / build 37
+  attributes (placeholder/aria-label/title): source 17 / build 17; icons: source 27 / build 9
+  accepted (invisible, nothing lost): 4 SAME IMAGE — "icon-graduation.png ↔ media_187dfc9c1bb2fa2ca1318fd56fd882010c6633559.png", "icon-building.png ↔ media_17049131edf1547643405b35be8c719bdc35a8fb4.png", "simulation_01.png ↔ media_1dd711f5a80cfc7ca9fc0889e71b4896087a24c01.png", "CE_01.png ↔ media_106dd91894ac62ac13c1ef5cd2581d037698f35ac.png"
+root "header"
+  source: 30 text nodes — 1 headings, 0 eyebrows, 24 CTAs, 5 body; 1 img
+  build: 29 text nodes — 0 headings, 0 eyebrows, 25 CTAs, 4 body; 3 img
+  editable texts (outermost h*/p/ul/ol): source 3 / build 2
+  attributes (placeholder/aria-label/title): source 11 / build 17; icons: source 2 / build 2
+  accepted (invisible, nothing lost): 1 SAME ICON — "0 0 23 23 / 2 shape(s) ↔ search.svg"
+root "footer"
+  source: 9 text nodes — 0 headings, 0 eyebrows, 6 CTAs, 3 body; 2 img
+  build: 8 text nodes — 0 headings, 0 eyebrows, 6 CTAs, 2 body; 7 img
+  editable texts (outermost h*/p/ul/ol): source 3 / build 4
+  attributes (placeholder/aria-label/title): source 12 / build 14; icons: source 5 / build 5
+
+Findings: 36 (0 structural 🔴)
+Tiers: looks-same 🔴 0 · nothing-lost 🟡 0 · accepted 🟢 6 (owner 1, auto 5) · advisory 36
+  🟠 EXTRA [header]: build cta "Skip to Main Content" has no source source — Unexpected node with no source.
+  🟡 MISSING ICON [main]: source inline svg 0 0 275.65 122.07 / 1 shape(s) (0×0) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 373.83 183.4 / 1 shape(s) (394×193) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 293.52 112.83 / 1 shape(s) (0×0) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 336.07 162.23 / 1 shape(s) (0×0) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 250.08 131.77 / 1 shape(s) (0×0) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 325.94 184.51 / 1 shape(s) (0×0) at "go to the applications now open for sept" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 275.65 122.07 / 1 shape(s) (0×0) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 373.83 183.4 / 1 shape(s) (0×0) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 293.52 112.83 / 1 shape(s) (0×0) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 336.07 162.23 / 1 shape(s) (394×190) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 250.08 131.77 / 1 shape(s) (0×0) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 325.94 184.51 / 1 shape(s) (0×0) at "go to the study chiropody to become a fo" has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 275.65 122.07 / 1 shape(s) (0×0) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 373.83 183.4 / 1 shape(s) (0×0) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 293.52 112.83 / 1 shape(s) (0×0) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 336.07 162.23 / 1 shape(s) (0×0) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 250.08 131.77 / 1 shape(s) (0×0) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING ICON [main]: source inline svg 0 0 325.94 184.51 / 1 shape(s) (343×194) at "go to the 2025/2026 year in review link " has no build icon there. A source icon with no build icon at the same anchor — an empty icon box or a dropped glyph; lift the same glyph, file or svg.
+  🟡 MISSING BODY [header]: source body "close the site search"… not found in build. Source body copy not found in the build — confirm a rewrite vs a drop.
+  🟡 EDITABLE COUNT [header]: build has 2 outermost editable element(s) vs 3 in the source — fewer outermost editable elements after decoration usually means authored elements were rebuilt/merged — see deploy SKILL.md § Experience Workspace editability contract (run ew-editability-probe.mjs on the build URL for the per-block verdict).
+  🟡 EXTRA TITLE [header]: build <a> title="Michener" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [header]: build <a> title="Programs & Courses" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [header]: build <a> title="Admission & Registration" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [header]: build <a> title="Events" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [header]: build <a> title="Student Life" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [header]: build <a> title="About Michener" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 ICON KIND [header]: source inline svg 0 0 23 23 / 2 shape(s) (0×0) vs build image search.svg (23×23) at "submit the keyword site search". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟡 MISSING BODY [footer]: source body "Go back to the top of the page"… not found in build. Source body copy not found in the build — confirm a rewrite vs a drop.
+  🟡 EXTRA TITLE [footer]: build <a> title="Michener" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 EXTRA TITLE [footer]: build <a> title="Ministry of Health" has no source source. Build-only attribute — confirm it is intended (an unregistered change is a fidelity bug).
+  🟡 ICON KIND [footer]: source inline svg 0 0 24 24 / 1 shape(s) (20×20) vs build image facebook.svg (20×20) at "visit the external link to the michener ". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟡 ICON KIND [footer]: source inline svg 0 0 16 17 / 4 shape(s) (20×20) vs build image instagram.svg (20×20) at "visit the external link to the michener ". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟡 ICON KIND [footer]: source inline svg 0 0 24 24 / 1 shape(s) (20×20) vs build image x.svg (20×20) at "visit the external link to the michener ". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟡 ICON KIND [footer]: source inline svg 0 0 24 24 / 1 shape(s) (20×20) vs build image linkedin.svg (20×20) at "visit the external link to the michener ". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟡 ICON KIND [footer]: source inline svg 0 0 24 24 / 1 shape(s) (20×20) vs build image youtube.svg (20×20) at "visit the external link to the michener ". Same anchor, different technique (icon-font glyph vs inline svg vs image) — the pixel probe judges equivalence; confirm, never assume.
+  🟢 MISSING HEADING [header] accepted (stardust/replica/accepted.json): Run decision (C-deliver brief + C0 foundation log): the header carries no <h1>; the page document owns the single <h1> (hero 'We Get You Working', h2 look kept). The live header's visually-hidden <h1>Michener</h1> is intentionally not ported.

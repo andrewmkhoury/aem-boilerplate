@@ -1,0 +1,17 @@
+{
+  "instrument": "stitch-live",
+  "url": "https://michener.ca/",
+  "reference": {
+    "dir": "stardust/replica/gates/index-360",
+    "capturedAt": "2026-11-30T17:09:18.706Z",
+    "primed": true,
+    "stable": true,
+    "noiseFloor": 0,
+    "variableRows": 0,
+    "maskArg": ""
+  },
+  "note": "reused stardust/replica/gates/index-360/baseline.png (the page's frozen reference — primed, not re-captured)",
+  "fontsFailed": [],
+  "deadFaces": [],
+  "at": "2026-11-30T17:37:30.954Z"
+}

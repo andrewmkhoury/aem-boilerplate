@@ -1,0 +1,34 @@
+{
+ "writtenBy": "gate-all.mjs",
+ "at": "2026-11-30T18:27:42.120Z",
+ "clip": {
+  "counts": {
+   "textClipped": 0,
+   "textHidden": 0,
+   "controlHidden": 0,
+   "controlClipped": 0,
+   "clamped": 3,
+   "collapsed": 0,
+   "scrollHidden": 0,
+   "horizontal": 0,
+   "offPage": 0,
+   "textNodes": 58,
+   "controls": 40,
+   "total": 0
+  },
+  "groups": [
+   {
+    "kind": "TEXT CLAMPED",
+    "advisory": true,
+    "n": 3,
+    "clipper": "div.news-card-text",
+    "path": "article.news-card.news-card-1 > div.news-card-body > div.news-card-text > p",
+    "text": "connect with employers at michener career fair november 2026",
+    "cutMin": null,
+    "cutMax": null
+   }
+  ],
+  "source": "clip-probe",
+  "tier": "chrome"
+ }
+}

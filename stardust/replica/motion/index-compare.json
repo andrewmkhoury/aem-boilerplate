@@ -1,0 +1,159 @@
+{
+  "live": "stardust/replica/motion/index-live.json",
+  "build": "stardust/replica/motion/index-build.json",
+  "toleranceMs": 150,
+  "tolerancePx": 8,
+  "advisory": true,
+  "findings": 0,
+  "counts": {
+    "behaviors": 20,
+    "parity": 12,
+    "missing": 0,
+    "extra": 0,
+    "tolerance": 0,
+    "dead": 8,
+    "advisory": 0
+  },
+  "verdicts": [
+    {
+      "cls": "header",
+      "name": "scroll-morph",
+      "state": "dead",
+      "note": "header static across the scroll traversal on both sides",
+      "line": "motion header scroll-morph: dead on live — not required (header static across the scroll traversal on both sides)"
+    },
+    {
+      "cls": "hover",
+      "name": ".banner--buttons .btn → .hero__cta",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover .banner--buttons .btn → .hero__cta: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": "#learn-more-about-michener → .stats__more",
+      "state": "parity",
+      "note": "span.background; 300ms; paired by order",
+      "line": "motion hover #learn-more-about-michener → .stats__more: parity (span.background; 300ms; paired by order)"
+    },
+    {
+      "cls": "hover",
+      "name": ".link--banner-cards .card > a → .spotlight-card__link",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover .link--banner-cards .card > a → .spotlight-card__link: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": ".an--cards .card > a → .news-card__link",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover .an--cards .card > a → .news-card__link: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": ".footer .btn.--white-arrow → .pill-link",
+      "state": "parity",
+      "note": "self.background, self.color; 300ms; paired by order",
+      "line": "motion hover .footer .btn.--white-arrow → .pill-link: parity (self.background, self.color; 300ms; paired by order)"
+    },
+    {
+      "cls": "hover",
+      "name": "#menu-primary-header-menu > li > a → .primary-nav__item > a",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover #menu-primary-header-menu > li > a → .primary-nav__item > a: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": "#menu-item-19 → .primary-nav__item--parent",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover #menu-item-19 → .primary-nav__item--parent: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": ".btn--open-search → .site-search__open",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover .btn--open-search → .site-search__open: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "hover",
+      "name": ".back--to-top → .site-footer__top-btn",
+      "state": "dead",
+      "note": "no measured hover diff",
+      "line": "motion hover .back--to-top → .site-footer__top-btn: dead on live — not required (no measured hover diff)"
+    },
+    {
+      "cls": "entrance",
+      "name": "fadeIn",
+      "state": "parity",
+      "note": "fired on 13 element(s)",
+      "line": "motion entrance fadeIn: parity (fired on 13 element(s))"
+    },
+    {
+      "cls": "transition",
+      "name": "background-color",
+      "state": "parity",
+      "note": "4 event(s) on live, 4 on build, 300ms",
+      "line": "motion transition background-color: parity (4 event(s) on live, 4 on build, 300ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "background-position-x",
+      "state": "parity",
+      "note": "4 event(s) on live, 4 on build, 300ms",
+      "line": "motion transition background-position-x: parity (4 event(s) on live, 4 on build, 300ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "color",
+      "state": "parity",
+      "note": "4 event(s) on live, 4 on build, 300ms",
+      "line": "motion transition color: parity (4 event(s) on live, 4 on build, 300ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "font-weight",
+      "state": "parity",
+      "note": "2 event(s) on live, 2 on build, 300ms",
+      "line": "motion transition font-weight: parity (2 event(s) on live, 2 on build, 300ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "right",
+      "state": "parity",
+      "note": "2 event(s) on live, 2 on build, 0ms",
+      "line": "motion transition right: parity (2 event(s) on live, 2 on build, 0ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "text-decoration-color",
+      "state": "parity",
+      "note": "6 event(s) on live, 6 on build, 300ms",
+      "line": "motion transition text-decoration-color: parity (6 event(s) on live, 6 on build, 300ms)"
+    },
+    {
+      "cls": "transition",
+      "name": "transform",
+      "state": "parity",
+      "note": "10 event(s) on live, 10 on build, 300ms",
+      "line": "motion transition transform: parity (10 event(s) on live, 10 on build, 300ms)"
+    },
+    {
+      "cls": "class",
+      "name": "animate__animated",
+      "state": "parity",
+      "note": "added 26× on live, 26× on build",
+      "line": "motion class animate__animated: parity (added 26× on live, 26× on build)"
+    },
+    {
+      "cls": "class",
+      "name": "animate__fadeIn",
+      "state": "parity",
+      "note": "added 39× on live, 26× on build",
+      "line": "motion class animate__fadeIn: parity (added 39× on live, 26× on build)"
+    }
+  ]
+}

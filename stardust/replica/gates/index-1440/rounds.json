@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "stages": {
+    "prototype": {
+      "rounds": [
+        {
+          "label": "iter1",
+          "at": "2026-11-30T17:04:37.193Z",
+          "verdict": "fail",
+          "kind": "first"
+        },
+        {
+          "label": "iter2",
+          "at": "2026-11-30T17:13:16.852Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "iter3",
+          "at": "2026-11-30T17:25:26.236Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "iter4",
+          "at": "2026-11-30T17:36:22.706Z",
+          "verdict": "pass",
+          "kind": "fix"
+        }
+      ],
+      "decisions": [
+        {
+          "decision": "extend",
+          "reason": "stardust/replica/gates/index-1440/header-contract-iter3.txt: iter2/iter3 failed only on the header-contract probe (pixel 0.00%, content 0/0); the live contract's search open state was recorded under html[data-size=large] zoom:110% left by the explorer's own text-size click (persisted fontSize cookie) — capture-state defect; prototype now mirrors the mechanism and chrome-compare round 3 passes (stardust/chrome/header-parity.json)",
+          "at": "2026-11-30T17:35:32.262Z",
+          "counted": 3
+        }
+      ]
+    },
+    "published": {
+      "rounds": [
+        {
+          "label": "pub1",
+          "at": "2026-11-30T18:05:41.095Z",
+          "verdict": "fail",
+          "kind": "first"
+        },
+        {
+          "label": "pub2",
+          "at": "2026-11-30T18:10:15.707Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "pub3",
+          "at": "2026-11-30T18:13:55.526Z",
+          "verdict": "fail",
+          "kind": "fix"
+        },
+        {
+          "label": "pub4",
+          "at": "2026-11-30T18:17:53.356Z",
+          "verdict": "pass",
+          "kind": "fix"
+        },
+        {
+          "label": "pub5",
+          "at": "2026-11-30T18:24:01.349Z",
+          "verdict": "pass",
+          "kind": "confirm"
+        }
+      ],
+      "decisions": [
+        {
+          "decision": "extend",
+          "reason": "chrome-parity-pub3.txt: every published round failed on frozen-foundation chrome deltas (header/footer REGION STYLE + 2 header EXTRA texts) the page unit cannot edit; now overridden in block CSS / accepted with foundation-requests lines. pub3 also carried a +44px arrow-link regression (stat-tiles/news-cards a display:block, measure.mjs) fixed in 0de355f. One final round.",
+          "at": "2026-11-30T18:15:59.515Z",
+          "counted": 3
+        }
+      ]
+    },
+    "all-pages": {
+      "rounds": [
+        {
+          "label": "all-2026-11-30T18-18-39-436Z",
+          "at": "2026-11-30T18:19:37.817Z",
+          "verdict": "pass",
+          "kind": "first"
+        },
+        {
+          "label": "all-2026-11-30T18-24-28-948Z",
+          "at": "2026-11-30T18:25:22.623Z",
+          "verdict": "pass",
+          "kind": "confirm"
+        }
+      ],
+      "decisions": []
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "runtime": "vanilla-eds",
+  "source": "scripts/scripts.js + scripts/aem.js (aem-boilerplate main vintage)",
+  "blockWrapperClass": "block",
+  "blockWrapper": "div.<name>-wrapper; section gains .<name>-container; block gets .block + data-block-name",
+  "buttonClasses": ".button / .button.primary / .button.secondary / .button.accent, in p.button-wrapper",
+  "buttonization": "formatted-only",
+  "fragmentScriptPolicy": "inert-innerHTML",
+  "emptySectionCollapse": true,
+  "fontsLoading": "styles/fonts.css via loadFonts() (eager on desktop >= 900px or fonts-loaded session flag, else loadLazy)",
+  "chrome": "header/footer blocks load /nav and /footer fragments in loadLazy; reservation header { height: var(--nav-height) }",
+  "boxSizing": "content-box default (prototype has no global border-box reset; elements opt in)",
+  "autoBlocks": "buildWidgetAutoBlocks (/widgets/ links) stock"
+}

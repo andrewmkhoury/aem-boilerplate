@@ -1,0 +1,34 @@
+{"ts":"2026-11-30T16:40:23Z","skill":"stardust:replica","phase":"extract","event":"start","detail":"extract https://michener.ca/ --prep --dynamics --pages https://michener.ca/ (1 of 1 discovered)"}
+{"ts":"2026-11-30T16:41:31Z","skill":"stardust:replica","phase":"extract","event":"blocked","detail":"bot_protection: https://michener.ca/ served a self-reloading verification interstitial (HTTP 200, title \"One moment, please...\", body \"Please wait while your request is being verified...\") to the crawler (real Chrome headless, then its real-Chrome relaunch + challenge window) and again on one retry with the installed Playwright Chromium; not circumvented","owner":"site owner: allowlist the migration crawler or provide access"}
+{"ts":"2026-11-30T16:47:11Z","skill":"stardust:replica","phase":"extract","event":"end","detail":"1/1 pages captured live (index, landing); census 1440+360; cap-probe fluid shell; uncaptured first-level targets: none (no locale root captured)"}
+{"ts":"2026-11-30T16:47:24Z","skill":"stardust:replica","phase":"preserve-direction","event":"start","detail":"promote current spec verbatim, register, dynamics triage"}
+{"ts":"2026-11-30T16:49:14Z","skill":"stardust:replica","phase":"preserve-direction","event":"end","detail":"verbatim promotion (full-prep); register empty (pure replica); dynamics 8 rows, all dispositioned (4 self, 3 owner-batch interim, 0 decided-out)"}
+{"ts":"2026-11-30T16:49:24Z","skill":"stardust:replica","phase":"recreate","event":"start","detail":"archetype index (landing) — source-spec capture 1440,360 then author prototype"}
+{"ts":"2026-11-30T17:38:20Z","skill":"stardust:replica","phase":"source-fidelity-gate","event":"end","detail":"index (landing): 1440 content 0🔴/0🟡, pixel 0.00%, Δh 0, clipped 0, header contract PASS (4 rounds, 1 extend decision); 360 content 0/0, pixel aligned 0.28%, Δh 1px, clipped 0; cap-probe PASS @2560; motion 12/12 matched; prototype table 1/1 PASS at 1440 and 360"}
+{"ts":"2026-11-30T17:38:20Z","skill":"stardust:replica","phase":"recreate","event":"end","detail":"1/1 archetype gated and approved (hands-off): index"}
+{"ts":"2026-11-30T17:38:34Z","skill":"stardust:replica","phase":"handoff","event":"start","detail":"migrate → deploy → rollout for 1 archetype (index); publish"}
+{"ts":"2026-11-30T17:38:49Z","skill":"stardust:rollout","phase":"A-inventory","event":"start"}
+{"ts":"2026-11-30T17:38:52Z","skill":"stardust:rollout","phase":"A-inventory","event":"end","detail":"1 page (index), 1 template","artifact":"stardust/rollout/coverage/pages.json"}
+{"ts":"2026-11-30T17:38:52Z","skill":"stardust:rollout","phase":"B-block","event":"start"}
+{"ts":"2026-11-30T17:38:58Z","skill":"stardust:rollout","phase":"B-block","event":"end","detail":"4 distinct blocks; plan: index rep convert ×4","artifact":"stardust/rollout/plan.json"}
+{"ts":"2026-11-30T17:38:58Z","skill":"stardust:rollout","phase":"B2-dynamic","event":"start"}
+{"ts":"2026-11-30T17:39:05Z","skill":"stardust:rollout","phase":"B2-dynamic","event":"end","detail":"19 rows, all dispositioned; 0 host-bound; 2 delivered by capture","artifact":"stardust/dynamic-features.md"}
+{"ts":"2026-11-30T17:39:17Z","skill":"stardust:rollout","phase":"C-deliver","event":"start","detail":"units: foundation, archetype-index, cluster-index, final"}
+{"ts":"2026-11-30T18:29:16Z","skill":"stardust:rollout","phase":"C-deliver","event":"end","detail":"units foundation, archetype-index, cluster-index, gate-all-1440, gate-all-360, gate-all-wide, final done; 1/1 page live; gate-all 1440 0.05% / 360 0.31% PASS; 3 foundation requests resolved"}
+{"ts":"2026-11-30T18:29:28Z","skill":"stardust:rollout","phase":"D-site","event":"start","detail":"sitemap, robots, redirects sheet, / 200, chrome noindex, verify-origin"}
+{"ts":"2026-11-30T18:31:03Z","skill":"stardust:rollout","phase":"D-site","event":"end","detail":"sitemap served 1 = assembled 1; redirects: none to wire (root delivered as index); / 200; nav/footer noindex"}
+{"ts":"2026-11-30T18:31:14Z","skill":"stardust:rollout","phase":"D2-dynamic","event":"start","detail":"dynamics phases 4-5: parity rows replayed on the live origin"}
+{"ts":"2026-11-30T18:34:27Z","skill":"stardust:rollout","phase":"D2-dynamic","event":"end","detail":"query-index 200 total 1 (helix-query.yaml); /search built + published; parity 5/5 PASS on aem.live; owner rows: tags scaffolded, 3 interim"}
+{"ts":"2026-11-30T18:34:37Z","skill":"stardust:rollout","phase":"E-full-site","event":"start","detail":"verify.mjs on aem.live + gate tables"}
+{"ts":"2026-11-30T18:35:10Z","skill":"stardust:rollout","phase":"E-full-site","event":"end","detail":"2/2 verified (index: verify + gate-all 1440/360 PASS; search: widget-mount href false positive, documented)"}
+{"ts":"2026-11-30T18:35:22Z","skill":"stardust:rollout","phase":"E2-link-audit","event":"start","detail":"nav/footer/landing hrefs vs the delivered tree"}
+{"ts":"2026-11-30T18:35:37Z","skill":"stardust:rollout","phase":"E2-link-audit","event":"end","detail":"internal hrefs 200; 0 localizable left; 37 out-of-scope source targets kept on source (scope extension, decision in direction.md)"}
+{"ts":"2026-11-30T18:35:47Z","skill":"stardust:rollout","phase":"F-optimize","event":"start","detail":"optimize.mjs over the delivered pages"}
+{"ts":"2026-11-30T18:36:06Z","skill":"stardust:rollout","phase":"F-optimize","event":"end","detail":"health 85/100; open P1 0, P2 3 (JSON-LD index+search, search meta description); gate PASS"}
+{"ts":"2026-11-30T18:36:19Z","skill":"stardust:rollout","phase":"G-aem","event":"start","detail":"autofix P2s: JSON-LD carried from source, search description"}
+{"ts":"2026-11-30T18:37:46Z","skill":"stardust:rollout","phase":"G-aem","event":"end","detail":"JSON-LD carried from source (metadata row, server-rendered); search description; health 85→95; P1 0, P2 1 open (search JSON-LD, by decision)"}
+{"ts":"2026-11-30T18:37:57Z","skill":"stardust:rollout","phase":"H-report","event":"start"}
+{"ts":"2026-11-30T18:38:16Z","skill":"stardust:rollout","phase":"H-report","event":"end","detail":"pages 2/2 verified; blocks 4/4; gate 1440 0.05% / 360 0.31% / 2560 0.03% PASS; health 95, P1 0; 4 learnings"}
+{"ts":"2026-11-30T18:38:16Z","skill":"stardust:rollout","phase":"I-dashboard","event":"start"}
+{"ts":"2026-11-30T18:38:22Z","skill":"stardust:rollout","phase":"I-dashboard","event":"end","detail":"dashboard: 2 pages identified/prototyped/deployed, 1 optimised","artifact":"stardust/rollout/dashboard/index.html"}
+{"ts":"2026-11-30T18:38:40Z","skill":"stardust:replica","phase":"handoff","event":"end","detail":"1/1 in-scope page live on aem.live (+ /search); gate-all 1440 0.05% / 360 0.31% / 2560 0.03% PASS; coverage 2/2 verified; P1 0; done-check complete, 0 gaps"}

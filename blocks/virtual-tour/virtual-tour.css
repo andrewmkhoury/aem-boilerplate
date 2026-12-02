@@ -1,0 +1,55 @@
+/* Michener virtual tour — present in the live DOM, display:none on the live home page */
+.virtual-tour {
+  display: none;
+}
+
+.virtual-tour .virtual-tour-link {
+  text-decoration: none;
+}
+
+.virtual-tour :is(h2, h3) {
+  margin: 0 0 20px;
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 37.8px;
+}
+
+.virtual-tour p {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.virtual-tour .virtual-tour-icon {
+  display: block;
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  background-color: var(--white-10);
+}
+
+.virtual-tour .virtual-tour-icon::after {
+  content: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' fill='none'%3E%3Cpath d='M15.715 25.229h18.382M28.344 19.285l5.942 5.943-5.942 5.943' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  display: block;
+}
+
+@media (width >= 650px) {
+  .virtual-tour .virtual-tour-icon::after {
+    content: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' fill='none'%3E%3Cpath d='M15.715 25.229h18.382M28.342 19.285l5.943 5.943-5.943 5.943' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}
+
+@media (width >= 1200px) {
+  .virtual-tour :is(h2, h3) {
+    font-size: 39px;
+    line-height: 44.85px;
+  }
+
+  .virtual-tour p {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
