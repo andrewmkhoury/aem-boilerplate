@@ -1,0 +1,11 @@
+{
+  "variantName": "news-cards",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Section title absorbed from the preceding heading, then dated news cards with image, \"Posted:\" date, linked heading and summary; the whole card is the link. A trailing \"read all\" arrow link. Fades in on scroll.",
+  "contentPattern": "Optional default-content heading before the block becomes its title. One row per card: image | date paragraph, heading, summary paragraph, link paragraph. A final row holding only a link becomes the \"read all\" link.",
+  "usage": "List the latest announcements or news articles.",
+  "reuseGuidance": "Reuse for any dated article/news listing; the date paragraph must come before the heading.",
+  "options": [],
+  "memberVariantIds": []
+}

@@ -1,0 +1,11 @@
+{
+  "variantName": "spotlight-cards",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Section title absorbed from the preceding heading, then three feature cards each with a shaped (masked) image, heading, description and arrow; the whole card is the link. Fades in on scroll.",
+  "contentPattern": "Optional default-content heading before the block becomes its title. One row per card: image | heading, description paragraph, link paragraph (the link makes the whole card clickable).",
+  "usage": "Promote a few featured items (programs, announcements, reports) with imagery.",
+  "reuseGuidance": "Reuse for 1–3+ promotional cards; the image clip shape cycles by card position (1–3).",
+  "options": [],
+  "memberVariantIds": []
+}

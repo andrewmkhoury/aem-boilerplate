@@ -1,0 +1,11 @@
+{
+  "variantName": "stat-tiles",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": "Row of icon-led stat tiles: a small icon above a short statement with bold key figures, followed by a \"learn more\" link with an arrow glyph. Tiles fade in once on scroll.",
+  "contentPattern": "One row per tile: icon image | statement paragraph (bold for the key figure). A final row holding only a link becomes the arrow \"learn more\" link.",
+  "usage": "Highlight a handful of key institutional facts or figures with icons.",
+  "reuseGuidance": "Reuse for any icon + short statement fact strip; a trailing link-only row is optional.",
+  "options": [],
+  "memberVariantIds": []
+}

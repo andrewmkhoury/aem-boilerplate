@@ -1,0 +1,11 @@
+{
+  "variantName": "testimonial-quote",
+  "baseBlock": "quote",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Boxed testimonial with an opening-quote badge and a side \"Testimonial\" label; quote text above an attribution caption. Fades in on scroll.",
+  "contentPattern": "First row: the quote paragraph. Last row (optional): attribution, e.g. name and role.",
+  "usage": "Show a single student or alumni testimonial.",
+  "reuseGuidance": "Reuse for any single quote with attribution; one row only renders the quote without a caption.",
+  "options": [],
+  "memberVariantIds": []
+}

@@ -1,0 +1,10 @@
+{
+  "sites": {
+    "aem-boilerplate": {
+      "previewOrg": "andrewmkhoury",
+      "previewSite": "aem-boilerplate",
+      "contentHostUrl": "https://content.da.live/andrewmkhoury/aem-boilerplate/"
+    }
+  },
+  "type": "da"
+}

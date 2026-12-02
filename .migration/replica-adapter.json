@@ -1,0 +1,48 @@
+{
+  "producer": "excat-replica-adapter",
+  "source": {
+    "tool": "stardust",
+    "version": "0.49.0",
+    "flow": "replica",
+    "mode": "rollout"
+  },
+  "originUrl": "https://michener.ca/",
+  "previewBase": "https://main--fd1bbf1a--aemcoder.aem.page/",
+  "convertedAt": "2026-12-01T23:16:50.088Z",
+  "counts": {
+    "pages": 2,
+    "templates": 2,
+    "blockVariants": 4
+  },
+  "templateNames": {
+    "index": {
+      "name": "homepage",
+      "description": "Institution homepage: hero, stat tiles, spotlight cards, testimonial and news listing."
+    },
+    "search": {
+      "name": "search",
+      "description": "Site search results page."
+    }
+  },
+  "screenshots": {
+    "capturedAt": "2026-12-01T23:18:21.854Z",
+    "pages": [
+      {
+        "slug": "michener_ca--006cb9ae",
+        "captured": 0,
+        "total": 4,
+        "url": "https://aem-20261201--aem-boilerplate--andrewmkhoury.aem.page/"
+      },
+      {
+        "slug": "michener_ca_search--0966bc37",
+        "captured": 0,
+        "total": 0,
+        "url": null
+      }
+    ],
+    "variants": {
+      "total": 4,
+      "cropped": 0
+    }
+  }
+}
