@@ -14,5 +14,10 @@ tools/importer/reports/
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# >>> stardust
+.env
+.env.*
+# <<< stardust
 migration-work/navigation-validation/
 migration-work/footer-validation/
