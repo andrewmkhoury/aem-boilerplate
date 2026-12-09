@@ -106,7 +106,8 @@ export default async function decorate(block) {
   }
 
   nav.append(bar, menu);
-  setOpen(nav, false);
+  const desktop = window.matchMedia('(width >= 900px)');
+  setOpen(nav, desktop.matches);
 
   toggle.addEventListener('click', () => setOpen(nav, !nav.classList.contains(OPEN_CLASS)));
 
@@ -137,8 +138,8 @@ export default async function decorate(block) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Close the menu when the layout switches between mobile and desktop
-  window.matchMedia('(width >= 900px)').addEventListener('change', () => setOpen(nav, false));
+  // Show all links on desktop and collapse the menu on mobile.
+  desktop.addEventListener('change', (event) => setOpen(nav, event.matches));
 
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-wrapper';

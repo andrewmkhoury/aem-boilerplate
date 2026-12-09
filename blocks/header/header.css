@@ -1,76 +1,72 @@
-/* Header: transparent fixed bar (logo + menu toggle) over a full-screen overlay menu */
-
 header .nav-wrapper {
-  position: fixed;
-  inset: 0 0 auto;
+  background: #fff;
+  position: relative;
   z-index: 1000;
-  background: transparent;
+}
+
+header .nav-wrapper::before {
+  border-color: transparent transparent transparent var(--brand-accent, #c0233c);
+  border-style: solid;
+  border-width: 0 0 100px 100px;
+  content: '';
+  left: 0;
+  position: absolute;
+  top: 0;
 }
 
 header nav {
-  --nav-pad-x: 15px;
-  --nav-pad-top: 10px;
-  --nav-pad-top-scrolled: 10px;
+  --nav-pad-x: clamp(24px, 5.6vw, 100px);
   --nav-bar-height: 60px;
   --nav-logo-height: 46px;
   --nav-toggle-width: 26px;
-  --nav-link-color: rgb(255 255 255 / 60%);
-  --nav-link-color-hover: #fff;
+  --nav-link-color: var(--brand-navy, #192958);
+  --nav-link-color-hover: var(--brand-accent, #c0233c);
 }
 
-/* Bar */
 header .nav-bar {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  height: calc(var(--nav-bar-height) + 40px);
+  justify-content: space-between;
+  padding: 20px var(--nav-pad-x);
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  height: calc(var(--nav-bar-height) + var(--nav-pad-top) * 2);
-  padding: var(--nav-pad-top) var(--nav-pad-x);
-  transition: padding 0.2s ease-in-out, height 0.2s ease-in-out;
-}
-
-header nav.is-scrolled .nav-bar {
-  height: calc(var(--nav-bar-height) + var(--nav-pad-top-scrolled) * 2);
-  padding-top: var(--nav-pad-top-scrolled);
-  padding-bottom: var(--nav-pad-top-scrolled);
 }
 
 header .nav-brand {
-  display: flex;
   align-items: center;
+  display: flex;
   height: var(--nav-bar-height);
 }
 
 header .nav-brand-link {
-  display: flex;
   align-items: center;
+  display: flex;
   height: 100%;
 }
 
 header .nav-brand-link img {
   display: block;
-  width: auto;
   height: var(--nav-logo-height);
   max-width: none;
+  width: auto;
 }
 
-/* Toggle (hamburger morphing into an X) */
 header .nav-toggle {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  width: var(--nav-toggle-width);
-  height: var(--nav-bar-height);
-  margin: 0;
-  padding: 0;
+  background: none;
   border: 0;
   border-radius: 0;
-  background: none;
-  color: #fff;
   box-shadow: none;
+  color: var(--brand-navy, #192958);
   cursor: pointer;
+  display: flex;
+  height: var(--nav-bar-height);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: var(--nav-toggle-width);
 }
 
 header .nav-toggle:hover,
@@ -87,16 +83,16 @@ header .nav-toggle:focus-visible {
 
 header .nav-toggle svg {
   display: block;
-  width: 100%;
   height: auto;
   overflow: visible;
+  width: 100%;
 }
 
 header .nav-toggle svg line {
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;
-  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 header .nav-toggle .line-1,
@@ -105,19 +101,10 @@ header .nav-toggle .line-3 {
   transform-origin: right;
 }
 
-header .nav-toggle .line-2 {
-  transition-delay: 0.1s;
-}
-
-header .nav-toggle .line-3 {
-  transition-delay: 0.2s;
-}
-
 header .nav-toggle .line-close-1,
 header .nav-toggle .line-close-2 {
   opacity: 0;
   transform-origin: center;
-  transition-delay: 0.1s;
 }
 
 header nav.is-open .nav-toggle .line-1,
@@ -136,53 +123,31 @@ header nav.is-open .nav-toggle .line-close-2 {
   transform: rotate(225deg);
 }
 
-/* Overlay menu */
 header .nav-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  background: #fff;
   box-sizing: border-box;
-  padding: 100px 20px 20px;
-  overflow-y: auto;
-  background: rgb(18 18 18 / 97%);
-  animation: nav-menu-fade 0.2s ease-in-out;
+  padding: 0 var(--nav-pad-x) 32px;
 }
 
 header .nav-menu[hidden] {
   display: none;
 }
 
-@keyframes nav-menu-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-header .nav-menu-list {
-  margin: 0;
-  padding: 0;
+header .nav-menu-list,
+header .nav-menu-list ul {
   list-style: none;
-  text-align: center;
-}
-
-header .nav-menu-list li {
   margin: 0;
   padding: 0;
 }
 
 header .nav-menu-list a:any-link {
-  display: inline-block;
-  padding: 6px 0;
   color: var(--nav-link-color);
-  font-family: var(--heading-font-family);
-  font-size: 20.625px;
-  font-weight: 800;
-  line-height: 1.2;
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  padding: 10px 0;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.1s ease-in-out, filter 0.1s ease-in-out;
 }
 
 header .nav-menu-list a:hover,
@@ -190,46 +155,62 @@ header .nav-menu-list a:focus-visible {
   color: var(--nav-link-color-hover);
 }
 
-/* Hovering one link blurs the others */
-header .nav-menu-list:hover a:not(:hover) {
-  filter: blur(5px);
+header .nav-menu-list ul {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  header .nav-bar,
-  header .nav-toggle svg line,
-  header .nav-menu-list a:any-link {
+  header .nav-toggle svg line {
     transition: none;
-  }
-
-  header .nav-menu {
-    animation: none;
-  }
-}
-
-@media (width >= 600px) {
-  header nav {
-    --nav-pad-x: 30px;
   }
 }
 
 @media (width >= 900px) {
+  header .nav-wrapper::before {
+    border-width: 0 0 100px 220px;
+  }
+
   header nav {
-    --nav-pad-x: 40px;
-    --nav-pad-top: 40px;
-    --nav-logo-height: 60px;
-    --nav-toggle-width: 46px;
+    min-height: 220px;
+  }
+
+  header .nav-bar {
+    align-items: flex-start;
+    height: 220px;
+    padding-bottom: 100px;
+    padding-top: 100px;
+  }
+
+  header .nav-brand-link img {
+    height: 67px;
+    width: 350px;
+  }
+
+  header .nav-toggle {
+    display: none;
   }
 
   header .nav-menu {
-    padding: 140px var(--nav-pad-x) var(--nav-pad-x);
-    background: rgb(0 0 0 / 85%);
-    backdrop-filter: blur(8px);
+    bottom: 76px;
+    left: calc(var(--nav-pad-x) + 390px);
+    padding: 0 var(--nav-pad-x) 0 0;
+    position: absolute;
+    right: 0;
   }
 
-  header .nav-menu-list a:any-link {
-    padding: 9px 0;
-    font-size: 45px;
-    line-height: 1.15;
+  header .nav-menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 24px;
+  }
+
+  header .nav-menu-list > li {
+    margin-left: 28px;
+  }
+
+  header .nav-menu-list > li > a:any-link {
+    padding: 0;
+    white-space: nowrap;
   }
 }

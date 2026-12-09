@@ -41,7 +41,7 @@
   --heading-font-size-xs: 14px;
 
   /* spacing */
-  --section-padding: var(--brand-section-space) 0;
+  --section-padding: 0;
   --container-max-width: var(--brand-container-max);
   --container-narrow-max-width: 768px;
   --container-padding: 0 var(--brand-gutter);
@@ -127,7 +127,7 @@
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
+  background-color: var(--brand-surface);
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);

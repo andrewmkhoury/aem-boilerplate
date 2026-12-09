@@ -30,17 +30,21 @@
 
 /* CTA pair variant */
 .cards.ctas > ul {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  max-width: 780px;
-  margin: -36px auto 0;
+  gap: 2px;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  margin: -104px auto 0;
+  max-width: 760px;
   position: relative;
   z-index: 3;
 }
 
 .cards.ctas > ul > li {
+  align-items: center;
   background: var(--brand-accent, #c0233c);
-  color: #fff;
   box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+  color: #fff;
+  display: flex;
+  min-height: 104px;
 }
 
 .cards.ctas > ul > li a {
