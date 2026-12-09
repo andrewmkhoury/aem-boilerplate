@@ -2,8 +2,18 @@
 Your project's description...
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://michener-demo--aem-boilerplate--andrewmkhoury.aem.page/
+- Live: https://michener-demo--aem-boilerplate--andrewmkhoury.aem.live/
+
+## Search
+
+`/search` uses Dan-style in-browser search for `/query-index.json`, with Pagefind as a non-blocking whole-page add-on. The Pagefind bundle is generated during publishing, not at query time:
+
+```sh
+npm run build:pagefind -- --source query-index.json --site dist --output dist/pagefind
+```
+
+The `.github/workflows/pagefind-publish.yaml` workflow can build from a published HTTPS site. For a protected `.aem.page`/`.aem.live` origin, set the `PAGEFIND_SITE_TOKEN` repository secret. The workflow currently uploads `pagefind-dist` as an artifact; the site's EDS publishing pipeline must deploy that directory to `/pagefind/`.
 
 ## Documentation
 

@@ -1,0 +1,90 @@
+.faceted-listings form,
+.faceted-listings-layout {
+  display: flex;
+  gap: 1rem;
+}
+
+.faceted-listings input {
+  flex: 1;
+}
+
+.faceted-listings-layout > section {
+  flex: 1;
+}
+
+.faceted-listings-facets {
+  width: min(14rem, 30%);
+}
+
+.faceted-listings-facets label {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.faceted-listings input,
+.faceted-listings button,
+.faceted-listings-facets select {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.faceted-listings-facets select {
+  display: block;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.faceted-listings-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.faceted-listings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faceted-listings-list li {
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+}
+
+.faceted-listings table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.faceted-listings th,
+.faceted-listings td {
+  border-bottom: 1px solid #ddd;
+  padding: 0.65rem;
+  text-align: left;
+}
+
+.faceted-listings-card {
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.faceted-listings-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (width <= 700px) {
+  .faceted-listings-layout {
+    display: block;
+  }
+
+  .faceted-listings-facets {
+    width: 100%;
+  }
+}

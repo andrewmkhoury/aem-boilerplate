@@ -1,0 +1,153 @@
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
+
+import { createProvider, parseBlockConfig } from './provider.js';
+import { createPluginRunner } from './plugins.js';
+
+function parseJson(value, fallback) {
+  try { return value ? JSON.parse(value) : fallback; } catch { return fallback; }
+}
+
+function highlight(value, terms) {
+  const text = String(value || '');
+  const unique = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length);
+  if (!unique.length) return escapeHtml(text);
+  const pattern = new RegExp(`(${unique.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu');
+  return text.split(pattern).map((part, index) => index % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)).join('');
+}
+
+function configuredFields(config) {
+  return String(config.fields || 'title,brand,price').split(',').map((field) => field.trim()).filter(Boolean);
+}
+
+function renderHits(container, hits, siteOrigin, config = {}) {
+  if (!hits.length) {
+    container.innerHTML = '<p>No results found. Try a broader term or clear a filter.</p>';
+    return;
+  }
+  const renderer = config.renderer || 'card';
+  const fields = configuredFields(config);
+  if (renderer === 'table') {
+    container.innerHTML = `<table><thead><tr>${fields.map((field) => `<th>${escapeHtml(field)}</th>`).join('')}</tr></thead><tbody>${hits.map((hit) => `<tr>${fields.map((field) => `<td>${field === 'title' ? `<a href="${escapeHtml(hit.url || '#')}">${escapeHtml(hit.title || hit.id)}</a>` : escapeHtml(hit[field])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return;
+  }
+  if (renderer === 'list') {
+    container.innerHTML = `<ul class="faceted-listings-list">${hits.map((hit) => `<li><a href="${escapeHtml(hit.url || '#')}">${escapeHtml(hit.title || hit.id)}</a>${fields.filter((field) => field !== 'title').map((field) => hit[field] != null ? `<span>${escapeHtml(field)}: ${escapeHtml(hit[field])}</span>` : '').join('')}</li>`).join('')}</ul>`;
+    return;
+  }
+  container.innerHTML = hits.map((hit) => {
+    const termsByField = Object.fromEntries(['title', 'description'].map((field) => [field, (hit.matches || []).filter((match) => match.field === field).map(({ text }) => text)]));
+    return `
+    <article class="faceted-listings-card">
+      ${hit.image ? `<img src="${escapeHtml(new URL(hit.image, siteOrigin).href)}" alt="" loading="lazy">` : ''}
+      <p>${escapeHtml(hit.brand)}</p>
+      <h3><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></h3>
+      ${hit.description ? `<p>${highlight(hit.description, termsByField.description)}</p>` : ''}
+      ${hit.price != null ? `<strong>${new Intl.NumberFormat().format(hit.price)}</strong>` : ''}
+    </article>`;
+  }).join('');
+}
+
+function renderFacets(container, facets, filters) {
+  container.innerHTML = Object.entries(facets).map(([field, values]) => values.length ? `
+    <label>${escapeHtml(field.replaceAll('_', ' '))}
+      <select data-facet="${escapeHtml(field)}">
+        <option value="">All</option>
+        ${values.map(({ value, count }) => `<option value="${escapeHtml(value)}" ${filters.get(field) === value ? 'selected' : ''}>${escapeHtml(value)} (${count})</option>`).join('')}
+      </select>
+    </label>` : '').join('');
+}
+
+export async function decorate(block) {
+  const config = parseBlockConfig(block);
+  const autocomplete = parseJson(config.autocomplete, []);
+  const pluginConfig = {
+    allowSlots: String(config['allow-slots'] || '').split(',').map((slot) => slot.trim()).filter(Boolean),
+    featured: parseJson(config.featured, []),
+    relevanceEndpoint: config['relevance-endpoint'],
+    timeout: Number(config['relevance-timeout']) || 800,
+  };
+  const plugins = createPluginRunner(autocomplete, pluginConfig);
+  const provider = await createProvider(config);
+  const assetBase = config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin;
+  block.innerHTML = `
+    <form class="faceted-listings-search" role="search">
+      <input type="search" name="q" aria-label="Search equipment" placeholder="Search products" list="faceted-listings-suggestions">
+      <datalist id="faceted-listings-suggestions"></datalist>
+      <button type="submit">Search</button>
+    </form>
+    <div class="faceted-listings-layout">
+      <aside class="faceted-listings-facets" aria-label="Filters"></aside>
+      <section><div class="faceted-listings-featured"></div><p class="faceted-listings-count" aria-live="polite"></p><div class="faceted-listings-results"></div></section>
+    </div>`;
+
+  const form = block.querySelector('form');
+  const facetContainer = block.querySelector('.faceted-listings-facets');
+  const results = block.querySelector('.faceted-listings-results');
+  const count = block.querySelector('.faceted-listings-count');
+  const featured = block.querySelector('.faceted-listings-featured');
+  const filters = new URLSearchParams();
+  const suggestions = block.querySelector('#faceted-listings-suggestions');
+  let suggestTimer;
+  let enrichmentId = 0;
+  function paint(data) {
+    count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
+    renderFacets(facetContainer, data.facets || {}, filters);
+    renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
+  }
+  provider.subscribe?.(paint);
+
+  async function enrichResults(query, total) {
+    const id = ++enrichmentId;
+    await plugins.applyFeatured(query, featured);
+    const action = await plugins.classify(query, { total });
+    if (id !== enrichmentId || !action) return;
+    if (action.action === 'navigate') window.location.assign(action.path);
+    if (action.action === 'inject') plugins.inject(action.slot, featured);
+  }
+
+  async function search() {
+    results.setAttribute('aria-busy', 'true');
+    try {
+      const data = await provider.search(form.elements.q.value.trim(), Object.fromEntries(filters));
+      paint(data);
+      void enrichResults(form.elements.q.value, data.total);
+    } catch (error) {
+      count.textContent = 'Search is temporarily unavailable.';
+      results.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+    } finally {
+      results.removeAttribute('aria-busy');
+    }
+  }
+
+  form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
+  form.elements.q.addEventListener('input', () => {
+    clearTimeout(suggestTimer);
+    suggestTimer = setTimeout(async () => {
+      if (!provider.suggest || form.elements.q.value.length < 2) {
+        suggestions.innerHTML = '';
+        return;
+      }
+      try {
+        const query = form.elements.q.value;
+        const values = await provider.suggest(query);
+        const hits = values.map(({ hit, suggestion }) => hit || { title: suggestion, suggestion });
+        const pluginValues = autocomplete.length ? await plugins.suggest(query, hits) : values;
+        suggestions.innerHTML = pluginValues.map(({ suggestion }) => `<option value="${escapeHtml(suggestion)}"></option>`).join('');
+      } catch {
+        suggestions.innerHTML = '';
+      }
+    }, 150);
+  });
+  facetContainer.addEventListener('change', (event) => {
+    const field = event.target.dataset.facet;
+    if (!field) return;
+    if (event.target.value) filters.set(field, event.target.value);
+    else filters.delete(field);
+    search();
+  });
+  await search();
+}
+
+export default decorate;
