@@ -15,19 +15,25 @@ function facetsFrom(response, allFilters) {
   ]));
 }
 
-function normalizeHit(data) {
+export function resolveResultUrl(value, resultOrigin = 'local') {
+  const url = String(value || '#');
+  if (/^[a-z][a-z\d+.-]*:/i.test(url) || !resultOrigin || resultOrigin === 'local') return url;
+  return new URL(url, resultOrigin).href;
+}
+
+function normalizeHit(data, resultOrigin) {
   return {
     ...data.meta,
     id: data.meta?.id || data.url,
     title: data.meta?.title || data.url,
     description: data.excerpt || data.meta?.description || '',
-    url: data.url,
+    url: resolveResultUrl(data.url, resultOrigin),
     image: data.meta?.image,
     filters: data.filters || {},
   };
 }
 
-export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 20, limit = 8 }, load = (url) => import(/* @vite-ignore */ url)) {
+export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 20, limit = 8, 'result-origin': resultOrigin = 'local' }, load = (url) => import(/* @vite-ignore */ url)) {
   const module = await load(bundle);
   const pagefind = module.default || module;
   await pagefind.options({ bundlePath: bundlePath(bundle) });
@@ -44,7 +50,7 @@ export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js',
     const response = await pagefind.search(query, options);
     const results = response.results || [];
     const data = await Promise.all(results.slice(0, requestedPageSize).map(({ data }) => data()));
-    const hits = data.map(normalizeHit);
+    const hits = data.map((hit) => normalizeHit(hit, resultOrigin));
     return { response, hits, total: response.unfilteredResultCount ?? results.length };
   }
 
