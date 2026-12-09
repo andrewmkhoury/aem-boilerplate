@@ -1,0 +1,5 @@
+@import url('../cards/cards.css');
+
+.stat-tiles > ul {
+  max-width: var(--brand-container-max, 1335px);
+}
