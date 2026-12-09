@@ -28,7 +28,8 @@ export async function createHybridProvider(config = {}) {
   return {
     async search(query, filters = {}) {
       const id = ++searchId;
-      const primary = await client.search(query, filters);
+      let primary = { total: 0, hits: [], facets: {} };
+      try { primary = await client.search(query, filters); } catch { /* Whole-site search can work without a query index. */ }
       void (async () => {
         let secondary;
         try { secondary = await (await pagefind()).search(query, filters); } catch { return; }
