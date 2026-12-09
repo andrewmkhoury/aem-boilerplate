@@ -9,8 +9,15 @@ function parseJson(value, fallback) {
   try { return value ? JSON.parse(value) : fallback; } catch { return fallback; }
 }
 
+function safeExcerpt(value) {
+  return String(value || '').split(/(<mark>|<\/mark>)/gi)
+    .map((part) => (/^<\/?mark>$/i.test(part) ? part.toLowerCase() : escapeHtml(part)))
+    .join('');
+}
+
 function highlight(value, terms) {
   const text = String(value || '');
+  if (/<mark>/i.test(text)) return safeExcerpt(text);
   const unique = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length);
   if (!unique.length) return escapeHtml(text);
   const pattern = new RegExp(`(${unique.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu');
