@@ -100,6 +100,7 @@
 }
 
 .faceted-listings-results {
+  align-items: stretch;
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -185,6 +186,7 @@
   font-size: 0.92rem;
   line-height: 1.55;
   margin: 0 20px 20px;
+  max-height: 5.9em;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -266,6 +268,12 @@
     margin-bottom: 0;
   }
 
+  .faceted-listings-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 560px) {
   .faceted-listings-results {
     grid-template-columns: 1fr;
   }
