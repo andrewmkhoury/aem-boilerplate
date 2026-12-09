@@ -48,7 +48,7 @@ function renderHits(container, hits, siteOrigin, config = {}) {
     return `
     <article class="faceted-listings-card">
       ${hit.image ? `<img src="${escapeHtml(new URL(hit.image, siteOrigin).href)}" alt="" loading="lazy">` : ''}
-      <p>${escapeHtml(hit.brand)}</p>
+      ${hit.brand ? `<p class="faceted-listings-card-meta">${escapeHtml(hit.brand)}</p>` : ''}
       <h3><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></h3>
       ${hit.description ? `<p>${highlight(hit.description, termsByField.description)}</p>` : ''}
       ${hit.price != null ? `<strong>${new Intl.NumberFormat().format(hit.price)}</strong>` : ''}
