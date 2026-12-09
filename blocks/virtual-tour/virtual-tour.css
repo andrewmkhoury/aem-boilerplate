@@ -1,1 +1,42 @@
-@import url('../hero-video/hero-video.css');
+.virtual-tour {
+  align-items: center;
+  background: var(--brand-navy, #192958);
+  border-radius: 18px;
+  color: #fff;
+  display: grid;
+  gap: 24px;
+  min-height: 240px;
+  overflow: hidden;
+  padding: 36px;
+}
+
+.virtual-tour picture,
+.virtual-tour picture img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.virtual-tour-content {
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 48rem;
+}
+
+.virtual-tour-content a {
+  background: var(--brand-accent, #c0233c);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 16px;
+  padding: 12px 24px;
+}
+
+@media (width >= 900px) {
+  .virtual-tour {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 48px;
+  }
+}
