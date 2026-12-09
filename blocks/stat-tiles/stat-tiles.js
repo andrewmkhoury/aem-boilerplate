@@ -1,6 +1,6 @@
 import decorate from '../cards/cards.js';
 
 export default function decorateAlias(block) {
-  block.classList.add('stats');
+  block.classList.add('cards', 'stats');
   decorate(block);
 }

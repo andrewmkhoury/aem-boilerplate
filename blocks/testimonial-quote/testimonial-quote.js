@@ -1,3 +1,6 @@
 import decorate from '../quote/quote.js';
 
-export default decorate;
+export default function decorateAlias(block) {
+  block.classList.add('quote');
+  decorate(block);
+}
