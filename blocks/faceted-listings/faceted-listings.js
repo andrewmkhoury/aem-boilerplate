@@ -5,6 +5,62 @@ function escapeHtml(value) {
 import { createProvider, parseBlockConfig } from './provider.js';
 import { createPluginRunner } from './plugins.js';
 
+const ALLOWED_SUGGESTION_TAGS = new Set([
+  'b', 'br', 'code', 'div', 'em', 'i', 'img', 'mark', 'p', 'small', 'span', 'strong', 'sub', 'sup', 'ul', 'li',
+]);
+
+function isSafeUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return false;
+  if (raw.startsWith('/') && !raw.startsWith('//')) return true;
+  try {
+    const parsed = new URL(raw, window.location.href);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeSuggestionHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = String(html || '');
+  const cleanNode = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) return node.cloneNode(true);
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    const tag = node.tagName.toLowerCase();
+    if (!ALLOWED_SUGGESTION_TAGS.has(tag)) {
+      const fragment = document.createDocumentFragment();
+      [...node.childNodes].forEach((child) => {
+        const cleaned = cleanNode(child);
+        if (cleaned) fragment.appendChild(cleaned);
+      });
+      return fragment;
+    }
+    const el = document.createElement(tag);
+    if (node.hasAttribute('class')) el.setAttribute('class', node.getAttribute('class'));
+    if (tag === 'img') {
+      const src = node.getAttribute('src');
+      if (!isSafeUrl(src)) return null;
+      el.setAttribute('src', src);
+      el.setAttribute('alt', node.getAttribute('alt') || '');
+      if (node.hasAttribute('width')) el.setAttribute('width', node.getAttribute('width'));
+      if (node.hasAttribute('height')) el.setAttribute('height', node.getAttribute('height'));
+      el.setAttribute('loading', 'lazy');
+    }
+    [...node.childNodes].forEach((child) => {
+      const cleaned = cleanNode(child);
+      if (cleaned) el.appendChild(cleaned);
+    });
+    return el;
+  };
+  const wrapper = document.createElement('div');
+  [...template.content.childNodes].forEach((child) => {
+    const cleaned = cleanNode(child);
+    if (cleaned) wrapper.appendChild(cleaned);
+  });
+  return wrapper.innerHTML;
+}
+
 function parseJson(value, fallback) {
   try { return value ? JSON.parse(value) : fallback; } catch { return fallback; }
 }
@@ -100,8 +156,20 @@ export async function decorate(block) {
   const assetBase = config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin;
   block.innerHTML = `
     <form class="faceted-listings-search" role="search">
-      <input type="search" name="q" aria-label="Search Michener" placeholder="What are you looking for?" list="faceted-listings-suggestions">
-      <datalist id="faceted-listings-suggestions"></datalist>
+      <div class="faceted-listings-combobox">
+        <input
+          type="search"
+          name="q"
+          aria-label="Search Michener"
+          placeholder="What are you looking for?"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="faceted-listings-suggestions"
+          autocomplete="off"
+        >
+        <div id="faceted-listings-suggestions" class="faceted-listings-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+      </div>
       <button type="submit">Search</button>
     </form>
     <div class="faceted-listings-layout">
@@ -110,6 +178,7 @@ export async function decorate(block) {
     </div>`;
 
   const form = block.querySelector('form');
+  const input = form.elements.q;
   const facetContainer = block.querySelector('.faceted-listings-facets');
   const results = block.querySelector('.faceted-listings-results');
   const count = block.querySelector('.faceted-listings-count');
@@ -117,8 +186,90 @@ export async function decorate(block) {
   const filters = new URLSearchParams();
   const suggestions = block.querySelector('#faceted-listings-suggestions');
   let suggestTimer;
+  let suggestRequestId = 0;
   let enrichmentId = 0;
   let subscribed = false;
+  let currentSuggestions = [];
+  let activeSuggestionIndex = -1;
+
+  function closeSuggestions() {
+    suggestions.hidden = true;
+    suggestions.innerHTML = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    currentSuggestions = [];
+    activeSuggestionIndex = -1;
+  }
+
+  function setActiveSuggestion(index) {
+    const options = [...suggestions.querySelectorAll('[role="option"]')];
+    if (!options.length) {
+      activeSuggestionIndex = -1;
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    activeSuggestionIndex = ((index % options.length) + options.length) % options.length;
+    options.forEach((option, idx) => {
+      const selected = idx === activeSuggestionIndex;
+      option.setAttribute('aria-selected', selected ? 'true' : 'false');
+      option.classList.toggle('is-active', selected);
+      if (selected) {
+        input.setAttribute('aria-activedescendant', option.id);
+        option.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  function selectSuggestion(index) {
+    const item = currentSuggestions[index];
+    if (!item) return;
+    if (item.navigate && item.url && isSafeUrl(item.url)) {
+      closeSuggestions();
+      window.location.assign(item.url);
+      return;
+    }
+    input.value = item.suggestion || item.title || '';
+    closeSuggestions();
+    search();
+  }
+
+  function renderSuggestions(items, query) {
+    currentSuggestions = items;
+    activeSuggestionIndex = -1;
+    input.removeAttribute('aria-activedescendant');
+    if (!items.length) {
+      closeSuggestions();
+      return;
+    }
+    const hasMultipleGroups = new Set(items.map((item) => item.group || '')).size > 1;
+    let lastGroup = null;
+    const html = [];
+    items.forEach((item, index) => {
+      const group = item.group || '';
+      if (group && (hasMultipleGroups || item.source === 'static' || item.source === 'sheet') && group !== lastGroup) {
+        html.push(`<div class="faceted-listings-suggestion-group" role="presentation">${escapeHtml(group)}</div>`);
+        lastGroup = group;
+      }
+      const optionId = `faceted-listings-option-${index}`;
+      const badge = item.badge ? `<span class="faceted-listings-suggestion-badge">${escapeHtml(item.badge)}</span>` : '';
+      let body = '';
+      if (item.html) {
+        body = `<div class="faceted-listings-suggestion-custom">${sanitizeSuggestionHtml(item.html)}</div>`;
+      } else {
+        const title = highlight(item.title || item.suggestion || '', [query]);
+        const subtitle = item.subtitle ? `<span class="faceted-listings-suggestion-sub">${escapeHtml(item.subtitle)}</span>` : '';
+        body = `<div class="faceted-listings-suggestion-main"><span class="faceted-listings-suggestion-title">${title}</span>${subtitle}</div>`;
+      }
+      const thumb = item.image && isSafeUrl(item.image)
+        ? `<img class="faceted-listings-suggestion-thumb" src="${escapeHtml(item.image)}" alt="" width="40" height="40" loading="lazy">`
+        : '';
+      html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}">${thumb}${body}${badge}</div>`);
+    });
+    html.push('<div class="faceted-listings-suggestion-footer" aria-hidden="true"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div>');
+    suggestions.innerHTML = html.join('');
+    suggestions.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
   function paint(data) {
     count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
     const facets = data.facets || {};
@@ -171,33 +322,69 @@ export async function decorate(block) {
     }
   }
 
-  form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
-  form.elements.q.addEventListener('focus', async () => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (activeSuggestionIndex >= 0 && !suggestions.hidden) {
+      selectSuggestion(activeSuggestionIndex);
+      return;
+    }
+    closeSuggestions();
+    search();
+  });
+  input.addEventListener('focus', async () => {
     const active = await activeProvider();
-    active.preload?.(form.elements.q.value);
+    active.preload?.(input.value);
   }, { once: true });
-  form.elements.q.addEventListener('input', () => {
+  input.addEventListener('keydown', (event) => {
+    if (suggestions.hidden || !currentSuggestions.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActiveSuggestion(activeSuggestionIndex + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActiveSuggestion(activeSuggestionIndex < 0 ? currentSuggestions.length - 1 : activeSuggestionIndex - 1);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closeSuggestions();
+    }
+  });
+  suggestions.addEventListener('pointerdown', (event) => {
+    const option = event.target.closest('[role="option"]');
+    if (!option) return;
+    event.preventDefault();
+    selectSuggestion(Number(option.dataset.index));
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!block.contains(event.target)) closeSuggestions();
+  });
+  input.addEventListener('input', () => {
     clearTimeout(suggestTimer);
+    const query = input.value;
+    if (query.trim().length < 2) {
+      closeSuggestions();
+      return;
+    }
     suggestTimer = setTimeout(async () => {
-      if (form.elements.q.value.length < 2) {
-        suggestions.innerHTML = '';
-        return;
-      }
+      const requestId = ++suggestRequestId;
       try {
-        const active = await activeProvider();
-        if (!active.suggest) {
-          suggestions.innerHTML = '';
-          return;
+        if (autocomplete.length) {
+          const immediate = await plugins.suggest(query, []);
+          if (requestId === suggestRequestId && immediate.length) {
+            renderSuggestions(immediate, query);
+          }
         }
-        const query = form.elements.q.value;
-        const values = await active.suggest(query);
+        const active = await activeProvider();
+        if (requestId !== suggestRequestId) return;
+        const values = active.suggest ? await active.suggest(query) : [];
+        if (requestId !== suggestRequestId) return;
         const hits = values.map(({ hit, suggestion }) => hit || { title: suggestion, suggestion });
         const pluginValues = autocomplete.length ? await plugins.suggest(query, hits) : values;
-        suggestions.innerHTML = pluginValues.map(({ suggestion }) => `<option value="${escapeHtml(suggestion)}"></option>`).join('');
+        if (requestId !== suggestRequestId) return;
+        renderSuggestions(pluginValues, query);
       } catch {
-        suggestions.innerHTML = '';
+        if (requestId === suggestRequestId) closeSuggestions();
       }
-    }, 150);
+    }, 120);
   });
   const initialQuery = new URL(window.location.href).searchParams.get('q');
   if (initialQuery) {

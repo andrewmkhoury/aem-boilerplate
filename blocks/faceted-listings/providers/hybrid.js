@@ -89,7 +89,7 @@ export async function createHybridProvider(config = {}) {
           if (values.length) return values;
           throw new Error('No suggestions');
         })),
-        new Promise((resolve) => setTimeout(() => resolve([]), 300)),
+        new Promise((resolve) => setTimeout(() => resolve([]), 1200)),
       ]).catch(() => []);
       return [...new Map(results.map((item) => [item.suggestion.toLocaleLowerCase(), item])).values()].slice(0, 8);
     },

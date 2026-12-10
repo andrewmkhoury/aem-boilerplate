@@ -1,28 +1,111 @@
 const normalize = (value) => String(value ?? '').trim();
 const sourceText = (plugin) => plugin.source || plugin.name || 'plugin';
 
-function fieldsPlugin({ fields = [], limit = 8 }) {
+function matchesQuery(text, query) {
+  const haystack = normalize(text).toLocaleLowerCase();
+  const needle = normalize(query).toLocaleLowerCase();
+  if (!needle) return -1;
+  if (haystack.startsWith(needle)) return 2;
+  if (haystack.includes(needle)) return 1;
+  return -1;
+}
+
+function fieldsPlugin({ fields = [], limit = 8, group = 'Results' }) {
   return {
     suggest(query, hits) {
-      const prefix = normalize(query).toLocaleLowerCase();
-      const values = hits.flatMap((hit) => fields.map((field) => normalize(hit[field]))).filter(Boolean);
-      return [...new Set(values)].filter((value) => value.toLocaleLowerCase().startsWith(prefix)).slice(0, limit)
-        .map((suggestion) => ({ suggestion, source: sourceText({ name: 'fields' }) }));
+      const candidates = [];
+      const seen = new Set();
+      hits.forEach((hit) => {
+        fields.forEach((field) => {
+          const value = normalize(hit[field]);
+          if (!value) return;
+          const key = value.toLocaleLowerCase();
+          if (seen.has(key)) return;
+          const score = matchesQuery(value, query);
+          if (score < 0) return;
+          seen.add(key);
+          candidates.push({
+            suggestion: value,
+            title: value,
+            badge: hit.category || hit.contentType || hit.brand || '',
+            subtitle: field === 'title' ? (hit.category || hit.contentType || '') : (hit.title || ''),
+            url: hit.url,
+            hit,
+            group,
+            source: sourceText({ name: 'fields' }),
+            _score: score,
+          });
+        });
+      });
+      return candidates
+        .sort((a, b) => b._score - a._score)
+        .slice(0, limit)
+        .map(({ _score, ...item }) => item);
     },
   };
 }
 
-function staticPlugin({ values = [], limit = 8 }) {
+function normalizeStaticItem(entry) {
+  if (typeof entry === 'string') {
+    return { suggestion: normalize(entry), title: normalize(entry) };
+  }
+  const suggestion = normalize(entry.suggestion || entry.title || entry.label);
+  return {
+    ...entry,
+    suggestion,
+    title: normalize(entry.title || entry.label || suggestion),
+  };
+}
+
+function staticPlugin({ values = [], items = [], limit = 8, group = 'Recommended' }) {
+  const entries = [...items, ...values].map(normalizeStaticItem).filter((item) => item.suggestion || item.html);
   return {
     suggest(query) {
-      const prefix = normalize(query).toLocaleLowerCase();
-      return values.filter((value) => normalize(value).toLocaleLowerCase().startsWith(prefix)).slice(0, limit)
-        .map((value) => ({ suggestion: normalize(value), source: 'static' }));
+      const needle = normalize(query).toLocaleLowerCase();
+      if (!needle) return [];
+      return entries.filter((item) => {
+        if (Array.isArray(item.terms) && item.terms.length) {
+          return item.terms.some((term) => {
+            const t = normalize(term).toLocaleLowerCase();
+            return t && (needle.includes(t) || t.includes(needle));
+          });
+        }
+        return matchesQuery(item.title || item.suggestion, needle) > 0;
+      }).slice(0, limit).map((item) => ({
+        ...item,
+        group: item.group || group,
+        source: item.source || 'static',
+      }));
     },
   };
 }
 
-const factories = { fields: fieldsPlugin, static: staticPlugin };
+function sheetPlugin({ url, limit = 8, group = 'Featured' }) {
+  let cachePromise;
+  async function loadEntries() {
+    if (!url) return [];
+    cachePromise ||= fetch(url)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => (Array.isArray(payload) ? payload : payload?.data || []))
+      .catch(() => []);
+    return cachePromise;
+  }
+
+  return {
+    async suggest(query) {
+      const rows = await loadEntries();
+      const entries = rows.map((row) => ({
+        ...row,
+        terms: typeof row.terms === 'string'
+          ? row.terms.split(',').map((t) => t.trim()).filter(Boolean)
+          : row.terms,
+      }));
+      return staticPlugin({ items: entries, limit, group }).suggest(query);
+    },
+  };
+}
+
+const factories = { fields: fieldsPlugin, static: staticPlugin, sheet: sheetPlugin };
 
 function normalizeConfig(config, root = {}) {
   return {
@@ -42,8 +125,15 @@ export function createPluginRunner(configured = [], options = {}) {
 
   return {
     async suggest(query, hits = []) {
-      const all = plugins.flatMap((plugin) => plugin.suggest(query, hits));
-      return all.filter((item, index) => item && all.findIndex((candidate) => candidate.suggestion === item.suggestion) === index);
+      const batches = await Promise.all(plugins.map((plugin) => Promise.resolve(plugin.suggest(query, hits)).catch(() => [])));
+      const all = batches.flat().filter(Boolean);
+      const seen = new Set();
+      return all.filter((item) => {
+        const key = normalize(item.suggestion || item.title || item.html).toLocaleLowerCase();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
     },
 
     async applyFeatured(query, target, config = options) {

@@ -13,6 +13,139 @@
   margin: 0 0 32px;
 }
 
+.faceted-listings-combobox {
+  min-width: 0;
+  position: relative;
+}
+
+.faceted-listings-combobox input[type='search'] {
+  width: 100%;
+}
+
+.faceted-listings-suggestions {
+  background: #fff;
+  border: 1px solid var(--search-border);
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgb(25 41 88 / 15%);
+  left: 0;
+  max-height: min(440px, 60vh);
+  overflow-y: auto;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+}
+
+.faceted-listings-suggestion-group {
+  background: #f8f9fc;
+  border-bottom: 1px solid var(--search-border);
+  border-top: 1px solid var(--search-border);
+  color: var(--search-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  text-transform: uppercase;
+}
+
+.faceted-listings-suggestion-group:first-child {
+  border-top: 0;
+}
+
+.faceted-listings-suggestion {
+  align-items: center;
+  border-bottom: 1px solid rgb(223 227 235 / 60%);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 14px;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.faceted-listings-suggestion:last-of-type {
+  border-bottom: 0;
+}
+
+.faceted-listings-suggestion:hover,
+.faceted-listings-suggestion.is-active {
+  background: #f4f7fb;
+  box-shadow: inset 3px 0 0 var(--search-red);
+}
+
+.faceted-listings-suggestion-thumb {
+  border-radius: 6px;
+  flex-shrink: 0;
+  height: 40px;
+  object-fit: cover;
+  width: 40px;
+}
+
+.faceted-listings-suggestion-main,
+.faceted-listings-suggestion-custom {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.faceted-listings-suggestion-title {
+  color: var(--search-navy);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.faceted-listings-suggestion-title mark,
+.faceted-listings-suggestion-custom mark {
+  background: rgb(192 35 60 / 12%);
+  border-radius: 2px;
+  color: var(--search-red);
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.faceted-listings-suggestion-sub {
+  color: var(--search-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.faceted-listings-suggestion-custom strong {
+  color: var(--search-navy);
+}
+
+.faceted-listings-suggestion-custom small {
+  color: var(--search-muted);
+  font-size: 0.8rem;
+}
+
+.faceted-listings-suggestion-badge {
+  background: rgb(25 41 88 / 7%);
+  border-radius: 999px;
+  color: var(--search-navy);
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  text-transform: uppercase;
+}
+
+.faceted-listings-suggestion-footer {
+  background: #f8f9fc;
+  border-top: 1px solid var(--search-border);
+  color: var(--search-muted);
+  display: flex;
+  font-size: 0.75rem;
+  gap: 16px;
+  padding: 7px 14px;
+}
+
 .faceted-listings-layout {
   align-items: start;
   display: grid;
@@ -243,7 +376,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faceted-listings-card {
+  .faceted-listings-card,
+  .faceted-listings-suggestion {
     transition: none;
   }
 }
@@ -284,6 +418,10 @@
 
   .faceted-listings-facets label {
     margin-bottom: 0;
+  }
+
+  .faceted-listings-suggestion-footer {
+    display: none;
   }
 
   .faceted-listings-results {
