@@ -53,14 +53,19 @@ function clusterPhrases(query, hits, fields) {
       if (!text) return;
       const clauses = text.split(/\s*(?:\||–|—| - |: |\/|\(|\)|,|;|\.|!|\?)\s*/).filter(Boolean);
       clauses.forEach((clause) => {
-        const tokens = clause.match(/[\p{L}\p{N}'-]+/gu) || [];
+        const tokens = (clause.match(/[\p{L}\p{N}'\u2019-]+/gu) || [])
+          .filter((t) => t.length > 1 || /^\d+$/.test(t));
+        const isMultiWord = needle.includes(' ');
         for (let i = 0; i < tokens.length; i += 1) {
           if (STOP_WORDS.has(tokens[i].toLocaleLowerCase())) continue;
           for (let size = 1; size <= 3 && i + size <= tokens.length; size += 1) {
             const slice = tokens.slice(i, i + size);
             if (STOP_WORDS.has(slice.at(-1).toLocaleLowerCase())) continue;
             const phrase = slice.join(' ');
-            if (phrase.toLocaleLowerCase().includes(needle)) {
+            const matches = isMultiWord
+              ? phrase.toLocaleLowerCase().includes(needle)
+              : slice.some((t) => t.toLocaleLowerCase().startsWith(needle));
+            if (matches) {
               addPhrase(phrase, hitIndex, hit, weight);
             }
           }
