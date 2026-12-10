@@ -159,6 +159,10 @@ export async function decorate(block) {
   }
 
   form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
+  form.elements.q.addEventListener('focus', async () => {
+    const active = await activeProvider();
+    active.preload?.(form.elements.q.value);
+  }, { once: true });
   form.elements.q.addEventListener('input', () => {
     clearTimeout(suggestTimer);
     suggestTimer = setTimeout(async () => {

@@ -43,40 +43,50 @@ export async function createHybridProvider(config = {}) {
   }
 
   return {
+    async preload(query = '') {
+      try { await (await pagefind()).preload?.(query); } catch { /* Preload is optional. */ }
+    },
     async search(query, filters = {}) {
       const id = ++searchId;
-      let primary = { total: 0, hits: [], facets: {} };
-      try { primary = await (await client()).search(query, filters); } catch { /* Whole-site search can work without a query index. */ }
-      void (async () => {
-        let secondary;
-        try { secondary = await (await pagefind()).search(query, filters); } catch { return; }
+      const searches = [
+        client().then((provider) => provider.search(query, filters)).catch(() => null),
+        pagefind().then((provider) => provider.search(query, filters)).catch(() => null),
+      ];
+      const merge = Promise.all(searches).then(([primary, secondary]) => {
+        if (!primary && !secondary) return;
         if (id !== searchId) return;
-        const primaryUrls = new Set(primary.hits.map((hit) => canonicalUrl(hit.url || hit.id)));
-        const visibleDuplicateCount = secondary.hits.filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
-        const combined = {
-          total: primary.total + Math.max(0, secondary.total - visibleDuplicateCount),
-          hits: dedupeHits([...primary.hits, ...secondary.hits], pageSize),
-          facets: { ...secondary.facets, ...primary.facets },
-        };
-        listeners.forEach((listener) => listener(combined));
-      })();
-      return primary;
+        const catalog = primary || { total: 0, hits: [], facets: {} };
+        const site = secondary || { total: 0, hits: [], facets: {} };
+        const primaryUrls = new Set(catalog.hits.map((hit) => canonicalUrl(hit.url || hit.id)));
+        const visibleDuplicateCount = site.hits.filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
+        listeners.forEach((listener) => listener({
+          total: catalog.total + Math.max(0, site.total - visibleDuplicateCount),
+          hits: dedupeHits([...catalog.hits, ...site.hits], pageSize),
+          facets: { ...site.facets, ...catalog.facets },
+        }));
+      });
+      void merge;
+      const first = await Promise.race(searches.map((promise) => promise.then((value) => value || new Promise(() => {}))));
+      return first || { total: 0, hits: [], facets: {} };
     },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
     async suggest(query) {
-      let primary = [];
-      try { primary = await (await client()).suggest(query); } catch { /* Pagefind suggestions can work without a query index. */ }
-      let secondary = [];
-      try { secondary = await (await pagefind()).suggest(query); } catch { /* Keep any available provider suggestions. */ }
-      const unique = new Map();
-      [...primary, ...secondary].forEach((item) => {
-        const key = item.suggestion.toLocaleLowerCase();
-        if (!unique.has(key)) unique.set(key, item);
-      });
-      return [...unique.values()].slice(0, 8);
+      const searches = [
+        client().then((provider) => provider.suggest(query)).catch(() => []),
+        pagefind().then((provider) => provider.suggest(query)).catch(() => []),
+      ];
+      const results = await Promise.race([
+        Promise.any(searches.map(async (promise) => {
+          const values = await promise;
+          if (values.length) return values;
+          throw new Error('No suggestions');
+        })),
+        new Promise((resolve) => setTimeout(() => resolve([]), 300)),
+      ]).catch(() => []);
+      return [...new Map(results.map((item) => [item.suggestion.toLocaleLowerCase(), item])).values()].slice(0, 8);
     },
     destroy() {
       listeners.clear();

@@ -60,6 +60,9 @@ export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js',
   }
 
   return {
+    preload(query = '') {
+      return pagefind.preload?.(query) || Promise.resolve();
+    },
     async search(query, filters = {}) {
       const { response, hits, total } = await run(query, filters);
       const facetSource = Object.fromEntries(configuredFacets.map((field) => [field, response.filters?.[field]]));
