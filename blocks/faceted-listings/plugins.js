@@ -10,19 +10,40 @@ function matchesQuery(text, query) {
   return -1;
 }
 
-function fieldsPlugin({ fields = [], limit = 8, group = 'Results' }) {
+function shortenSuggestion(value, query) {
+  let text = normalize(value)
+    .replace(/\s*[|–—-]\s*The Michener.*$/i, '')
+    .trim();
+  const needle = normalize(query).toLocaleLowerCase();
+  if (text.length <= 42) return text;
+
+  const clauses = text.split(/\s*(?:\||–|—| - |: |\/|\()\s*/).map((c) => c.replace(/\)$/, '').trim()).filter(Boolean);
+  const matchingClause = clauses.find((c) => c.toLocaleLowerCase().includes(needle)) || clauses[0] || text;
+  text = matchingClause;
+  if (text.length <= 42) return text;
+
+  const words = text.split(/\s+/);
+  const matchIdx = words.findIndex((w) => w.toLocaleLowerCase().includes(needle));
+  if (matchIdx === -1) return words.slice(0, 4).join(' ');
+  const start = Math.max(0, matchIdx - 1);
+  const end = Math.min(words.length, start + 4);
+  return words.slice(start, end).join(' ');
+}
+
+function fieldsPlugin({ fields = [], limit = 8, group = 'Suggestions' }) {
   return {
     suggest(query, hits) {
       const candidates = [];
       const seen = new Set();
       hits.forEach((hit) => {
         fields.forEach((field) => {
-          const value = normalize(hit[field]);
-          if (!value) return;
-          const key = value.toLocaleLowerCase();
-          if (seen.has(key)) return;
-          const score = matchesQuery(value, query);
+          const raw = normalize(hit[field]);
+          if (!raw) return;
+          const score = matchesQuery(raw, query);
           if (score < 0) return;
+          const value = shortenSuggestion(raw, query);
+          const key = value.toLocaleLowerCase();
+          if (!value || seen.has(key)) return;
           seen.add(key);
           candidates.push({
             score,
@@ -30,7 +51,7 @@ function fieldsPlugin({ fields = [], limit = 8, group = 'Results' }) {
               suggestion: value,
               title: value,
               badge: hit.category || hit.contentType || hit.brand || '',
-              subtitle: field === 'title' ? (hit.category || hit.contentType || '') : (hit.title || ''),
+              subtitle: field === 'title' ? (hit.category || hit.contentType || '') : '',
               url: hit.url,
               hit,
               group,

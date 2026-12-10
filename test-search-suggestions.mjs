@@ -28,8 +28,8 @@ const runner = createPluginRunner([
 ]);
 
 const hits = [
-  { title: 'Diagnostic Cytology', category: 'Programs', url: 'https://michener.ca/program/diagnostic-cytology/' },
-  { title: 'Clinical Cytogenetics', category: 'Programs', url: 'https://michener.ca/program/cytogenetics/' },
+  { title: 'Diagnostic Cytology | The Michener Institute of Education at UHN', category: 'Programs', url: 'https://michener.ca/program/diagnostic-cytology/' },
+  { title: 'Clinical Cytogenetics - Continuing Education & Professional Development', category: 'Programs', url: 'https://michener.ca/program/cytogenetics/' },
 ];
 
 const results = await runner.suggest('cyto', hits);
