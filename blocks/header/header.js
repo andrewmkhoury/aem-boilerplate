@@ -107,15 +107,23 @@ export default async function decorate(block) {
 
   nav.append(bar, menu);
   const desktop = window.matchMedia('(width >= 900px)');
-  setOpen(nav, desktop.matches);
+  const syncMenu = () => {
+    menu.hidden = !desktop.matches;
+    nav.classList.remove(OPEN_CLASS);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  };
+  syncMenu();
 
-  toggle.addEventListener('click', () => setOpen(nav, !nav.classList.contains(OPEN_CLASS)));
+  toggle.addEventListener('click', () => {
+    if (!desktop.matches) setOpen(nav, !nav.classList.contains(OPEN_CLASS));
+  });
 
   menu.addEventListener('click', (e) => {
     const link = e.target.closest('a');
     if (!link) return;
     const hash = link.getAttribute('href')?.startsWith('#') ? link.getAttribute('href') : '';
-    setOpen(nav, false);
+    if (!desktop.matches) setOpen(nav, false);
     if (!hash) return;
     const target = hash === '#home' ? document.body : document.getElementById(hash.slice(1));
     if (!target) return;
@@ -139,7 +147,7 @@ export default async function decorate(block) {
   onScroll();
 
   // Show all links on desktop and collapse the menu on mobile.
-  desktop.addEventListener('change', (event) => setOpen(nav, event.matches));
+  desktop.addEventListener('change', syncMenu);
 
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-wrapper';

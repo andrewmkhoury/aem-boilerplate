@@ -140,9 +140,15 @@ body.appear {
 
 /* The header bar is fixed and overlays the page (see blocks/header), so it takes no space */
 header {
-  height: 0;
+  height: 100px;
   position: relative;
   z-index: 100;
+}
+
+@media (width >= 900px) {
+  header {
+    height: 220px;
+  }
 }
 
 header .header,
