@@ -82,7 +82,7 @@ export default async function decorate(block) {
   if (brandLink) {
     brandLink.className = 'nav-brand-link';
     if (!brandLink.getAttribute('aria-label')) {
-      brandLink.setAttribute('aria-label', 'Back to home');
+      brandLink.setAttribute('aria-label', 'Michener — back to home');
     }
     brand.append(brandLink);
   }

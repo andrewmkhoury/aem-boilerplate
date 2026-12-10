@@ -33,6 +33,11 @@ footer .footer-inner .footer-brand-text {
   text-transform: uppercase;
 }
 
+footer .footer-brand-text a:any-link,
+footer .footer-brand-text a:visited {
+  color: #fff;
+}
+
 footer .footer-meta {
   text-align: right;
 }

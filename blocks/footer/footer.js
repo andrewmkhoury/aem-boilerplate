@@ -47,6 +47,11 @@ export default async function decorate(block) {
     img.loading = 'lazy';
   });
 
+  source.querySelectorAll('a').forEach((link) => {
+    const label = link.textContent.trim();
+    if (label && !link.getAttribute('aria-label')) link.setAttribute('aria-label', label);
+  });
+
   const inner = document.createElement('div');
   inner.className = 'footer-inner';
 

@@ -1,0 +1,11 @@
+{
+  "/search": {
+    "status": "verify-fail",
+    "attempts": 1,
+    "ts": "2026-12-10T00:53:55.027Z",
+    "put": 200,
+    "preview": 200,
+    "verify": "plain.html 401",
+    "lastError": "plain.html 401"
+  }
+}
