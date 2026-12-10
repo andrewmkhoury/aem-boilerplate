@@ -64,8 +64,9 @@ assert.equal(clustered[0].suggestion, 'Critical Care Nursing');
 assert.equal(clustered[0].subtitle, 'Related across 3 results');
 
 const apostropheResults = await clusterRunner.suggest('michener', [
-  { title: 'Michener’s Continuing Education Programs', description: 'Explore Michener’s courses.' },
+  { title: 'Michener’s Continuing Education Programs', description: 'Explore <mark>Mic</mark>hener&#39;s courses.' },
 ]);
 assert.ok(apostropheResults.every((r) => !/\bs$/i.test(r.suggestion)));
+assert.ok(apostropheResults.some((r) => /Michener/i.test(r.suggestion)));
 
 console.log('search suggestions ok');

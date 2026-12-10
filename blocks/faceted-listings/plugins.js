@@ -14,7 +14,17 @@ function matchesQuery(text, query) {
 }
 
 function stripTags(value) {
-  return normalize(value).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return normalize(value)
+    .replace(/<\/?(?:mark|strong|em|b|i|span|small)[^>]*>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#39;|&apos;|&rsquo;|&#8217;/gi, "'")
+    .replace(/&quot;|&ldquo;|&rdquo;|&#8220;|&#8221;/gi, '"')
+    .replace(/&ndash;|&#8211;/gi, '–')
+    .replace(/&mdash;|&#8212;/gi, '—')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function clusterPhrases(query, hits, fields) {
