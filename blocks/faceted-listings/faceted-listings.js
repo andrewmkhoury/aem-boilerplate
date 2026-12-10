@@ -308,7 +308,10 @@ export async function decorate(block) {
         lastGroup = group;
       }
       const optionId = `faceted-listings-option-${index}`;
-      const badge = item.badge ? `<span class="faceted-listings-suggestion-badge">${escapeHtml(item.badge)}</span>` : '';
+      const isPromoted = item.source === 'static' || item.source === 'sheet';
+      const badge = item.badge
+        ? `<span class="faceted-listings-suggestion-badge${isPromoted ? ' is-promoted' : ''}">${escapeHtml(item.badge)}</span>`
+        : '';
       let body = '';
       if (item.html) {
         body = `<div class="faceted-listings-suggestion-custom">${sanitizeSuggestionHtml(item.html)}</div>`;
@@ -317,12 +320,16 @@ export async function decorate(block) {
         const subtitle = item.subtitle ? `<span class="faceted-listings-suggestion-sub">${escapeHtml(item.subtitle)}</span>` : '';
         body = `<div class="faceted-listings-suggestion-main"><span class="faceted-listings-suggestion-title">${title}</span>${subtitle}</div>`;
       }
-      const thumb = item.image && isSafeUrl(item.image)
-        ? `<img class="faceted-listings-suggestion-thumb" src="${escapeHtml(item.image)}" alt="" width="40" height="40" loading="lazy">`
-        : '';
-      html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}">${thumb}${body}${badge}</div>`);
+      const iconSvg = isPromoted
+        ? '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.6 3.7L13.5 7l-3.9 1.3L8 12 6.4 8.3 2.5 7l3.9-1.3z"/></svg>'
+        : '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>';
+      const visual = item.image && isSafeUrl(item.image)
+        ? `<img class="faceted-listings-suggestion-thumb" src="${escapeHtml(item.image)}" alt="" width="36" height="36" loading="lazy">`
+        : `<span class="faceted-listings-suggestion-icon${isPromoted ? ' is-promoted' : ''}" aria-hidden="true">${iconSvg}</span>`;
+      const actionHint = '<span class="faceted-listings-suggestion-go" aria-hidden="true">→</span>';
+      html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}">${visual}${body}${badge}${actionHint}</div>`);
     });
-    html.push('<div class="faceted-listings-suggestion-footer" aria-hidden="true"><span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span></div>');
+    html.push('<div class="faceted-listings-suggestion-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Select</span><span><kbd>Esc</kbd> Close</span></div>');
     suggestions.innerHTML = html.join('');
     suggestions.hidden = false;
     input.setAttribute('aria-expanded', 'true');

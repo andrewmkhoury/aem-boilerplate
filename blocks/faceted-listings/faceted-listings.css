@@ -22,30 +22,47 @@
   width: 100%;
 }
 
+@keyframes faceted-listings-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .faceted-listings-suggestions {
+  animation: faceted-listings-pop 120ms cubic-bezier(0.16, 1, 0.3, 1);
   background: #fff;
-  border: 1px solid var(--search-border);
-  border-radius: 10px;
-  box-shadow: 0 18px 42px rgb(25 41 88 / 15%);
+  border: 1px solid rgb(25 41 88 / 12%);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(25 41 88 / 6%), 0 20px 44px rgb(25 41 88 / 14%);
   left: 0;
   max-height: min(440px, 60vh);
   overflow-y: auto;
   position: absolute;
   right: 0;
-  top: calc(100% + 6px);
+  scrollbar-width: thin;
+  top: calc(100% + 8px);
   z-index: 50;
 }
 
 .faceted-listings-suggestion-group {
   background: #f8f9fc;
-  border-bottom: 1px solid var(--search-border);
-  border-top: 1px solid var(--search-border);
-  color: var(--search-navy);
-  font-size: 0.72rem;
+  border-bottom: 1px solid rgb(223 227 235 / 80%);
+  border-top: 1px solid rgb(223 227 235 / 80%);
+  color: var(--search-muted);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 7px 14px;
+  letter-spacing: 0.09em;
+  padding: 8px 16px;
+  position: sticky;
   text-transform: uppercase;
+  top: 0;
+  z-index: 1;
 }
 
 .faceted-listings-suggestion-group:first-child {
@@ -54,12 +71,12 @@
 
 .faceted-listings-suggestion {
   align-items: center;
-  border-bottom: 1px solid rgb(223 227 235 / 60%);
+  border-bottom: 1px solid rgb(223 227 235 / 50%);
   cursor: pointer;
   display: flex;
   gap: 12px;
-  min-height: 48px;
-  padding: 11px 14px;
+  min-height: 52px;
+  padding: 10px 16px;
   transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
@@ -69,16 +86,41 @@
 
 .faceted-listings-suggestion:hover,
 .faceted-listings-suggestion.is-active {
-  background: #f4f7fb;
+  background: #f3f6fb;
   box-shadow: inset 3px 0 0 var(--search-red);
 }
 
-.faceted-listings-suggestion-thumb {
-  border-radius: 6px;
+.faceted-listings-suggestion-icon {
+  align-items: center;
+  background: rgb(25 41 88 / 6%);
+  border-radius: 8px;
+  color: var(--search-navy);
+  display: inline-flex;
   flex-shrink: 0;
-  height: 40px;
+  height: 34px;
+  justify-content: center;
+  transition: background-color 120ms ease, color 120ms ease;
+  width: 34px;
+}
+
+.faceted-listings-suggestion-icon.is-promoted {
+  background: rgb(192 35 60 / 10%);
+  color: var(--search-red);
+}
+
+.faceted-listings-suggestion:hover .faceted-listings-suggestion-icon,
+.faceted-listings-suggestion.is-active .faceted-listings-suggestion-icon {
+  background: rgb(192 35 60 / 12%);
+  color: var(--search-red);
+}
+
+.faceted-listings-suggestion-thumb {
+  border: 1px solid rgb(25 41 88 / 8%);
+  border-radius: 8px;
+  flex-shrink: 0;
+  height: 36px;
   object-fit: cover;
-  width: 40px;
+  width: 36px;
 }
 
 .faceted-listings-suggestion-main,
@@ -92,23 +134,26 @@
 
 .faceted-listings-suggestion-title {
   color: var(--search-navy);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .faceted-listings-suggestion-title mark,
 .faceted-listings-suggestion-custom mark {
   background: rgb(192 35 60 / 12%);
-  border-radius: 2px;
+  border-radius: 3px;
   color: var(--search-red);
   font-weight: 700;
-  padding: 0 2px;
+  padding: 0 3px;
 }
 
 .faceted-listings-suggestion-sub {
   color: var(--search-muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -117,33 +162,79 @@
 
 .faceted-listings-suggestion-custom strong {
   color: var(--search-navy);
+  font-size: 0.94rem;
+  line-height: 1.35;
 }
 
 .faceted-listings-suggestion-custom small {
   color: var(--search-muted);
   font-size: 0.8rem;
+  line-height: 1.35;
 }
 
 .faceted-listings-suggestion-badge {
-  background: rgb(25 41 88 / 7%);
+  background: rgb(25 41 88 / 5%);
+  border: 1px solid rgb(25 41 88 / 10%);
   border-radius: 999px;
   color: var(--search-navy);
   flex-shrink: 0;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 3px 9px;
+  padding: 3px 10px;
   text-transform: uppercase;
 }
 
+.faceted-listings-suggestion-badge.is-promoted {
+  background: rgb(192 35 60 / 8%);
+  border-color: rgb(192 35 60 / 20%);
+  color: var(--search-red);
+}
+
+.faceted-listings-suggestion-go {
+  color: var(--search-red);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.faceted-listings-suggestion:hover .faceted-listings-suggestion-go,
+.faceted-listings-suggestion.is-active .faceted-listings-suggestion-go {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .faceted-listings-suggestion-footer {
+  align-items: center;
   background: #f8f9fc;
-  border-top: 1px solid var(--search-border);
+  border-top: 1px solid rgb(223 227 235 / 80%);
   color: var(--search-muted);
   display: flex;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   gap: 16px;
-  padding: 7px 14px;
+  padding: 8px 16px;
+}
+
+.faceted-listings-suggestion-footer span {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.faceted-listings-suggestion-footer kbd {
+  background: #fff;
+  border: 1px solid var(--search-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgb(25 41 88 / 8%);
+  color: var(--search-navy);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 5px;
 }
 
 .faceted-listings-layout {
@@ -376,8 +467,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .faceted-listings-suggestions {
+    animation: none;
+  }
+
   .faceted-listings-card,
-  .faceted-listings-suggestion {
+  .faceted-listings-suggestion,
+  .faceted-listings-suggestion-icon,
+  .faceted-listings-suggestion-go {
     transition: none;
   }
 }
