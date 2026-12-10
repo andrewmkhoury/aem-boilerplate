@@ -193,6 +193,8 @@ export async function decorate(block) {
   let activeSuggestionIndex = -1;
 
   function closeSuggestions() {
+    clearTimeout(suggestTimer);
+    suggestRequestId += 1;
     suggestions.hidden = true;
     suggestions.innerHTML = '';
     input.setAttribute('aria-expanded', 'false');
@@ -228,7 +230,8 @@ export async function decorate(block) {
       window.location.assign(item.url);
       return;
     }
-    input.value = item.suggestion || item.title || '';
+    const optionText = suggestions.querySelector(`[data-index="${index}"] .faceted-listings-suggestion-title, [data-index="${index}"] strong`)?.textContent?.trim();
+    input.value = item.suggestion || item.title || optionText || '';
     closeSuggestions();
     search();
   }
@@ -343,12 +346,21 @@ export async function decorate(block) {
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       setActiveSuggestion(activeSuggestionIndex < 0 ? currentSuggestions.length - 1 : activeSuggestionIndex - 1);
+    } else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {
+      event.preventDefault();
+      selectSuggestion(activeSuggestionIndex);
     } else if (event.key === 'Escape') {
       event.preventDefault();
       closeSuggestions();
     }
   });
   suggestions.addEventListener('pointerdown', (event) => {
+    const option = event.target.closest('[role="option"]');
+    if (!option) return;
+    event.preventDefault();
+    selectSuggestion(Number(option.dataset.index));
+  });
+  suggestions.addEventListener('click', (event) => {
     const option = event.target.closest('[role="option"]');
     if (!option) return;
     event.preventDefault();
