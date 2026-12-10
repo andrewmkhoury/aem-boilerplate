@@ -55,6 +55,7 @@ function renderHits(container, hits, siteOrigin, config = {}) {
   container.innerHTML = hits.map((hit, index) => {
     const termsByField = Object.fromEntries(['title', 'description'].map((field) => [field, (hit.matches || []).filter((match) => match.field === field).map(({ text }) => text)]));
     const image = hit.image ? new URL(hit.image, siteOrigin) : null;
+    const imageClass = /company\.png|logo|placeholder/i.test(image?.pathname || '') ? ' is-logo' : '';
     if (image && image.origin === siteOrigin) {
       image.searchParams.set('width', '750');
       image.searchParams.set('format', 'webply');
@@ -62,7 +63,7 @@ function renderHits(container, hits, siteOrigin, config = {}) {
     }
     return `
     <article class="faceted-listings-card">
-      ${image ? `<img src="${escapeHtml(image.href)}" alt="${escapeHtml(hit.imageAlt || '')}" width="640" height="360" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>` : ''}
+      ${image ? `<img class="faceted-listings-card-image${imageClass}" src="${escapeHtml(image.href)}" alt="${escapeHtml(hit.imageAlt || '')}" width="640" height="360" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>` : ''}
       ${hit.brand ? `<p class="faceted-listings-card-meta">${escapeHtml(hit.brand)}</p>` : ''}
       <${heading} class="faceted-listings-result-heading"><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></${heading}>
       ${hit.description ? `<p>${highlight(hit.description, termsByField.description)}</p>` : ''}
