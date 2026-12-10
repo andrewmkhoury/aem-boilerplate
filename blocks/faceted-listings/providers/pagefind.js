@@ -29,6 +29,7 @@ function normalizeHit(data, resultOrigin) {
     description: data.excerpt || data.meta?.description || '',
     url: resolveResultUrl(data.url, resultOrigin),
     image: data.meta?.image,
+    imageAlt: data.meta?.image_alt || data.meta?.imageAlt || '',
     filters: data.filters || {},
   };
 }

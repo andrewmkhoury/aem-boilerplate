@@ -28,6 +28,14 @@ function configuredFields(config) {
   return String(config.fields || 'title,brand,price').split(',').map((field) => field.trim()).filter(Boolean);
 }
 
+function resultHeadingTag(container) {
+  const pageHeadings = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')]
+    .filter((heading) => !container.contains(heading));
+  const previous = pageHeadings.at(-1);
+  const level = previous ? Math.min(6, Number(previous.tagName.slice(1)) + 1) : 2;
+  return `h${level}`;
+}
+
 function renderHits(container, hits, siteOrigin, config = {}) {
   if (!hits.length) {
     container.innerHTML = '<p>No results found. Try a broader term or clear a filter.</p>';
@@ -35,6 +43,7 @@ function renderHits(container, hits, siteOrigin, config = {}) {
   }
   const renderer = config.renderer || 'card';
   const fields = configuredFields(config);
+  const heading = resultHeadingTag(container);
   if (renderer === 'table') {
     container.innerHTML = `<table><thead><tr>${fields.map((field) => `<th>${escapeHtml(field)}</th>`).join('')}</tr></thead><tbody>${hits.map((hit) => `<tr>${fields.map((field) => `<td>${field === 'title' ? `<a href="${escapeHtml(hit.url || '#')}">${escapeHtml(hit.title || hit.id)}</a>` : escapeHtml(hit[field])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     return;
@@ -53,9 +62,9 @@ function renderHits(container, hits, siteOrigin, config = {}) {
     }
     return `
     <article class="faceted-listings-card">
-      ${image ? `<img src="${escapeHtml(image.href)}" alt="" width="640" height="360" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>` : ''}
+      ${image ? `<img src="${escapeHtml(image.href)}" alt="${escapeHtml(hit.imageAlt || '')}" width="640" height="360" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>` : ''}
       ${hit.brand ? `<p class="faceted-listings-card-meta">${escapeHtml(hit.brand)}</p>` : ''}
-      <h3><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></h3>
+      <${heading} class="faceted-listings-result-heading"><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></${heading}>
       ${hit.description ? `<p>${highlight(hit.description, termsByField.description)}</p>` : ''}
       ${hit.price != null ? `<strong>${new Intl.NumberFormat().format(hit.price)}</strong>` : ''}
     </article>`;
@@ -111,7 +120,10 @@ export async function decorate(block) {
   let subscribed = false;
   function paint(data) {
     count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
-    renderFacets(facetContainer, data.facets || {}, filters);
+    const facets = data.facets || {};
+    const hasFacets = Object.values(facets).some((values) => values.length);
+    block.querySelector('.faceted-listings-layout').classList.toggle('has-facets', hasFacets);
+    renderFacets(facetContainer, facets, filters);
     renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
   }
   async function activeProvider() {

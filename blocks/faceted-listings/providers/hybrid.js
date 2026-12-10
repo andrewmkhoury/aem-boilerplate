@@ -33,6 +33,7 @@ export async function createHybridProvider(config = {}) {
   const listeners = new Set();
   let searchId = 0;
   const pageSize = Math.max(1, Math.min(100, Number(config.pageSize) || 20));
+  const clientEnabled = config['client-enabled'] !== 'false';
   let pagefindPromise;
   function pagefind() {
     pagefindPromise ||= (async () => {
@@ -49,7 +50,9 @@ export async function createHybridProvider(config = {}) {
     async search(query, filters = {}) {
       const id = ++searchId;
       const searches = [
-        client().then((provider) => provider.search(query, filters)).catch(() => null),
+        clientEnabled
+          ? client().then((provider) => provider.search(query, filters)).catch(() => null)
+          : Promise.resolve(null),
         pagefind().then((provider) => provider.search(query, filters)).catch(() => null),
       ];
       const merge = Promise.all(searches).then(([primary, secondary]) => {
@@ -75,7 +78,9 @@ export async function createHybridProvider(config = {}) {
     },
     async suggest(query) {
       const searches = [
-        client().then((provider) => provider.suggest(query)).catch(() => []),
+        clientEnabled
+          ? client().then((provider) => provider.suggest(query)).catch(() => [])
+          : Promise.resolve([]),
         pagefind().then((provider) => provider.suggest(query)).catch(() => []),
       ];
       const results = await Promise.race([
