@@ -1,0 +1,26 @@
+{
+  "total": 3,
+  "offset": 0,
+  "limit": 3,
+  ":type": "sheet",
+  "data": [
+    {
+      "terms": "diag, cyto, cytology",
+      "suggestion": "Diagnostic Cytology",
+      "badge": "Program",
+      "html": "<strong>Diagnostic Cytology</strong><small>Full-Time &middot; <mark>Fall 2026</mark> Applications Open</small>"
+    },
+    {
+      "terms": "nurs, critical, icu",
+      "suggestion": "Critical Care Nursing",
+      "badge": "CE Certificate",
+      "html": "<strong>Critical Care Nursing</strong><small>Continuing Education &middot; Online &amp; Clinical</small>"
+    },
+    {
+      "terms": "admit, apply, admissions",
+      "suggestion": "Admissions & Requirements",
+      "badge": "Guide",
+      "html": "<strong>Admissions &amp; Requirements</strong><small>Prerequisites, deadlines &amp; application steps</small>"
+    }
+  ]
+}

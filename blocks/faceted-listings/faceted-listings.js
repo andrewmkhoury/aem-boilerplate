@@ -1,9 +1,9 @@
+import { createProvider, parseBlockConfig } from './provider.js';
+import { createPluginRunner } from './plugins.js';
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
-
-import { createProvider, parseBlockConfig } from './provider.js';
-import { createPluginRunner } from './plugins.js';
 
 const ALLOWED_SUGGESTION_TAGS = new Set([
   'b', 'br', 'code', 'div', 'em', 'i', 'img', 'mark', 'p', 'small', 'span', 'strong', 'sub', 'sup', 'ul', 'li',
@@ -192,6 +192,60 @@ export async function decorate(block) {
   let currentSuggestions = [];
   let activeSuggestionIndex = -1;
 
+  function paint(data) {
+    count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
+    const facets = data.facets || {};
+    const hasFacets = Object.values(facets).some((values) => values.length);
+    block.querySelector('.faceted-listings-layout').classList.toggle('has-facets', hasFacets);
+    renderFacets(facetContainer, facets, filters);
+    renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
+  }
+
+  async function activeProvider() {
+    const active = await provider();
+    if (!subscribed) {
+      active.subscribe?.(paint);
+      subscribed = true;
+    }
+    return active;
+  }
+
+  async function enrichResults(query, total) {
+    enrichmentId += 1;
+    const id = enrichmentId;
+    await plugins.applyFeatured(query, featured);
+    const action = await plugins.classify(query, { total });
+    if (id !== enrichmentId || !action) return;
+    if (action.action === 'navigate') window.location.assign(action.path);
+    if (action.action === 'inject') plugins.inject(action.slot, featured);
+  }
+
+  async function search() {
+    const query = form.elements.q.value.trim();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url);
+    if (!query) {
+      count.textContent = '';
+      results.innerHTML = '';
+      results.removeAttribute('aria-busy');
+      return;
+    }
+    results.setAttribute('aria-busy', 'true');
+    try {
+      const active = await activeProvider();
+      const data = await active.search(query, Object.fromEntries(filters));
+      paint(data);
+      enrichResults(query, data.total);
+    } catch (error) {
+      count.textContent = 'Search is temporarily unavailable.';
+      results.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+    } finally {
+      results.removeAttribute('aria-busy');
+    }
+  }
+
   function closeSuggestions() {
     clearTimeout(suggestTimer);
     suggestRequestId += 1;
@@ -273,57 +327,6 @@ export async function decorate(block) {
     suggestions.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   }
-  function paint(data) {
-    count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
-    const facets = data.facets || {};
-    const hasFacets = Object.values(facets).some((values) => values.length);
-    block.querySelector('.faceted-listings-layout').classList.toggle('has-facets', hasFacets);
-    renderFacets(facetContainer, facets, filters);
-    renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
-  }
-  async function activeProvider() {
-    const active = await provider();
-    if (!subscribed) {
-      active.subscribe?.(paint);
-      subscribed = true;
-    }
-    return active;
-  }
-
-  async function enrichResults(query, total) {
-    const id = ++enrichmentId;
-    await plugins.applyFeatured(query, featured);
-    const action = await plugins.classify(query, { total });
-    if (id !== enrichmentId || !action) return;
-    if (action.action === 'navigate') window.location.assign(action.path);
-    if (action.action === 'inject') plugins.inject(action.slot, featured);
-  }
-
-  async function search() {
-    const query = form.elements.q.value.trim();
-    const url = new URL(window.location.href);
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
-    window.history.replaceState({}, '', url);
-    if (!query) {
-      count.textContent = '';
-      results.innerHTML = '';
-      results.removeAttribute('aria-busy');
-      return;
-    }
-    results.setAttribute('aria-busy', 'true');
-    try {
-      const active = await activeProvider();
-      const data = await active.search(query, Object.fromEntries(filters));
-      paint(data);
-      void enrichResults(query, data.total);
-    } catch (error) {
-      count.textContent = 'Search is temporarily unavailable.';
-      results.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
-    } finally {
-      results.removeAttribute('aria-busy');
-    }
-  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -377,7 +380,8 @@ export async function decorate(block) {
       return;
     }
     suggestTimer = setTimeout(async () => {
-      const requestId = ++suggestRequestId;
+      suggestRequestId += 1;
+      const requestId = suggestRequestId;
       try {
         if (autocomplete.length) {
           const immediate = await plugins.suggest(query, []);

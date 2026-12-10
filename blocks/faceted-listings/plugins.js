@@ -25,22 +25,24 @@ function fieldsPlugin({ fields = [], limit = 8, group = 'Results' }) {
           if (score < 0) return;
           seen.add(key);
           candidates.push({
-            suggestion: value,
-            title: value,
-            badge: hit.category || hit.contentType || hit.brand || '',
-            subtitle: field === 'title' ? (hit.category || hit.contentType || '') : (hit.title || ''),
-            url: hit.url,
-            hit,
-            group,
-            source: sourceText({ name: 'fields' }),
-            _score: score,
+            score,
+            item: {
+              suggestion: value,
+              title: value,
+              badge: hit.category || hit.contentType || hit.brand || '',
+              subtitle: field === 'title' ? (hit.category || hit.contentType || '') : (hit.title || ''),
+              url: hit.url,
+              hit,
+              group,
+              source: sourceText({ name: 'fields' }),
+            },
           });
         });
       });
       return candidates
-        .sort((a, b) => b._score - a._score)
+        .sort((a, b) => b.score - a.score)
         .slice(0, limit)
-        .map(({ _score, ...item }) => item);
+        .map(({ item }) => item);
     },
   };
 }
@@ -140,13 +142,11 @@ export function createPluginRunner(configured = [], options = {}) {
       const state = normalizeConfig(config, options);
       const normalized = normalize(query).toLocaleLowerCase();
       target.replaceChildren();
-      for (const rule of state.featured) {
-        const matches = (rule.terms || []).some((term) => normalized.includes(normalize(term).toLocaleLowerCase()));
-        if (!matches) continue;
-        if (!state.allowSlots.includes(rule.slot)) throw new Error(`Search slot "${rule.slot}" is not allowlisted`);
-        return this.inject(rule.slot, target, state);
-      }
-      return null;
+      const rule = state.featured.find((entry) => (entry.terms || [])
+        .some((term) => normalized.includes(normalize(term).toLocaleLowerCase())));
+      if (!rule) return null;
+      if (!state.allowSlots.includes(rule.slot)) throw new Error(`Search slot "${rule.slot}" is not allowlisted`);
+      return this.inject(rule.slot, target, state);
     },
 
     inject(slot, target, config = options) {

@@ -45,4 +45,13 @@ const labResults = await runner.suggest('lab', []);
 assert.equal(labResults.length, 1);
 assert.equal(labResults[0].suggestion, 'Medical Laboratory Science');
 
+import { readFileSync } from 'node:fs';
+const sheetJson = JSON.parse(readFileSync('./search-suggestions.json', 'utf8'));
+globalThis.fetch = async () => ({ ok: true, json: async () => sheetJson });
+const sheetRunner = createPluginRunner([{ name: 'sheet', url: '/search-suggestions.json', group: 'Recommended', limit: 3 }]);
+const sheetResults = await sheetRunner.suggest('cyto', []);
+assert.equal(sheetResults.length, 1);
+assert.equal(sheetResults[0].suggestion, 'Diagnostic Cytology');
+assert.equal(sheetResults[0].badge, 'Program');
+
 console.log('search suggestions ok');
