@@ -12,6 +12,7 @@
   --search-mark-color: var(--search-red);
   --search-suggestion-max-height: min(440px, 60vh);
 
+  padding-bottom: clamp(32px, 5vw, 64px);
   width: 100%;
 }
 
@@ -573,6 +574,10 @@
   text-transform: none;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+}
+
+.faceted-listings-result-heading:last-child {
+  margin-bottom: 20px;
 }
 
 .faceted-listings-card-meta + .faceted-listings-result-heading {
