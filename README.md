@@ -13,6 +13,10 @@ Your project's description...
 npm run build:pagefind -- --source query-index.json --site dist --output dist/pagefind
 ```
 
+Search startup is lazy: a blank page loads neither the Dan Worker index nor Pagefind runtime. Pagefind fetches at most 20 result records, in batches of four, and authoring is configured at ten records for Michener. Keep the static Pagefind directory on the same origin so CDN compression/caching apply; do not proxy or decompress WASM/chunks in JavaScript.
+
+Production checks for search should verify: no provider/index request on an empty page; no request or render cancellation after query changes; <=20 result fragments with batches of four; fixed image dimensions; H2-or-lower result headings; zero horizontal overflow at 390, 560, 700, 960, and 1440px; and successful URL navigation. A secured `.aem.page` Lighthouse run may legitimately fail crawlability because of preview access, while Sidekick/footer console errors are outside the search block.
+
 The `.github/workflows/pagefind-publish.yaml` workflow can build from a published HTTPS site. For a protected `.aem.page`/`.aem.live` origin, set the `PAGEFIND_SITE_TOKEN` repository secret. The workflow currently uploads `pagefind-dist` as an artifact; the site's EDS publishing pipeline must deploy that directory to `/pagefind/`.
 
 ## Documentation
