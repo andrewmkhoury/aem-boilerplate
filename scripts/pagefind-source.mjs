@@ -66,6 +66,27 @@ export async function fetchQueryIndex(indexUrl) {
   return rows;
 }
 
+export function prepareHtmlForPagefind(html) {
+  const documentTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s*\|\s*(?:The )?Michener Institute.*$/i, '')
+    .trim();
+  let prepared = html
+    .replace(/<h1\s+hidden>[\s\S]*?<\/h1>/gi, '')
+    .replace(/<main\b(?![^>]*data-pagefind-body)/i, '<main data-pagefind-body')
+    .replace(
+      /<([a-z][\w-]*)\b([^>]*\b(?:class|id)=["'][^"']*(?:cookie|consent|onetrust|cmplz|gdpr)[^"']*["'][^>]*)>/gi,
+      (match, tag, attrs) => (/data-pagefind-ignore/i.test(attrs) ? match : `<${tag} data-pagefind-ignore${attrs}>`),
+    );
+  if (documentTitle) {
+    prepared = prepared.replace(
+      /<head([^>]*)>/i,
+      `<head$1><meta data-pagefind-meta="title" content="${documentTitle.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}">`,
+    );
+  }
+  return prepared;
+}
+
 async function fetchPages(urls, concurrency) {
   const results = [];
   let next = 0;
@@ -74,19 +95,7 @@ async function fetchPages(urls, concurrency) {
       const url = urls[next++];
       const response = await get(url);
       const html = await response.text();
-      const documentTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
-        .replace(/<[^>]+>/g, '')
-        .replace(/\s*\|\s*(?:The )?Michener Institute.*$/i, '')
-        .trim();
-      const content = html
-        .replace(/<h1\s+hidden>[\s\S]*?<\/h1>/gi, '')
-        .replace(
-          /<head([^>]*)>/i,
-          documentTitle
-            ? `<head$1><meta data-pagefind-meta="title" content="${documentTitle.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}">`
-            : '<head$1>',
-        );
-      results.push({ url, content });
+      results.push({ url, content: prepareHtmlForPagefind(html) });
     }
   }));
   return results;
