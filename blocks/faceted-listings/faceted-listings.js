@@ -57,7 +57,7 @@ export async function decorate(block, hooks = {}) {
   const getCustomHooks = () => {
     const modPath = config['ui-module'] || config['suggestions-module'];
     if (!modPath || !isSafeUrl(modPath)) return Promise.resolve(hooks);
-    customHooksPromise ||= import(/* @vite-ignore */ modPath)
+    customHooksPromise ||= import(modPath)
       .then((mod) => ({ ...mod, ...hooks }))
       .catch(() => hooks);
     return customHooksPromise;

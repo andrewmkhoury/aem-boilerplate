@@ -34,7 +34,7 @@ function normalizeHit(data, resultOrigin) {
   };
 }
 
-export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 10, limit = 8, 'result-origin': resultOrigin = 'local' }, load = (url) => import(/* @vite-ignore */ url)) {
+export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 10, limit = 8, 'result-origin': resultOrigin = 'local' }, load = (url) => import(url)) {
   const module = await load(bundle);
   const pagefind = module.default || module;
   await pagefind.options({ bundlePath: bundlePath(bundle) });
