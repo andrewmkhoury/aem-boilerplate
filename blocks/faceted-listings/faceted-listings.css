@@ -322,36 +322,54 @@
   color: var(--search-navy);
 }
 
-.faceted-listings-more {
+.faceted-listings-pagination {
+  align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
-.faceted-listings-more[hidden] {
+.faceted-listings-pagination[hidden] {
   display: none;
 }
 
-.faceted-listings .faceted-listings-more-btn {
+.faceted-listings-page-ellipsis {
+  color: var(--search-muted);
+  padding: 0 4px;
+}
+
+.faceted-listings .faceted-listings-page-btn {
+  align-items: center;
   background: var(--search-surface);
   border: 1px solid var(--search-border);
   border-radius: 8px;
   color: var(--search-navy);
   cursor: pointer;
-  font-size: 0.92rem;
-  font-weight: 700;
-  min-height: 44px;
-  padding: 10px 24px;
+  display: inline-flex;
+  font-size: 0.88rem;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 6px 12px;
   transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
 }
 
-.faceted-listings .faceted-listings-more-btn:disabled {
-  cursor: wait;
-  opacity: 0.65;
+.faceted-listings .faceted-listings-page-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
 }
 
-.faceted-listings .faceted-listings-more-btn:hover:not(:disabled),
-.faceted-listings .faceted-listings-more-btn:focus-visible:not(:disabled) {
+.faceted-listings .faceted-listings-page-btn[aria-current='page'] {
+  background: var(--search-navy);
+  border-color: var(--search-navy);
+  color: #fff;
+}
+
+.faceted-listings .faceted-listings-page-btn:hover:not(:disabled, [aria-current='page']),
+.faceted-listings .faceted-listings-page-btn:focus-visible:not(:disabled, [aria-current='page']) {
   background: var(--search-surface-hover);
   border-color: var(--search-navy);
 }

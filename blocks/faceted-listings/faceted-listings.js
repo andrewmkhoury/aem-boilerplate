@@ -4,6 +4,7 @@ import {
   escapeHtml,
   isSafeUrl,
   renderFacets,
+  renderPagination,
   renderResults,
   renderShell,
   renderSuggestions,
@@ -37,9 +38,11 @@ export async function decorate(block, hooks = {}) {
     window.location.href,
   ).origin;
   const fields = configuredFields(config);
+  const pageSize = Math.max(1, Number(config.pageSize) || 10);
   const filters = new URLSearchParams();
 
   let view = initialView;
+  let currentPage = 1;
   let lastData = null;
   let providerPromise;
   let customHooksPromise;
@@ -64,17 +67,17 @@ export async function decorate(block, hooks = {}) {
     const custom = await getCustomHooks();
     const hits = data.hits || [];
     const total = Number(data.total) || hits.length;
+    const start = total ? (currentPage - 1) * pageSize + 1 : 0;
+    const end = start + hits.length - 1;
     dom.toolbar.hidden = false;
-    dom.count.textContent = hits.length < total
-      ? `Showing ${hits.length} of ${total} results`
+    dom.count.textContent = total > pageSize && hits.length
+      ? `Showing ${start}–${end} of ${total} results`
       : `${total} result${total === 1 ? '' : 's'}`;
-    if (dom.more && dom.moreBtn) {
-      const remaining = Math.max(0, total - hits.length);
-      const showMore = remaining > 0 && data.hasMore !== false;
-      dom.more.hidden = !showMore;
-      dom.moreBtn.disabled = false;
-      dom.moreBtn.textContent = `Load more (${remaining} remaining)`;
-    }
+    (custom.renderPagination || renderPagination)(dom.pagination, {
+      page: currentPage,
+      total,
+      pageSize,
+    });
     const facets = data.facets || {};
     dom.layout.classList.toggle('has-facets', Object.values(facets).some((v) => v.length));
     (custom.renderFacets || renderFacets)(dom.facets, facets, filters);
@@ -107,7 +110,8 @@ export async function decorate(block, hooks = {}) {
     if (action.action === 'inject') plugins.inject(action.slot, dom.featured);
   }
 
-  async function search() {
+  async function search(page = 1) {
+    currentPage = page;
     const query = dom.input.value.trim();
     const url = new URL(window.location.href);
     if (query) url.searchParams.set('q', query);
@@ -117,7 +121,7 @@ export async function decorate(block, hooks = {}) {
     if (!query) {
       lastData = null;
       dom.toolbar.hidden = true;
-      if (dom.more) dom.more.hidden = true;
+      dom.pagination.hidden = true;
       dom.count.textContent = '';
       dom.results.innerHTML = '';
       dom.results.removeAttribute('aria-busy');
@@ -127,11 +131,13 @@ export async function decorate(block, hooks = {}) {
     dom.results.setAttribute('aria-busy', 'true');
     try {
       const active = await activeProvider();
-      const data = await active.search(query, Object.fromEntries(filters));
+      const offset = (currentPage - 1) * pageSize;
+      const data = await active.search(query, Object.fromEntries(filters), { offset, limit: pageSize });
       await paint(data);
-      enrichResults(query, data.total);
+      if (currentPage === 1) enrichResults(query, data.total);
     } catch (error) {
       dom.toolbar.hidden = false;
+      dom.pagination.hidden = true;
       dom.count.textContent = 'Search is temporarily unavailable.';
       dom.results.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
     } finally {
@@ -306,27 +312,13 @@ export async function decorate(block, hooks = {}) {
     if (lastData) paint(lastData);
   });
 
-  dom.moreBtn?.addEventListener('click', async () => {
-    const query = dom.input.value.trim();
-    if (!query || !lastData) return;
-    dom.moreBtn.disabled = true;
-    dom.moreBtn.textContent = 'Loading…';
-    try {
-      const active = await activeProvider();
-      const offset = lastData.hits.length;
-      const next = await active.search(query, Object.fromEntries(filters), { offset });
-      const seen = new Set(lastData.hits.map((h) => h.url || h.id));
-      const added = (next.hits || []).filter((h) => !seen.has(h.url || h.id));
-      await paint({
-        ...lastData,
-        total: next.total || lastData.total,
-        hasMore: next.hasMore && added.length > 0,
-        hits: [...lastData.hits, ...added],
-      });
-    } catch {
-      dom.moreBtn.disabled = false;
-      dom.moreBtn.textContent = 'Load more results';
-    }
+  dom.pagination?.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-page]');
+    if (!button || button.disabled) return;
+    const nextPage = Number(button.dataset.page);
+    if (!nextPage || nextPage === currentPage) return;
+    await search(nextPage);
+    dom.toolbar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   const initialQuery = new URL(window.location.href).searchParams.get('q');
