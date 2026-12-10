@@ -130,16 +130,17 @@
 
 .faceted-listings-card > img {
   aspect-ratio: 16 / 9;
-  background: var(--brand-surface, #f3f4f7);
+  background: transparent;
   object-fit: cover;
   object-position: center top;
   width: 100%;
 }
 
 .faceted-listings-card > img.is-logo {
-  object-fit: contain;
+  background: transparent;
+  object-fit: scale-down;
   object-position: center;
-  padding: 22px;
+  padding: 0;
 }
 
 .faceted-listings-card-meta {
