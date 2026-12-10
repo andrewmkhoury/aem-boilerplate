@@ -103,6 +103,9 @@ export function renderShell(block, { initialView = 'card', showViewToggle = true
           ${toggleMarkup}
         </div>
         <div class="faceted-listings-results"></div>
+        <div class="faceted-listings-more" hidden>
+          <button type="button" class="faceted-listings-more-btn">Load more results</button>
+        </div>
       </section>
     </div>`;
 
@@ -117,6 +120,8 @@ export function renderShell(block, { initialView = 'card', showViewToggle = true
     count: block.querySelector('.faceted-listings-count'),
     viewToggle: block.querySelector('.faceted-listings-view-toggle'),
     results: block.querySelector('.faceted-listings-results'),
+    more: block.querySelector('.faceted-listings-more'),
+    moreBtn: block.querySelector('.faceted-listings-more-btn'),
   };
 }
 

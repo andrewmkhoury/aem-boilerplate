@@ -47,13 +47,16 @@ export async function createHybridProvider(config = {}) {
     async preload(query = '') {
       try { await (await pagefind()).preload?.(query); } catch { /* Preload is optional. */ }
     },
-    async search(query, filters = {}) {
+    async search(query, filters = {}, options = {}) {
+      if (options.offset > 0) {
+        return pagefind().then((provider) => provider.search(query, filters, options)).catch(() => ({ total: 0, hits: [], hasMore: false, facets: {} }));
+      }
       const id = ++searchId;
       const searches = [
         clientEnabled
-          ? client().then((provider) => provider.search(query, filters)).catch(() => null)
+          ? client().then((provider) => provider.search(query, filters, options)).catch(() => null)
           : Promise.resolve(null),
-        pagefind().then((provider) => provider.search(query, filters)).catch(() => null),
+        pagefind().then((provider) => provider.search(query, filters, options)).catch(() => null),
       ];
       const merge = Promise.all(searches).then(([primary, secondary]) => {
         if (!primary && !secondary) return;
@@ -62,9 +65,12 @@ export async function createHybridProvider(config = {}) {
         const site = secondary || { total: 0, hits: [], facets: {} };
         const primaryUrls = new Set(catalog.hits.map((hit) => canonicalUrl(hit.url || hit.id)));
         const visibleDuplicateCount = site.hits.filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
+        const hits = dedupeHits([...catalog.hits, ...site.hits], pageSize);
+        const total = catalog.total + Math.max(0, site.total - visibleDuplicateCount);
         listeners.forEach((listener) => listener({
-          total: catalog.total + Math.max(0, site.total - visibleDuplicateCount),
-          hits: dedupeHits([...catalog.hits, ...site.hits], pageSize),
+          total,
+          hits,
+          hasMore: Boolean(site.hasMore || catalog.hasMore || hits.length < total),
           facets: { ...site.facets, ...catalog.facets },
         }));
       });

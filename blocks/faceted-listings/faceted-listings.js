@@ -62,12 +62,23 @@ export async function decorate(block, hooks = {}) {
   async function paint(data) {
     lastData = data;
     const custom = await getCustomHooks();
+    const hits = data.hits || [];
+    const total = Number(data.total) || hits.length;
     dom.toolbar.hidden = false;
-    dom.count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
+    dom.count.textContent = hits.length < total
+      ? `Showing ${hits.length} of ${total} results`
+      : `${total} result${total === 1 ? '' : 's'}`;
+    if (dom.more && dom.moreBtn) {
+      const remaining = Math.max(0, total - hits.length);
+      const showMore = remaining > 0 && data.hasMore !== false;
+      dom.more.hidden = !showMore;
+      dom.moreBtn.disabled = false;
+      dom.moreBtn.textContent = `Load more (${remaining} remaining)`;
+    }
     const facets = data.facets || {};
     dom.layout.classList.toggle('has-facets', Object.values(facets).some((v) => v.length));
     (custom.renderFacets || renderFacets)(dom.facets, facets, filters);
-    (custom.renderResults || renderResults)(dom.results, data.hits || [], {
+    (custom.renderResults || renderResults)(dom.results, hits, {
       view,
       siteOrigin: assetOrigin,
       fields,
@@ -106,6 +117,7 @@ export async function decorate(block, hooks = {}) {
     if (!query) {
       lastData = null;
       dom.toolbar.hidden = true;
+      if (dom.more) dom.more.hidden = true;
       dom.count.textContent = '';
       dom.results.innerHTML = '';
       dom.results.removeAttribute('aria-busy');
@@ -292,6 +304,29 @@ export async function decorate(block, hooks = {}) {
       btn.setAttribute('aria-pressed', btn.dataset.view === view ? 'true' : 'false');
     });
     if (lastData) paint(lastData);
+  });
+
+  dom.moreBtn?.addEventListener('click', async () => {
+    const query = dom.input.value.trim();
+    if (!query || !lastData) return;
+    dom.moreBtn.disabled = true;
+    dom.moreBtn.textContent = 'Loading…';
+    try {
+      const active = await activeProvider();
+      const offset = lastData.hits.length;
+      const next = await active.search(query, Object.fromEntries(filters), { offset });
+      const seen = new Set(lastData.hits.map((h) => h.url || h.id));
+      const added = (next.hits || []).filter((h) => !seen.has(h.url || h.id));
+      await paint({
+        ...lastData,
+        total: next.total || lastData.total,
+        hasMore: next.hasMore && added.length > 0,
+        hits: [...lastData.hits, ...added],
+      });
+    } catch {
+      dom.moreBtn.disabled = false;
+      dom.moreBtn.textContent = 'Load more results';
+    }
   });
 
   const initialQuery = new URL(window.location.href).searchParams.get('q');

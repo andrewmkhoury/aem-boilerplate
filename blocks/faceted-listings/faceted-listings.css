@@ -322,6 +322,40 @@
   color: var(--search-navy);
 }
 
+.faceted-listings-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.faceted-listings-more[hidden] {
+  display: none;
+}
+
+.faceted-listings .faceted-listings-more-btn {
+  background: var(--search-surface);
+  border: 1px solid var(--search-border);
+  border-radius: 8px;
+  color: var(--search-navy);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 24px;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.faceted-listings .faceted-listings-more-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.faceted-listings .faceted-listings-more-btn:hover:not(:disabled),
+.faceted-listings .faceted-listings-more-btn:focus-visible:not(:disabled) {
+  background: var(--search-surface-hover);
+  border-color: var(--search-navy);
+}
+
 .faceted-listings-layout:not(.has-facets) {
   grid-template-columns: minmax(0, 1fr);
 }
