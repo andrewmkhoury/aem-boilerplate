@@ -103,7 +103,10 @@ export function renderShell(block, { initialView = 'card', showViewToggle = true
           ${toggleMarkup}
         </div>
         <div class="faceted-listings-results"></div>
-        <nav class="faceted-listings-pagination" aria-label="Search results pagination" hidden></nav>
+        <div class="faceted-listings-more" hidden>
+          <p class="faceted-listings-more-status"></p>
+          <button type="button" class="faceted-listings-more-btn">Load more results</button>
+        </div>
       </section>
     </div>`;
 
@@ -118,39 +121,10 @@ export function renderShell(block, { initialView = 'card', showViewToggle = true
     count: block.querySelector('.faceted-listings-count'),
     viewToggle: block.querySelector('.faceted-listings-view-toggle'),
     results: block.querySelector('.faceted-listings-results'),
-    pagination: block.querySelector('.faceted-listings-pagination'),
+    more: block.querySelector('.faceted-listings-more'),
+    moreStatus: block.querySelector('.faceted-listings-more-status'),
+    moreBtn: block.querySelector('.faceted-listings-more-btn'),
   };
-}
-
-export function renderPagination(container, { page = 1, total = 0, pageSize = 10 } = {}) {
-  const totalPages = Math.ceil(total / pageSize);
-  if (totalPages <= 1) {
-    container.hidden = true;
-    container.innerHTML = '';
-    return;
-  }
-
-  const pages = new Set([1, totalPages, page - 1, page, page + 1].filter((p) => p >= 1 && p <= totalPages));
-  const sorted = [...pages].sort((a, b) => a - b);
-  const buttons = [
-    `<button type="button" class="faceted-listings-page-btn" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''} aria-label="Previous page">‹ Prev</button>`,
-  ];
-
-  let prev = 0;
-  sorted.forEach((p) => {
-    if (prev && p - prev > 1) {
-      buttons.push('<span class="faceted-listings-page-ellipsis" aria-hidden="true">…</span>');
-    }
-    buttons.push(`<button type="button" class="faceted-listings-page-btn" data-page="${p}" ${p === page ? 'aria-current="page"' : ''}>${p}</button>`);
-    prev = p;
-  });
-
-  buttons.push(
-    `<button type="button" class="faceted-listings-page-btn" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''} aria-label="Next page">Next ›</button>`,
-  );
-
-  container.innerHTML = buttons.join('');
-  container.hidden = false;
 }
 
 export function renderFacets(container, facets, filters) {
