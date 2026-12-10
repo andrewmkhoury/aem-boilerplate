@@ -182,7 +182,7 @@ export function renderResults(container, hits, {
     if (view === 'list') {
       return `
         <article class="faceted-listings-item">
-          ${imgMarkup ? `<div class="faceted-listings-item-media">${imgMarkup}</div>` : ''}
+          ${imgMarkup ? `<div class="faceted-listings-item-media${isLogo ? ' is-logo' : ''}">${imgMarkup}</div>` : ''}
           <div class="faceted-listings-item-body">
             ${meta ? `<p class="faceted-listings-card-meta">${escapeHtml(meta)}</p>` : ''}
             <${heading} class="faceted-listings-result-heading"><a href="${escapeHtml(hit.url || '#')}">${title}</a></${heading}>
@@ -194,7 +194,7 @@ export function renderResults(container, hits, {
 
     return `
       <article class="faceted-listings-card">
-        ${imgMarkup}
+        ${imgMarkup ? `<div class="faceted-listings-card-media${isLogo ? ' is-logo' : ''}">${imgMarkup}</div>` : ''}
         ${meta ? `<p class="faceted-listings-card-meta">${escapeHtml(meta)}</p>` : ''}
         <${heading} class="faceted-listings-result-heading"><a href="${escapeHtml(hit.url || '#')}">${title}</a></${heading}>
         ${description}
