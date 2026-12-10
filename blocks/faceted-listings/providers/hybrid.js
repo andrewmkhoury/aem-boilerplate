@@ -25,7 +25,11 @@ export function dedupeHits(hits, size) {
 
 export async function createHybridProvider(config = {}) {
   clientFactory ||= (await import('./client.js')).createClientProvider;
-  const client = await clientFactory(config);
+  let clientPromise;
+  const client = () => {
+    clientPromise ||= clientFactory(config);
+    return clientPromise;
+  };
   const listeners = new Set();
   let searchId = 0;
   const pageSize = Math.max(1, Math.min(100, Number(config.pageSize) || 20));
@@ -42,7 +46,7 @@ export async function createHybridProvider(config = {}) {
     async search(query, filters = {}) {
       const id = ++searchId;
       let primary = { total: 0, hits: [], facets: {} };
-      try { primary = await client.search(query, filters); } catch { /* Whole-site search can work without a query index. */ }
+      try { primary = await (await client()).search(query, filters); } catch { /* Whole-site search can work without a query index. */ }
       void (async () => {
         let secondary;
         try { secondary = await (await pagefind()).search(query, filters); } catch { return; }
@@ -64,7 +68,7 @@ export async function createHybridProvider(config = {}) {
     },
     async suggest(query) {
       let primary = [];
-      try { primary = await client.suggest(query); } catch { /* Pagefind suggestions can work without a query index. */ }
+      try { primary = await (await client()).suggest(query); } catch { /* Pagefind suggestions can work without a query index. */ }
       let secondary = [];
       try { secondary = await (await pagefind()).suggest(query); } catch { /* Keep any available provider suggestions. */ }
       const unique = new Map();
@@ -76,7 +80,7 @@ export async function createHybridProvider(config = {}) {
     },
     destroy() {
       listeners.clear();
-      client.destroy?.();
+      clientPromise?.then((provider) => provider.destroy?.());
       pagefindPromise?.then((provider) => provider.destroy?.());
     },
   };
