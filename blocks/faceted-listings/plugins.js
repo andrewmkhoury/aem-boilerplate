@@ -1,5 +1,8 @@
 const normalize = (value) => String(value ?? '').trim();
 const sourceText = (plugin) => plugin.source || plugin.name || 'plugin';
+const STOP_WORDS = new Set([
+  'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'into', 'is', 'of', 'on', 'or', 'the', 'to', 'with',
+]);
 
 function matchesQuery(text, query) {
   const haystack = normalize(text).toLocaleLowerCase();
@@ -8,6 +11,79 @@ function matchesQuery(text, query) {
   if (haystack.startsWith(needle)) return 2;
   if (haystack.includes(needle)) return 1;
   return -1;
+}
+
+function stripTags(value) {
+  return normalize(value).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function clusterPhrases(query, hits, fields) {
+  const needle = normalize(query).toLocaleLowerCase();
+  if (!needle || !hits.length) return [];
+
+  const clusters = new Map();
+  const addPhrase = (phrase, hitIndex, hit, weight) => {
+    const key = phrase.toLocaleLowerCase();
+    if (key.length < needle.length) return;
+    let entry = clusters.get(key);
+    if (!entry) {
+      entry = {
+        label: phrase,
+        hits: new Set(),
+        score: 0,
+        sampleHit: hit,
+      };
+      clusters.set(key, entry);
+    }
+    if (!entry.hits.has(hitIndex)) {
+      entry.hits.add(hitIndex);
+      const wordCount = phrase.split(/\s+/).length;
+      const prefixBonus = key.startsWith(needle) ? 2 : 0;
+      const phraseBonus = wordCount >= 2 ? 1.5 : 0;
+      entry.score += weight + prefixBonus + phraseBonus;
+    }
+  };
+
+  hits.forEach((hit, hitIndex) => {
+    const sources = [
+      ...fields.map((f) => ({ text: stripTags(hit[f]), weight: f === 'title' ? 3 : 1.5 })),
+      { text: stripTags(hit.description), weight: 1 },
+    ];
+    sources.forEach(({ text, weight }) => {
+      if (!text) return;
+      const clauses = text.split(/\s*(?:\||–|—| - |: |\/|\(|\)|,|;|\.|!|\?)\s*/).filter(Boolean);
+      clauses.forEach((clause) => {
+        const tokens = clause.match(/[\p{L}\p{N}'-]+/gu) || [];
+        for (let i = 0; i < tokens.length; i += 1) {
+          if (STOP_WORDS.has(tokens[i].toLocaleLowerCase())) continue;
+          for (let size = 1; size <= 3 && i + size <= tokens.length; size += 1) {
+            const slice = tokens.slice(i, i + size);
+            if (STOP_WORDS.has(slice.at(-1).toLocaleLowerCase())) continue;
+            const phrase = slice.join(' ');
+            if (phrase.toLocaleLowerCase().includes(needle)) {
+              addPhrase(phrase, hitIndex, hit, weight);
+            }
+          }
+        }
+      });
+    });
+  });
+
+  const ranked = [...clusters.values()].sort(
+    (a, b) => (b.hits.size * 4 + b.score) - (a.hits.size * 4 + a.score),
+  );
+
+  // Prune redundant shorter sub-phrases covered by a stronger multi-word cluster
+  return ranked.filter((candidate) => {
+    const key = candidate.label.toLocaleLowerCase();
+    const isSubsumed = ranked.some((other) => {
+      if (other === candidate) return false;
+      const otherKey = other.label.toLocaleLowerCase();
+      if (!otherKey.includes(key)) return false;
+      return other.hits.size >= candidate.hits.size * 0.7;
+    });
+    return !isSubsumed;
+  });
 }
 
 function shortenSuggestion(value, query) {
@@ -29,9 +105,29 @@ function shortenSuggestion(value, query) {
   return text;
 }
 
-function fieldsPlugin({ fields = [], limit = 8, group = 'Suggestions' }) {
+function fieldsPlugin({
+  fields = [], limit = 8, group = 'Suggestions', cluster = true,
+}) {
   return {
     suggest(query, hits) {
+      if (cluster) {
+        const clustered = clusterPhrases(query, hits, fields);
+        if (clustered.length) {
+          return clustered.slice(0, limit).map(({ label, hits: matchedHits, sampleHit }) => ({
+            suggestion: label,
+            title: label,
+            badge: sampleHit.category || sampleHit.contentType || sampleHit.brand || '',
+            subtitle: matchedHits.size > 1
+              ? `Related across ${matchedHits.size} results`
+              : (sampleHit.category || sampleHit.contentType || ''),
+            url: sampleHit.url,
+            hit: sampleHit,
+            group,
+            source: sourceText({ name: 'fields' }),
+          }));
+        }
+      }
+
       const candidates = [];
       const seen = new Set();
       hits.forEach((hit) => {

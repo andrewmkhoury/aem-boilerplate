@@ -54,4 +54,13 @@ assert.equal(sheetResults.length, 1);
 assert.equal(sheetResults[0].suggestion, 'Diagnostic Cytology');
 assert.equal(sheetResults[0].badge, 'Program');
 
+const clusterRunner = createPluginRunner([{ name: 'fields', fields: ['title'], limit: 5 }]);
+const clustered = await clusterRunner.suggest('nursing', [
+  { title: 'Registered Nurse - Critical Care Nursing | Hospital A', description: 'Apply for Critical Care Nursing.', category: 'Jobs' },
+  { title: 'Critical Care Nursing Certificate | Continuing Education', description: 'Advance your Critical Care Nursing skills.', category: 'CE' },
+  { title: 'Acute & Critical Care Nursing Program', description: 'Full-time nursing track.', category: 'Programs' },
+]);
+assert.equal(clustered[0].suggestion, 'Critical Care Nursing');
+assert.equal(clustered[0].subtitle, 'Related across 3 results');
+
 console.log('search suggestions ok');
