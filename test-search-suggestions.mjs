@@ -28,7 +28,7 @@ const runner = createPluginRunner([
 ]);
 
 const hits = [
-  { title: 'Diagnostic Cytology | The Michener Institute of Education at UHN', category: 'Programs', url: 'https://michener.ca/program/diagnostic-cytology/' },
+  { title: 'Diagnostic Cytology | Acme Health Institute', category: 'Programs', url: 'https://michener.ca/program/diagnostic-cytology/' },
   { title: 'Clinical Cytogenetics - Continuing Education & Professional Development', category: 'Programs', url: 'https://michener.ca/program/cytogenetics/' },
 ];
 

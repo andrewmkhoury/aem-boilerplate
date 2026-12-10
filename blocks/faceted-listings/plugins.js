@@ -11,15 +11,13 @@ function matchesQuery(text, query) {
 }
 
 function shortenSuggestion(value, query) {
-  let text = normalize(value)
-    .replace(/\s*[|–—-]\s*The Michener.*$/i, '')
-    .trim();
+  const raw = normalize(value);
   const needle = normalize(query).toLocaleLowerCase();
-  if (text.length <= 42) return text;
-
-  const clauses = text.split(/\s*(?:\||–|—| - |: |\/|\()\s*/).map((c) => c.replace(/\)$/, '').trim()).filter(Boolean);
-  const matchingClause = clauses.find((c) => c.toLocaleLowerCase().includes(needle)) || clauses[0] || text;
-  text = matchingClause;
+  const clauses = raw
+    .split(/\s*(?:\||–|—| - |: |\/|\()\s*/)
+    .map((c) => c.replace(/\)$/, '').trim())
+    .filter(Boolean);
+  let text = clauses.find((c) => c.toLocaleLowerCase().includes(needle)) || clauses[0] || raw;
   if (text.length <= 42) return text;
 
   const words = text.split(/\s+/);
@@ -27,7 +25,8 @@ function shortenSuggestion(value, query) {
   if (matchIdx === -1) return words.slice(0, 4).join(' ');
   const start = Math.max(0, matchIdx - 1);
   const end = Math.min(words.length, start + 4);
-  return words.slice(start, end).join(' ');
+  text = words.slice(start, end).join(' ');
+  return text;
 }
 
 function fieldsPlugin({ fields = [], limit = 8, group = 'Suggestions' }) {
