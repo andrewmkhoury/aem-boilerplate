@@ -43,11 +43,17 @@ function renderHits(container, hits, siteOrigin, config = {}) {
     container.innerHTML = `<ul class="faceted-listings-list">${hits.map((hit) => `<li><a href="${escapeHtml(hit.url || '#')}">${escapeHtml(hit.title || hit.id)}</a>${fields.filter((field) => field !== 'title').map((field) => hit[field] != null ? `<span>${escapeHtml(field)}: ${escapeHtml(hit[field])}</span>` : '').join('')}</li>`).join('')}</ul>`;
     return;
   }
-  container.innerHTML = hits.map((hit) => {
+  container.innerHTML = hits.map((hit, index) => {
     const termsByField = Object.fromEntries(['title', 'description'].map((field) => [field, (hit.matches || []).filter((match) => match.field === field).map(({ text }) => text)]));
+    const image = hit.image ? new URL(hit.image, siteOrigin) : null;
+    if (image && image.origin === siteOrigin) {
+      image.searchParams.set('width', '750');
+      image.searchParams.set('format', 'webply');
+      image.searchParams.set('optimize', 'medium');
+    }
     return `
     <article class="faceted-listings-card">
-      ${hit.image ? `<img src="${escapeHtml(new URL(hit.image, siteOrigin).href)}" alt="" loading="lazy">` : ''}
+      ${image ? `<img src="${escapeHtml(image.href)}" alt="" width="640" height="360" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>` : ''}
       ${hit.brand ? `<p class="faceted-listings-card-meta">${escapeHtml(hit.brand)}</p>` : ''}
       <h3><a href="${escapeHtml(hit.url || '#')}">${highlight(hit.title || hit.id, termsByField.title)}</a></h3>
       ${hit.description ? `<p>${highlight(hit.description, termsByField.description)}</p>` : ''}
@@ -76,7 +82,11 @@ export async function decorate(block) {
     timeout: Number(config['relevance-timeout']) || 800,
   };
   const plugins = createPluginRunner(autocomplete, pluginConfig);
-  const provider = await createProvider(config);
+  let providerPromise;
+  const provider = () => {
+    providerPromise ||= createProvider(config);
+    return providerPromise;
+  };
   const assetBase = config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin;
   block.innerHTML = `
     <form class="faceted-listings-search" role="search">
@@ -98,12 +108,20 @@ export async function decorate(block) {
   const suggestions = block.querySelector('#faceted-listings-suggestions');
   let suggestTimer;
   let enrichmentId = 0;
+  let subscribed = false;
   function paint(data) {
     count.textContent = `${data.total} result${data.total === 1 ? '' : 's'}`;
     renderFacets(facetContainer, data.facets || {}, filters);
     renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
   }
-  provider.subscribe?.(paint);
+  async function activeProvider() {
+    const active = await provider();
+    if (!subscribed) {
+      active.subscribe?.(paint);
+      subscribed = true;
+    }
+    return active;
+  }
 
   async function enrichResults(query, total) {
     const id = ++enrichmentId;
@@ -128,7 +146,8 @@ export async function decorate(block) {
     }
     results.setAttribute('aria-busy', 'true');
     try {
-      const data = await provider.search(query, Object.fromEntries(filters));
+      const active = await activeProvider();
+      const data = await active.search(query, Object.fromEntries(filters));
       paint(data);
       void enrichResults(query, data.total);
     } catch (error) {
@@ -143,13 +162,18 @@ export async function decorate(block) {
   form.elements.q.addEventListener('input', () => {
     clearTimeout(suggestTimer);
     suggestTimer = setTimeout(async () => {
-      if (!provider.suggest || form.elements.q.value.length < 2) {
+      if (form.elements.q.value.length < 2) {
         suggestions.innerHTML = '';
         return;
       }
       try {
+        const active = await activeProvider();
+        if (!active.suggest) {
+          suggestions.innerHTML = '';
+          return;
+        }
         const query = form.elements.q.value;
-        const values = await provider.suggest(query);
+        const values = await active.suggest(query);
         const hits = values.map(({ hit, suggestion }) => hit || { title: suggestion, suggestion });
         const pluginValues = autocomplete.length ? await plugins.suggest(query, hits) : values;
         suggestions.innerHTML = pluginValues.map(({ suggestion }) => `<option value="${escapeHtml(suggestion)}"></option>`).join('');

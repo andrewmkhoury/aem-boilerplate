@@ -33,14 +33,14 @@ function normalizeHit(data, resultOrigin) {
   };
 }
 
-export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 20, limit = 8, 'result-origin': resultOrigin = 'local' }, load = (url) => import(/* @vite-ignore */ url)) {
+export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js', facets = '', suggestions = 'title', pageSize = 10, limit = 8, 'result-origin': resultOrigin = 'local' }, load = (url) => import(/* @vite-ignore */ url)) {
   const module = await load(bundle);
   const pagefind = module.default || module;
   await pagefind.options({ bundlePath: bundlePath(bundle) });
   await pagefind.init();
   const configuredFacets = list(facets);
   const suggestionFields = list(suggestions);
-  const resultPageSize = Math.max(1, Math.min(100, Number(pageSize) || 20));
+  const resultPageSize = Math.max(1, Math.min(20, Number(pageSize) || 10));
   const suggestionLimit = Math.max(1, Math.min(20, Number(limit) || 8));
 
   async function run(query, filters = {}, requestedPageSize = resultPageSize) {
@@ -49,7 +49,12 @@ export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js',
     if (Object.keys(selected).length) options.filters = selected;
     const response = await pagefind.search(query, options);
     const results = response.results || [];
-    const data = await Promise.all(results.slice(0, requestedPageSize).map(({ data }) => data()));
+    const data = [];
+    const limitedResults = results.slice(0, requestedPageSize);
+    for (let offset = 0; offset < limitedResults.length; offset += 4) {
+      const batch = await Promise.all(limitedResults.slice(offset, offset + 4).map(({ data: loadData }) => loadData()));
+      data.push(...batch);
+    }
     const hits = data.map((hit) => normalizeHit(hit, resultOrigin));
     return { response, hits, total: response.unfilteredResultCount ?? results.length };
   }
@@ -57,8 +62,9 @@ export async function createPagefindProvider({ bundle = '/pagefind/pagefind.js',
   return {
     async search(query, filters = {}) {
       const { response, hits, total } = await run(query, filters);
-      const facetSource = Object.fromEntries(configuredFacets.map((field) => [field, response.filters?.[field] || {}]));
-      const allFilters = configuredFacets.length ? await pagefind.filters() : {};
+      const facetSource = Object.fromEntries(configuredFacets.map((field) => [field, response.filters?.[field]]));
+      const missingFacets = configuredFacets.some((field) => !facetSource[field]);
+      const allFilters = missingFacets ? await pagefind.filters() : {};
       return { total, hits, facets: facetsFrom(response, Object.fromEntries(configuredFacets.map((field) => [field, facetSource[field] || allFilters[field] || {}]))) };
     },
     async suggest(query) {
