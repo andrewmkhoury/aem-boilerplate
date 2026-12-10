@@ -3,6 +3,14 @@
   --search-navy: var(--brand-navy, #192958);
   --search-border: #dfe3eb;
   --search-muted: #5d667a;
+  --search-surface: #fff;
+  --search-surface-subtle: #f8f9fc;
+  --search-surface-hover: #f3f6fb;
+  --search-radius: 12px;
+  --search-shadow: 0 4px 12px rgb(25 41 88 / 6%), 0 20px 44px rgb(25 41 88 / 14%);
+  --search-mark-bg: rgb(192 35 60 / 12%);
+  --search-mark-color: var(--search-red);
+  --search-suggestion-max-height: min(440px, 60vh);
 
   width: 100%;
 }
@@ -36,12 +44,12 @@
 
 .faceted-listings-suggestions {
   animation: faceted-listings-pop 120ms cubic-bezier(0.16, 1, 0.3, 1);
-  background: #fff;
+  background: var(--search-surface);
   border: 1px solid rgb(25 41 88 / 12%);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgb(25 41 88 / 6%), 0 20px 44px rgb(25 41 88 / 14%);
+  border-radius: var(--search-radius);
+  box-shadow: var(--search-shadow);
   left: 0;
-  max-height: min(440px, 60vh);
+  max-height: var(--search-suggestion-max-height);
   overflow-y: auto;
   position: absolute;
   right: 0;
@@ -51,7 +59,7 @@
 }
 
 .faceted-listings-suggestion-group {
-  background: #f8f9fc;
+  background: var(--search-surface-subtle);
   border-bottom: 1px solid rgb(223 227 235 / 80%);
   border-top: 1px solid rgb(223 227 235 / 80%);
   color: var(--search-muted);
@@ -86,7 +94,7 @@
 
 .faceted-listings-suggestion:hover,
 .faceted-listings-suggestion.is-active {
-  background: #f3f6fb;
+  background: var(--search-surface-hover);
   box-shadow: inset 3px 0 0 var(--search-red);
 }
 
@@ -144,9 +152,9 @@
 
 .faceted-listings-suggestion-title mark,
 .faceted-listings-suggestion-custom mark {
-  background: rgb(192 35 60 / 12%);
+  background: var(--search-mark-bg);
   border-radius: 3px;
-  color: var(--search-red);
+  color: var(--search-mark-color);
   font-weight: 700;
   padding: 0 3px;
 }
@@ -209,7 +217,7 @@
 
 .faceted-listings-suggestion-footer {
   align-items: center;
-  background: #f8f9fc;
+  background: var(--search-surface-subtle);
   border-top: 1px solid rgb(223 227 235 / 80%);
   color: var(--search-muted);
   display: flex;

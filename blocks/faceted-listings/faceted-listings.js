@@ -138,7 +138,7 @@ function renderFacets(container, facets, filters) {
     </label>` : '').join('');
 }
 
-export async function decorate(block) {
+export async function decorate(block, hooks = {}) {
   const config = parseBlockConfig(block);
   const autocomplete = parseJson(config.autocomplete, []);
   const pluginConfig = {
@@ -148,6 +148,16 @@ export async function decorate(block) {
     timeout: Number(config['relevance-timeout']) || 800,
   };
   const plugins = createPluginRunner(autocomplete, pluginConfig);
+  let customHooksPromise;
+  const loadCustomHooks = () => {
+    if (hooks.renderSuggestion || !config['suggestions-module'] || !isSafeUrl(config['suggestions-module'])) {
+      return Promise.resolve(hooks);
+    }
+    customHooksPromise ||= import(/* @vite-ignore */ config['suggestions-module'])
+      .then((mod) => ({ ...mod, ...hooks }))
+      .catch(() => hooks);
+    return customHooksPromise;
+  };
   let providerPromise;
   const provider = () => {
     providerPromise ||= createProvider(config);
@@ -199,6 +209,7 @@ export async function decorate(block) {
     block.querySelector('.faceted-listings-layout').classList.toggle('has-facets', hasFacets);
     renderFacets(facetContainer, facets, filters);
     renderHits(results, data.hits || [], new URL(assetBase, window.location.href).origin, config);
+    block.dispatchEvent(new CustomEvent('faceted-listings:results', { detail: data }));
   }
 
   async function activeProvider() {
@@ -279,6 +290,14 @@ export async function decorate(block) {
   function selectSuggestion(index) {
     const item = currentSuggestions[index];
     if (!item) return;
+    const selectEvent = new CustomEvent('faceted-listings:select', {
+      detail: { item, query: input.value },
+      cancelable: true,
+    });
+    if (!block.dispatchEvent(selectEvent)) {
+      closeSuggestions();
+      return;
+    }
     if (item.navigate && item.url && isSafeUrl(item.url)) {
       closeSuggestions();
       window.location.assign(item.url);
@@ -290,7 +309,7 @@ export async function decorate(block) {
     search();
   }
 
-  function renderSuggestions(items, query) {
+  async function renderSuggestions(items, query) {
     currentSuggestions = items;
     activeSuggestionIndex = -1;
     input.removeAttribute('aria-activedescendant');
@@ -298,6 +317,7 @@ export async function decorate(block) {
       closeSuggestions();
       return;
     }
+    const customHooks = await loadCustomHooks();
     const hasMultipleGroups = new Set(items.map((item) => item.group || '')).size > 1;
     let lastGroup = null;
     const html = [];
@@ -309,6 +329,17 @@ export async function decorate(block) {
       }
       const optionId = `faceted-listings-option-${index}`;
       const isPromoted = item.source === 'static' || item.source === 'sheet';
+      const customMarkup = customHooks.renderSuggestion?.(item, {
+        query,
+        index,
+        escapeHtml,
+        highlight,
+        sanitizeHtml: sanitizeSuggestionHtml,
+      });
+      if (typeof customMarkup === 'string') {
+        html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}" data-source="${escapeHtml(item.source || '')}" data-promoted="${isPromoted}">${sanitizeSuggestionHtml(customMarkup)}</div>`);
+        return;
+      }
       const badge = item.badge
         ? `<span class="faceted-listings-suggestion-badge${isPromoted ? ' is-promoted' : ''}">${escapeHtml(item.badge)}</span>`
         : '';
@@ -327,7 +358,7 @@ export async function decorate(block) {
         ? `<img class="faceted-listings-suggestion-thumb" src="${escapeHtml(item.image)}" alt="" width="36" height="36" loading="lazy">`
         : `<span class="faceted-listings-suggestion-icon${isPromoted ? ' is-promoted' : ''}" aria-hidden="true">${iconSvg}</span>`;
       const actionHint = '<span class="faceted-listings-suggestion-go" aria-hidden="true">→</span>';
-      html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}">${visual}${body}${badge}${actionHint}</div>`);
+      html.push(`<div id="${optionId}" class="faceted-listings-suggestion" role="option" aria-selected="false" data-index="${index}" data-source="${escapeHtml(item.source || '')}" data-promoted="${isPromoted}">${visual}${body}${badge}${actionHint}</div>`);
     });
     html.push('<div class="faceted-listings-suggestion-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Select</span><span><kbd>Esc</kbd> Close</span></div>');
     suggestions.innerHTML = html.join('');
@@ -393,7 +424,7 @@ export async function decorate(block) {
         if (autocomplete.length) {
           const immediate = await plugins.suggest(query, []);
           if (requestId === suggestRequestId && immediate.length) {
-            renderSuggestions(immediate, query);
+            await renderSuggestions(immediate, query);
           }
         }
         const active = await activeProvider();
@@ -403,7 +434,7 @@ export async function decorate(block) {
         const hits = values.map(({ hit, suggestion }) => hit || { title: suggestion, suggestion });
         const pluginValues = autocomplete.length ? await plugins.suggest(query, hits) : values;
         if (requestId !== suggestRequestId) return;
-        renderSuggestions(pluginValues, query);
+        await renderSuggestions(pluginValues, query);
       } catch {
         if (requestId === suggestRequestId) closeSuggestions();
       }
