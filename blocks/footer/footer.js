@@ -77,6 +77,14 @@ export default async function decorate(block) {
     inner.append(meta);
   }
 
+  inner.querySelectorAll('a').forEach((link) => {
+    if (link.getAttribute('aria-label') || link.textContent.trim()) return;
+    const icon = link.querySelector('[class*="icon-"]');
+    const platform = [...(icon?.classList || [])].find((name) => name.startsWith('icon-'))?.slice(5)
+      || new URL(link.href).hostname.replace(/^www\./, '').split('.')[0];
+    link.setAttribute('aria-label', platform.charAt(0).toUpperCase() + platform.slice(1));
+  });
+
   inner.addEventListener('click', handleAnchorClick);
   block.append(inner);
 }
