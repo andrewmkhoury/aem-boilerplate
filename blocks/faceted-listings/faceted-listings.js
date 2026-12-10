@@ -80,7 +80,7 @@ export async function decorate(block) {
   const assetBase = config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin;
   block.innerHTML = `
     <form class="faceted-listings-search" role="search">
-      <input type="search" name="q" aria-label="Search equipment" placeholder="Search products" list="faceted-listings-suggestions">
+      <input type="search" name="q" aria-label="Search Michener" placeholder="What are you looking for?" list="faceted-listings-suggestions">
       <datalist id="faceted-listings-suggestions"></datalist>
       <button type="submit">Search</button>
     </form>
@@ -115,11 +115,22 @@ export async function decorate(block) {
   }
 
   async function search() {
+    const query = form.elements.q.value.trim();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url);
+    if (!query) {
+      count.textContent = '';
+      results.innerHTML = '';
+      results.removeAttribute('aria-busy');
+      return;
+    }
     results.setAttribute('aria-busy', 'true');
     try {
-      const data = await provider.search(form.elements.q.value.trim(), Object.fromEntries(filters));
+      const data = await provider.search(query, Object.fromEntries(filters));
       paint(data);
-      void enrichResults(form.elements.q.value, data.total);
+      void enrichResults(query, data.total);
     } catch (error) {
       count.textContent = 'Search is temporarily unavailable.';
       results.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
@@ -147,6 +158,12 @@ export async function decorate(block) {
       }
     }, 150);
   });
+  const initialQuery = new URL(window.location.href).searchParams.get('q');
+  if (initialQuery) {
+    form.elements.q.value = initialQuery;
+    await search();
+  }
+
   facetContainer.addEventListener('change', (event) => {
     const field = event.target.dataset.facet;
     if (!field) return;
@@ -154,7 +171,7 @@ export async function decorate(block) {
     else filters.delete(field);
     search();
   });
-  await search();
+  if (!initialQuery) await search();
 }
 
 export default decorate;

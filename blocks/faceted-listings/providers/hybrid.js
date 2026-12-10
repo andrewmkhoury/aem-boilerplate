@@ -1,10 +1,23 @@
 let clientFactory;
 let pagefindFactory;
 
-function mergeHits(groups, size) {
+function canonicalUrl(value, base = 'https://search.invalid/') {
+  const raw = String(value || '');
+  try {
+    const url = new URL(raw, base);
+    url.hash = '';
+    url.search = '';
+    url.pathname = url.pathname.replace(/\/$/, '') || '/';
+    return url.href;
+  } catch {
+    return raw;
+  }
+}
+
+export function dedupeHits(hits, size) {
   const merged = new Map();
-  groups.flat().filter(Boolean).forEach((hit) => {
-    const key = hit.url || hit.id;
+  hits.filter(Boolean).forEach((hit) => {
+    const key = canonicalUrl(hit.url || hit.id);
     if (!merged.has(key)) merged.set(key, hit);
   });
   return [...merged.values()].slice(0, size);
@@ -34,11 +47,11 @@ export async function createHybridProvider(config = {}) {
         let secondary;
         try { secondary = await (await pagefind()).search(query, filters); } catch { return; }
         if (id !== searchId) return;
-        const primaryUrls = new Set(primary.hits.map((hit) => hit.url || hit.id));
-        const visibleDuplicateCount = secondary.hits.filter((hit) => primaryUrls.has(hit.url || hit.id)).length;
+        const primaryUrls = new Set(primary.hits.map((hit) => canonicalUrl(hit.url || hit.id)));
+        const visibleDuplicateCount = secondary.hits.filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
         const combined = {
           total: primary.total + Math.max(0, secondary.total - visibleDuplicateCount),
-          hits: mergeHits([primary.hits, secondary.hits], pageSize),
+          hits: dedupeHits([...primary.hits, ...secondary.hits], pageSize),
           facets: { ...secondary.facets, ...primary.facets },
         };
         listeners.forEach((listener) => listener(combined));
@@ -50,10 +63,16 @@ export async function createHybridProvider(config = {}) {
       return () => listeners.delete(listener);
     },
     async suggest(query) {
-      const primary = await client.suggest(query);
+      let primary = [];
+      try { primary = await client.suggest(query); } catch { /* Pagefind suggestions can work without a query index. */ }
       let secondary = [];
-      try { secondary = await (await pagefind()).suggest(query); } catch { /* Keep catalog suggestions authoritative. */ }
-      return [...new Map([...primary, ...secondary].map((item) => [item.suggestion.toLocaleLowerCase(), item])).values()].slice(0, 8);
+      try { secondary = await (await pagefind()).suggest(query); } catch { /* Keep any available provider suggestions. */ }
+      const unique = new Map();
+      [...primary, ...secondary].forEach((item) => {
+        const key = item.suggestion.toLocaleLowerCase();
+        if (!unique.has(key)) unique.set(key, item);
+      });
+      return [...unique.values()].slice(0, 8);
     },
     destroy() {
       listeners.clear();
