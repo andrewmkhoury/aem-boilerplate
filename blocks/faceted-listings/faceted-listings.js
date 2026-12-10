@@ -31,6 +31,9 @@ export async function decorate(block, hooks = {}) {
   const dom = (hooks.renderShell || renderShell)(block, {
     initialView,
     showViewToggle: initialView !== 'table',
+    label: config['search-label'] || 'Search',
+    placeholder: config.placeholder || 'What are you looking for?',
+    buttonText: config['button-text'] || 'Search',
   });
   const assetOrigin = new URL(
     config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin,

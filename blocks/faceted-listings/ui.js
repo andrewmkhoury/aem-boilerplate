@@ -72,7 +72,13 @@ export function resolveHeadingTag(container) {
   return `h${level}`;
 }
 
-export function renderShell(block, { initialView = 'card', showViewToggle = true } = {}) {
+export function renderShell(block, {
+  initialView = 'card',
+  showViewToggle = true,
+  label = 'Search',
+  placeholder = 'What are you looking for?',
+  buttonText = 'Search',
+} = {}) {
   const toggleMarkup = showViewToggle ? `
     <div class="faceted-listings-view-toggle" role="group" aria-label="Results view">
       <button type="button" data-view="card" aria-pressed="${initialView === 'card'}">
@@ -88,11 +94,11 @@ export function renderShell(block, { initialView = 'card', showViewToggle = true
   block.innerHTML = `
     <form class="faceted-listings-search" role="search">
       <div class="faceted-listings-combobox">
-        <input type="search" name="q" aria-label="Search Michener" placeholder="What are you looking for?"
+        <input type="search" name="q" aria-label="${escapeHtml(label)}" placeholder="${escapeHtml(placeholder)}"
           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faceted-listings-suggestions" autocomplete="off">
         <div id="faceted-listings-suggestions" class="faceted-listings-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
       </div>
-      <button type="submit">Search</button>
+      <button type="submit">${escapeHtml(buttonText)}</button>
     </form>
     <div class="faceted-listings-layout">
       <aside class="faceted-listings-facets" aria-label="Filters"></aside>

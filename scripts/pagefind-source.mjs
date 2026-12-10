@@ -66,11 +66,13 @@ export async function fetchQueryIndex(indexUrl) {
   return rows;
 }
 
-export function prepareHtmlForPagefind(html) {
-  const documentTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+export function prepareHtmlForPagefind(html, { titleSuffix } = {}) {
+  let documentTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
     .replace(/<[^>]+>/g, '')
-    .replace(/\s*\|\s*(?:The )?Michener Institute.*$/i, '')
     .trim();
+  if (documentTitle && titleSuffix) {
+    documentTitle = documentTitle.replace(new RegExp(`\\s*[|–—-]\\s*${titleSuffix}.*$`, 'i'), '').trim();
+  }
   let prepared = html
     .replace(/<h1\s+hidden>[\s\S]*?<\/h1>/gi, '')
     .replace(/<main\b(?![^>]*data-pagefind-body)/i, '<main data-pagefind-body')
