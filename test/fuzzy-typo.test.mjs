@@ -5,7 +5,7 @@ import {
   correctQuery,
   damerauLevenshtein,
   expandQuerySynonyms,
-} from '../blocks/faceted-listings/providers/client/fuzzy.js';
+} from '../blocks/site-search/providers/client/fuzzy.js';
 
 test('damerauLevenshtein treats adjacent transposition as distance 1', () => {
   assert.equal(damerauLevenshtein('retorfit', 'retrofit', 2), 1);

@@ -31,7 +31,7 @@ const SEARCH_ICON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0
  * Prefers an explicit selector; otherwise the first element in <main> whose
  * class looks like a block name (kebab-case) and has a matching module.
  * @param {Document} doc parsed search page
- * @param {string} blockSelector explicit selector, e.g. ".faceted-listings"
+ * @param {string} blockSelector explicit selector, e.g. ".site-search"
  * @returns {Element|null}
  */
 export function findSearchBlock(doc, blockSelector = '') {

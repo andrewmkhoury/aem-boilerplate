@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { dedupeHits } from './blocks/faceted-listings/providers/hybrid.js';
+import { dedupeHits } from './blocks/site-search/providers/hybrid.js';
 
 const hits = [
   { url: 'https://michener.ca/programs/', title: 'Program' },

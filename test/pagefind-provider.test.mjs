@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createPagefindProvider } from '../blocks/faceted-listings/providers/pagefind.js';
+import { createPagefindProvider } from '../blocks/site-search/providers/pagefind.js';
 
 test('createPagefindProvider passes baseUrl (never bundlePath) and paginates synonym queries', async () => {
   globalThis.window = { location: { href: 'https://example.com/search' } };

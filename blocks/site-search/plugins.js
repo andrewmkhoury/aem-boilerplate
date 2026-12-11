@@ -315,7 +315,7 @@ export function createPluginRunner(configured = [], options = {}) {
         const fragment = await loadFragment(rule.fragment).catch(() => null);
         if (!fragment) return null;
         const wrap = document.createElement('div');
-        wrap.className = 'faceted-listings-featured-banner';
+        wrap.className = 'site-search-featured-banner';
         wrap.append(fragment);
         target.replaceChildren(wrap);
         return wrap;
@@ -323,7 +323,7 @@ export function createPluginRunner(configured = [], options = {}) {
 
       if (rule.html) {
         const wrap = document.createElement('div');
-        wrap.className = 'faceted-listings-featured-banner';
+        wrap.className = 'site-search-featured-banner';
         wrap.innerHTML = sanitizeHtml(rule.html);
         target.replaceChildren(wrap);
         return wrap;

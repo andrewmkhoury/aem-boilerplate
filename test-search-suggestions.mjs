@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createPluginRunner } from './blocks/faceted-listings/plugins.js';
+import { createPluginRunner } from './blocks/site-search/plugins.js';
 
 const runner = createPluginRunner([
   {

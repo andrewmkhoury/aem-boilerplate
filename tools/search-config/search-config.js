@@ -1,4 +1,4 @@
-import { sanitizeHtml } from '../../blocks/faceted-listings/ui.js';
+import { sanitizeHtml } from '../../blocks/site-search/ui.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -71,7 +71,7 @@ function buildFeaturedRules() {
 }
 
 function buildConfigRows() {
-  const isFaceted = $('sc-block-name').value === 'Faceted Listings';
+  const isFaceted = $('sc-block-name').value === 'Site Search';
   const engine = $('sc-engine').value;
   const useWorker = engine === 'worker' || engine === 'hybrid';
   const usePagefind = engine === 'pagefind' || engine === 'hybrid';
@@ -147,7 +147,7 @@ function buildConfigRows() {
 }
 
 function buildBlockTableHtml(rows) {
-  const blockName = $('sc-block-name').value;
+  const blockName = $('sc-block-name').value.replace(/\s*\(.*\)$/, '');
   const body = rows
     .map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
     .join('');
@@ -155,7 +155,7 @@ function buildBlockTableHtml(rows) {
 }
 
 function buildBlockDivHtml(rows) {
-  const cls = $('sc-block-name').value.toLowerCase().replace(/\s+/g, '-');
+  const cls = $('sc-block-name').value.replace(/\s*\(.*\)$/, '').toLowerCase().replace(/\s+/g, '-');
   const inner = rows
     .map(([k, v]) => `  <div><div>${escapeHtml(k)}</div><div>${escapeHtml(v)}</div></div>`)
     .join('\n');
@@ -457,9 +457,7 @@ document.addEventListener('input', (event) => {
     updateEnvironmentUi();
   }
   if (target.id === 'sc-block-name') {
-    $('sc-ui-module').value = target.value === 'Faceted Listings'
-      ? '/blocks/faceted-listings/ui.js'
-      : '/blocks/site-search/ui.js';
+    $('sc-ui-module').value = '/blocks/site-search/ui.js';
   }
   const row = target.closest('[data-idx]');
   if (row && target.dataset.field) {

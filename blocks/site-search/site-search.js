@@ -109,7 +109,7 @@ export async function decorate(block, hooks = {}) {
       fields,
       renderHit: custom.renderHit,
     });
-    block.dispatchEvent(new CustomEvent('faceted-listings:results', { detail: data }));
+    block.dispatchEvent(new CustomEvent('site-search:results', { detail: data }));
   }
 
   async function activeProvider() {
@@ -212,7 +212,7 @@ export async function decorate(block, hooks = {}) {
   function selectSuggestion(index) {
     const item = currentSuggestions[index];
     if (!item) return;
-    const selectEvent = new CustomEvent('faceted-listings:select', {
+    const selectEvent = new CustomEvent('site-search:select', {
       detail: { item, query: dom.input.value },
       cancelable: true,
     });
@@ -226,7 +226,7 @@ export async function decorate(block, hooks = {}) {
       return;
     }
     const optionText = dom.suggestions.querySelector(
-      `[data-index="${index}"] .faceted-listings-suggestion-title, [data-index="${index}"] strong`,
+      `[data-index="${index}"] .site-search-suggestion-title, [data-index="${index}"] strong`,
     )?.textContent?.trim();
     dom.input.value = item.suggestion || item.title || optionText || '';
     closeSuggestions();
