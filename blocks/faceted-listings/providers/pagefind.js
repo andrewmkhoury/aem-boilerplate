@@ -71,7 +71,7 @@ export async function createPagefindProvider({
 }, load = (url) => import(url)) {
   const module = await load(bundle);
   const pagefind = module.default || module;
-  await pagefind.options({ bundlePath: bundlePath(bundle) });
+  await pagefind.options({ baseUrl: bundlePath(bundle) });
   await pagefind.init();
   const configuredFacets = list(facets);
   const suggestionFields = list(suggestions);
@@ -94,7 +94,7 @@ export async function createPagefindProvider({
     let results = response.results || [];
     let correctedQuery = null;
 
-    if (!results.length && offset === 0 && String(query || '').trim().length >= 2) {
+    if (!results.length && String(query || '').trim().length >= 2) {
       const synMap = buildSynonymMap();
       const synVariants = expandQuerySynonyms(query, synMap, 4);
       const synResponses = await Promise.all(
@@ -111,7 +111,7 @@ export async function createPagefindProvider({
       }
     }
 
-    if (!results.length && offset === 0 && String(query || '').trim().length >= 3) {
+    if (!results.length && String(query || '').trim().length >= 3) {
       const tokens = String(query).trim().split(/\s+/).filter((t) => t.length >= 3);
       const prefixes = [...new Set(
         tokens.flatMap((t) => [t.slice(0, 2), t.slice(1, 3)]),

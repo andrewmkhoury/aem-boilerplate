@@ -64,6 +64,7 @@ export async function decorate(block, hooks = {}) {
 
   let view = initialView;
   let lastData = null;
+  let lastQuery = '';
   let providerPromise;
   let customHooksPromise;
   let suggestTimer;
@@ -133,6 +134,7 @@ export async function decorate(block, hooks = {}) {
 
   async function search() {
     const query = dom.input.value.trim();
+    lastQuery = query;
     const url = new URL(window.location.href);
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
@@ -350,7 +352,7 @@ export async function decorate(block, hooks = {}) {
   });
 
   dom.moreBtn?.addEventListener('click', async () => {
-    const query = dom.input.value.trim();
+    const query = lastData?.correctedQuery || lastQuery || dom.input.value.trim();
     if (!query || !lastData) return;
     dom.moreBtn.disabled = true;
     dom.moreBtn.textContent = 'Loading…';
