@@ -561,15 +561,15 @@ async function loadSheetsFromDA() {
 }
 
 async function initDA() {
+  updateEnvironmentUi();
   const standalone = new URLSearchParams(window.location.search).get('standalone') === '1';
   if (window.self === window.top && !standalone) {
     const detected = detectDaOrgRepo();
     if (detected) {
-      window.location.replace(`https://da.live/edit#/${detected.org}/${detected.repo}/search`);
-      return;
+      $('sc-da-go').href = `https://da.live/edit#/${detected.org}/${detected.repo}/search`;
+      $('sc-da-prompt').showModal();
     }
   }
-  updateEnvironmentUi();
   try {
     // eslint-disable-next-line import/no-unresolved
     const mod = await import('https://da.live/nx/utils/sdk.js');
@@ -607,6 +607,10 @@ document.addEventListener('click', async (event) => {
       btn.disabled = false;
       btn.textContent = 'Save Sheets to DA';
     }
+    return;
+  }
+  if (event.target.id === 'sc-da-stay' || event.target.id === 'sc-da-stay-x') {
+    $('sc-da-prompt').close();
     return;
   }
   if (event.target.id === 'sc-picker-close') {
