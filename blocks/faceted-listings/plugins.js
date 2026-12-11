@@ -1,3 +1,6 @@
+import { loadFragment } from '../fragment/fragment.js';
+import { sanitizeHtml } from './ui.js';
+
 const normalize = (value) => String(value ?? '').trim();
 const sourceText = (plugin) => plugin.source || plugin.name || 'plugin';
 const STOP_WORDS = new Set([
@@ -67,16 +70,18 @@ function clusterPhrases(query, hits, fields) {
           .filter((t) => t.length > 1 || /^\d+$/.test(t));
         const isMultiWord = needle.includes(' ');
         for (let i = 0; i < tokens.length; i += 1) {
-          if (STOP_WORDS.has(tokens[i].toLocaleLowerCase())) continue;
-          for (let size = 1; size <= 3 && i + size <= tokens.length; size += 1) {
-            const slice = tokens.slice(i, i + size);
-            if (STOP_WORDS.has(slice.at(-1).toLocaleLowerCase())) continue;
-            const phrase = slice.join(' ');
-            const matches = isMultiWord
-              ? phrase.toLocaleLowerCase().includes(needle)
-              : slice.some((t) => t.toLocaleLowerCase().startsWith(needle));
-            if (matches) {
-              addPhrase(phrase, hitIndex, hit, weight);
+          if (!STOP_WORDS.has(tokens[i].toLocaleLowerCase())) {
+            for (let size = 1; size <= 3 && i + size <= tokens.length; size += 1) {
+              const slice = tokens.slice(i, i + size);
+              if (!STOP_WORDS.has(slice.at(-1).toLocaleLowerCase())) {
+                const phrase = slice.join(' ');
+                const matches = isMultiWord
+                  ? phrase.toLocaleLowerCase().includes(needle)
+                  : slice.some((t) => t.toLocaleLowerCase().startsWith(needle));
+                if (matches) {
+                  addPhrase(phrase, hitIndex, hit, weight);
+                }
+              }
             }
           }
         }
@@ -190,8 +195,12 @@ function normalizeStaticItem(entry) {
   };
 }
 
-function staticPlugin({ values = [], items = [], limit = 8, group = 'Recommended' }) {
-  const entries = [...items, ...values].map(normalizeStaticItem).filter((item) => item.suggestion || item.html);
+function staticPlugin({
+  values = [], items = [], limit = 8, group = 'Recommended',
+}) {
+  const entries = [...items, ...values]
+    .map(normalizeStaticItem)
+    .filter((item) => item.suggestion || item.html);
   return {
     suggest(query) {
       const needle = normalize(query).toLocaleLowerCase();
@@ -256,9 +265,33 @@ export function createPluginRunner(configured = [], options = {}) {
     return { ...factory(config), limit: Math.max(1, Number(config.limit) || 8) };
   });
 
+  const featuredSheetCache = new Map();
+  async function loadFeaturedRules(state) {
+    if (!state.featuredSheet) return state.featured;
+    if (!featuredSheetCache.has(state.featuredSheet)) {
+      featuredSheetCache.set(
+        state.featuredSheet,
+        fetch(state.featuredSheet)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload) => (Array.isArray(payload) ? payload : payload?.data || []))
+          .then((rows) => rows.map((row) => ({
+            ...row,
+            terms: typeof row.terms === 'string'
+              ? row.terms.split(',').map((t) => t.trim()).filter(Boolean)
+              : row.terms,
+          })))
+          .catch(() => []),
+      );
+    }
+    const sheetRules = await featuredSheetCache.get(state.featuredSheet);
+    return [...sheetRules, ...state.featured];
+  }
+
   return {
     async suggest(query, hits = []) {
-      const batches = await Promise.all(plugins.map((plugin) => Promise.resolve(plugin.suggest(query, hits)).catch(() => [])));
+      const batches = await Promise.all(
+        plugins.map((plugin) => Promise.resolve(plugin.suggest(query, hits)).catch(() => [])),
+      );
       const all = batches.flat().filter(Boolean);
       const seen = new Set();
       return all.filter((item) => {
@@ -273,17 +306,40 @@ export function createPluginRunner(configured = [], options = {}) {
       const state = normalizeConfig(config, options);
       const normalized = normalize(query).toLocaleLowerCase();
       target.replaceChildren();
-      const rule = state.featured.find((entry) => (entry.terms || [])
+      const allRules = await loadFeaturedRules(state);
+      const rule = allRules.find((entry) => (entry.terms || [])
         .some((term) => normalized.includes(normalize(term).toLocaleLowerCase())));
       if (!rule) return null;
-      if (!state.allowSlots.includes(rule.slot)) throw new Error(`Search slot "${rule.slot}" is not allowlisted`);
+
+      if (rule.fragment && rule.fragment.startsWith('/') && !rule.fragment.startsWith('//')) {
+        const fragment = await loadFragment(rule.fragment).catch(() => null);
+        if (!fragment) return null;
+        const wrap = document.createElement('div');
+        wrap.className = 'faceted-listings-featured-banner';
+        wrap.append(fragment);
+        target.replaceChildren(wrap);
+        return wrap;
+      }
+
+      if (rule.html) {
+        const wrap = document.createElement('div');
+        wrap.className = 'faceted-listings-featured-banner';
+        wrap.innerHTML = sanitizeHtml(rule.html);
+        target.replaceChildren(wrap);
+        return wrap;
+      }
+
+      if (!state.allowSlots.includes(rule.slot)) {
+        throw new Error(`Search slot "${rule.slot}" is not allowlisted`);
+      }
       return this.inject(rule.slot, target, state);
     },
 
     inject(slot, target, config = options) {
       const state = normalizeConfig(config, options);
       if (!state.allowSlots.includes(slot)) throw new Error(`Search slot "${slot}" is not allowlisted`);
-      const source = [...document.querySelectorAll('[data-search-slot]')].find((element) => element.dataset.searchSlot === slot);
+      const source = [...document.querySelectorAll('[data-search-slot]')]
+        .find((element) => element.dataset.searchSlot === slot);
       if (!source) return null;
       const clone = source.cloneNode(true);
       clone.hidden = false;
@@ -315,3 +371,5 @@ export function createPluginRunner(configured = [], options = {}) {
     },
   };
 }
+
+export default createPluginRunner;

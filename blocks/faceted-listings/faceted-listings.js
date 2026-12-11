@@ -4,6 +4,7 @@ import {
   escapeHtml,
   isSafeUrl,
   renderFacets,
+  renderLoading,
   renderResults,
   renderShell,
   renderSuggestions,
@@ -19,10 +20,27 @@ function configuredFields(config) {
 
 export async function decorate(block, hooks = {}) {
   const config = parseBlockConfig(block);
-  const autocomplete = parseJson(config.autocomplete, []);
+  const parsedAutocomplete = parseJson(config.autocomplete, null);
+  const suggestionSheet = config['suggestions-sheet'] || config['suggestion-sheet'];
+  const suggestionFields = String(config.suggestions || 'title')
+    .split(',')
+    .map((f) => f.trim())
+    .filter(Boolean);
+  const autocomplete = parsedAutocomplete || [
+    ...(suggestionSheet
+      ? [{
+        name: 'sheet', url: suggestionSheet, group: 'Recommended', limit: 3,
+      }]
+      : []),
+    { name: 'fields', fields: suggestionFields, limit: Number(config['suggestion-limit']) || 6 },
+  ];
   const plugins = createPluginRunner(autocomplete, {
-    allowSlots: String(config['allow-slots'] || '').split(',').map((s) => s.trim()).filter(Boolean),
+    allowSlots: String(config['allow-slots'] || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
     featured: parseJson(config.featured, []),
+    featuredSheet: config['featured-sheet'] || config['fragment-sheet'],
     relevanceEndpoint: config['relevance-endpoint'],
     timeout: Number(config['relevance-timeout']) || 800,
   });
@@ -35,10 +53,11 @@ export async function decorate(block, hooks = {}) {
     placeholder: config.placeholder || 'What are you looking for?',
     buttonText: config['button-text'] || 'Search',
   });
-  const assetOrigin = new URL(
-    config.endpoint || new URL(config.source || window.location.pathname, window.location.href).origin,
+  const fallbackOrigin = new URL(
+    config.source || window.location.pathname,
     window.location.href,
   ).origin;
+  const assetOrigin = new URL(config.endpoint || fallbackOrigin, window.location.href).origin;
   const fields = configuredFields(config);
   const pageSize = Math.max(1, Number(config.pageSize) || 12);
   const filters = new URLSearchParams();
@@ -70,8 +89,8 @@ export async function decorate(block, hooks = {}) {
     const total = Number(data.total) || hits.length;
     dom.toolbar.hidden = false;
     dom.count.textContent = hits.length < total
-      ? `Showing ${hits.length} of ${total} results`
-      : `${total} result${total === 1 ? '' : 's'}`;
+      ? `Showing ${hits.length} of ${total} results${data.correctedQuery ? ` for "${data.correctedQuery}"` : ''}`
+      : `${total} result${total === 1 ? '' : 's'}${data.correctedQuery ? ` for "${data.correctedQuery}"` : ''}`;
     if (dom.more && dom.moreBtn) {
       const remaining = Math.max(0, total - hits.length);
       const showMore = remaining > 0 && data.hasMore !== false;
@@ -130,9 +149,22 @@ export async function decorate(block, hooks = {}) {
     }
 
     dom.results.setAttribute('aria-busy', 'true');
+    dom.toolbar.hidden = false;
+    dom.more.hidden = true;
+    dom.count.textContent = 'Searching…';
+    const custom = await getCustomHooks();
+    (custom.renderLoading || renderLoading)(dom.results, {
+      view,
+      count: Math.min(pageSize, 6),
+      query,
+    });
     try {
       const active = await activeProvider();
-      const data = await active.search(query, Object.fromEntries(filters), { offset: 0, limit: pageSize });
+      const data = await active.search(
+        query,
+        Object.fromEntries(filters),
+        { offset: 0, limit: pageSize },
+      );
       await paint(data);
       enrichResults(query, data.total);
     } catch (error) {
@@ -191,7 +223,9 @@ export async function decorate(block, hooks = {}) {
       window.location.assign(item.url);
       return;
     }
-    const optionText = dom.suggestions.querySelector(`[data-index="${index}"] .faceted-listings-suggestion-title, [data-index="${index}"] strong`)?.textContent?.trim();
+    const optionText = dom.suggestions.querySelector(
+      `[data-index="${index}"] .faceted-listings-suggestion-title, [data-index="${index}"] strong`,
+    )?.textContent?.trim();
     dom.input.value = item.suggestion || item.title || optionText || '';
     closeSuggestions();
     search();
@@ -235,7 +269,10 @@ export async function decorate(block, hooks = {}) {
       setActiveSuggestion(activeSuggestionIndex + 1);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActiveSuggestion(activeSuggestionIndex < 0 ? currentSuggestions.length - 1 : activeSuggestionIndex - 1);
+      const prev = activeSuggestionIndex < 0
+        ? currentSuggestions.length - 1
+        : activeSuggestionIndex - 1;
+      setActiveSuggestion(prev);
     } else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {
       event.preventDefault();
       selectSuggestion(activeSuggestionIndex);
@@ -320,7 +357,11 @@ export async function decorate(block, hooks = {}) {
     try {
       const active = await activeProvider();
       const offset = lastData.hits.length;
-      const next = await active.search(query, Object.fromEntries(filters), { offset, limit: pageSize });
+      const next = await active.search(
+        query,
+        Object.fromEntries(filters),
+        { offset, limit: pageSize },
+      );
       const seen = new Set(lastData.hits.map((h) => h.url || h.id));
       const added = (next.hits || []).filter((h) => !seen.has(h.url || h.id));
       await paint({

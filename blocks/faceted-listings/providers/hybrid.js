@@ -49,22 +49,28 @@ export async function createHybridProvider(config = {}) {
     },
     async search(query, filters = {}, options = {}) {
       if (options.offset > 0) {
-        return pagefind().then((provider) => provider.search(query, filters, options)).catch(() => ({ total: 0, hits: [], hasMore: false, facets: {} }));
+        return pagefind()
+          .then((provider) => provider.search(query, filters, options))
+          .catch(() => ({
+            total: 0, hits: [], hasMore: false, facets: {},
+          }));
       }
-      const id = ++searchId;
+      searchId += 1;
+      const id = searchId;
       const searches = [
         clientEnabled
           ? client().then((provider) => provider.search(query, filters, options)).catch(() => null)
           : Promise.resolve(null),
         pagefind().then((provider) => provider.search(query, filters, options)).catch(() => null),
       ];
-      const merge = Promise.all(searches).then(([primary, secondary]) => {
+      Promise.all(searches).then(([primary, secondary]) => {
         if (!primary && !secondary) return;
         if (id !== searchId) return;
         const catalog = primary || { total: 0, hits: [], facets: {} };
         const site = secondary || { total: 0, hits: [], facets: {} };
         const primaryUrls = new Set(catalog.hits.map((hit) => canonicalUrl(hit.url || hit.id)));
-        const visibleDuplicateCount = site.hits.filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
+        const visibleDuplicateCount = site.hits
+          .filter((hit) => primaryUrls.has(canonicalUrl(hit.url || hit.id))).length;
         const hits = dedupeHits([...catalog.hits, ...site.hits], pageSize);
         const total = catalog.total + Math.max(0, site.total - visibleDuplicateCount);
         listeners.forEach((listener) => listener({
@@ -74,8 +80,9 @@ export async function createHybridProvider(config = {}) {
           facets: { ...site.facets, ...catalog.facets },
         }));
       });
-      void merge;
-      const first = await Promise.race(searches.map((promise) => promise.then((value) => value || new Promise(() => {}))));
+      const first = await Promise.race(
+        searches.map((promise) => promise.then((value) => value || new Promise(() => {}))),
+      );
       return first || { total: 0, hits: [], facets: {} };
     },
     subscribe(listener) {
@@ -95,9 +102,14 @@ export async function createHybridProvider(config = {}) {
           if (values.length) return values;
           throw new Error('No suggestions');
         })),
-        new Promise((resolve) => setTimeout(() => resolve([]), 1200)),
+        new Promise((resolve) => {
+          setTimeout(() => resolve([]), 1200);
+        }),
       ]).catch(() => []);
-      return [...new Map(results.map((item) => [item.suggestion.toLocaleLowerCase(), item])).values()].slice(0, 8);
+      const deduped = new Map(
+        results.map((item) => [item.suggestion.toLocaleLowerCase(), item]),
+      );
+      return [...deduped.values()].slice(0, 8);
     },
     destroy() {
       listeners.clear();

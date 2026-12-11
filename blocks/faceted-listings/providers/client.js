@@ -13,9 +13,18 @@ function list(value) {
   return String(value || '').split(',').map((item) => item.trim()).filter(Boolean);
 }
 
-export async function createClientProvider({ source = '/query-index.json', facets = '', suggestions = 'title', pageSize = 20 }) {
+export async function createClientProvider({
+  source = '/query-index.json',
+  facets = '',
+  suggestions = 'title',
+  paths = '',
+  'exclude-paths': excludePaths = '',
+  pageSize = 20,
+}) {
   const facetFields = list(facets);
   const suggestionFields = list(suggestions);
+  const includeRules = list(paths);
+  const excludeRules = list(excludePaths);
   const resultPageSize = Math.max(1, Math.min(100, Number(pageSize) || 20));
   let requestId = 0;
   const pending = new Map();
@@ -32,7 +41,11 @@ export async function createClientProvider({ source = '/query-index.json', facet
     if (data.type === 'results' && data.complete) {
       pending.delete(data.requestId);
       const hits = data.results.map(normalizeHit);
-      request.resolve({ total: data.total ?? hits.length, hits: hits.slice(0, resultPageSize), facets: data.facets || {} });
+      request.resolve({
+        total: data.total ?? hits.length,
+        hits: hits.slice(0, resultPageSize),
+        facets: data.facets || {},
+      });
     }
   });
   worker.addEventListener('error', (event) => {
@@ -40,24 +53,41 @@ export async function createClientProvider({ source = '/query-index.json', facet
     pending.forEach(({ reject }) => reject(error));
     pending.clear();
   });
-  worker.postMessage({ type: 'init', source, locale: document.documentElement.lang || 'en', facets: facetFields, suggestions: suggestionFields, pageSize: resultPageSize });
+  worker.postMessage({
+    type: 'init',
+    source,
+    locale: document.documentElement.lang || 'en',
+    facets: facetFields,
+    suggestions: suggestionFields,
+    paths: includeRules,
+    excludePaths: excludeRules,
+    pageSize: resultPageSize,
+  });
 
   return {
     suggest(query) {
       requestId += 1;
       return new Promise((resolve, reject) => {
         pending.set(requestId, {
-          resolve: ({ hits }) => resolve([...new Map(hits.flatMap((hit) => suggestionFields.map((field) => [hit[field], { suggestion: hit[field], hit }])).filter(([suggestion]) => suggestion)).values()].slice(0, 8)),
+          resolve: ({ hits }) => resolve([...new Map(
+            hits.flatMap((hit) => suggestionFields
+              .map((field) => [hit[field], { suggestion: hit[field], hit }]))
+              .filter(([suggestion]) => suggestion),
+          ).values()].slice(0, 8)),
           reject,
         });
-        worker.postMessage({ type: 'search', query, requestId, facets: facetFields, filters: {} });
+        worker.postMessage({
+          type: 'search', query, requestId, facets: facetFields, filters: {},
+        });
       });
     },
     search(query, filters = {}) {
       requestId += 1;
       return new Promise((resolve, reject) => {
         pending.set(requestId, { resolve, reject });
-        worker.postMessage({ type: 'search', query, requestId, facets: facetFields, filters });
+        worker.postMessage({
+          type: 'search', query, requestId, facets: facetFields, filters,
+        });
       });
     },
     destroy() {
@@ -66,3 +96,5 @@ export async function createClientProvider({ source = '/query-index.json', facet
     },
   };
 }
+
+export default createClientProvider;

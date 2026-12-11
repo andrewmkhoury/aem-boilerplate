@@ -1,5 +1,6 @@
 const ALLOWED_TAGS = new Set([
-  'b', 'br', 'code', 'div', 'em', 'i', 'img', 'mark', 'p', 'small', 'span', 'strong', 'sub', 'sup', 'ul', 'li',
+  'a', 'b', 'br', 'code', 'div', 'em', 'h2', 'h3', 'h4', 'i', 'img', 'li', 'mark', 'p', 'small',
+  'span', 'strong', 'sub', 'sup', 'ul',
 ]);
 
 export function escapeHtml(value) {
@@ -34,6 +35,10 @@ export function sanitizeHtml(html) {
     }
     const el = document.createElement(tag);
     if (node.hasAttribute('class')) el.setAttribute('class', node.getAttribute('class'));
+    if (tag === 'a') {
+      const href = node.getAttribute('href');
+      if (isSafeUrl(href)) el.setAttribute('href', href);
+    }
     if (tag === 'img') {
       const src = node.getAttribute('src');
       if (!isSafeUrl(src)) return null;
@@ -47,7 +52,10 @@ export function sanitizeHtml(html) {
     return el;
   };
   const wrap = document.createElement('div');
-  [...template.content.childNodes].forEach((c) => { const n = clean(c); if (n) wrap.appendChild(n); });
+  [...template.content.childNodes].forEach((c) => {
+    const n = clean(c);
+    if (n) wrap.appendChild(n);
+  });
   return wrap.innerHTML;
 }
 
@@ -156,6 +164,28 @@ function hitImageUrl(hit, siteOrigin) {
 
 function termsFor(hit, field) {
   return (hit.matches || []).filter((m) => m.field === field).map(({ text }) => text);
+}
+
+export function renderLoading(container, { view = 'card', count = 6 } = {}) {
+  container.dataset.view = view;
+  const items = Array.from({ length: count }, () => (view === 'list'
+    ? `<div class="faceted-listings-item faceted-listings-skeleton" aria-hidden="true">
+        <div class="faceted-listings-item-media faceted-listings-skel-box"></div>
+        <div class="faceted-listings-item-body">
+          <div class="faceted-listings-skel-line is-short"></div>
+          <div class="faceted-listings-skel-line is-title"></div>
+          <div class="faceted-listings-skel-line"></div>
+        </div>
+      </div>`
+    : `<div class="faceted-listings-card faceted-listings-skeleton" aria-hidden="true">
+        <div class="faceted-listings-card-media faceted-listings-skel-box"></div>
+        <div class="faceted-listings-skel-body">
+          <div class="faceted-listings-skel-line is-short"></div>
+          <div class="faceted-listings-skel-line is-title"></div>
+          <div class="faceted-listings-skel-line"></div>
+        </div>
+      </div>`));
+  container.innerHTML = items.join('');
 }
 
 export function renderResults(container, hits, {

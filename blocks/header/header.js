@@ -56,6 +56,11 @@ function scrollToTarget(target, nav) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
+  const searchConfig = {};
+  block.querySelectorAll(':scope > div').forEach((row) => {
+    const [key, value] = row.children;
+    if (key && value) searchConfig[key.textContent.trim()] = value.textContent.trim();
+  });
   const fragment = await fetchNav();
   block.textContent = '';
   if (!fragment) return;
@@ -148,6 +153,11 @@ export default async function decorate(block) {
 
   // Show all links on desktop and collapse the menu on mobile.
   desktop.addEventListener('change', syncMenu);
+
+  // Header search entry point (link or overlay mode); fails silently if absent.
+  import('../header-search/header-search.js')
+    .then(({ initHeaderSearch }) => initHeaderSearch(nav, searchConfig))
+    .catch(() => { /* search add-on optional */ });
 
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-wrapper';

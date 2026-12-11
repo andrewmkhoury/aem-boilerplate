@@ -51,15 +51,36 @@ function toRenderableResults(results) {
  * @param {boolean} complete Whether all pages have been indexed
  * @param {boolean} [incomplete] Whether loading stopped before all rows arrived
  */
+function matchesPath(pathValue) {
+  const include = (indexConfig.paths || []).map((p) => p.replace(/\/+$/, ''));
+  const exclude = (indexConfig.excludePaths || []).map((p) => p.replace(/\/+$/, ''));
+  if (!include.length && !exclude.length) return true;
+  const normalized = String(pathValue || '/').replace(/\/+$/, '') || '/';
+  const match = (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`);
+  if (exclude.some(match)) return false;
+  if (!include.length) return true;
+  return include.some(match);
+}
+
 function publishLatestResults(complete = indexComplete, incomplete = indexIncomplete) {
   if (!latestSearch || !searchIndex) {
     return;
   }
-  const matched = searchIndex.search(latestSearch.query).filter(({ document }) => Object.entries(latestSearch.filters || {}).every(([field, value]) => !value || String(document[field]) === String(value)));
+  const matched = searchIndex.search(latestSearch.query)
+    .filter(({ document }) => matchesPath(document.path || document.url))
+    .filter(({ document }) => Object.entries(
+      latestSearch.filters || {},
+    ).every(([field, value]) => !value || String(document[field]) === String(value)));
   const facets = Object.fromEntries((indexConfig.facets || []).map((field) => {
     const counts = new Map();
-    matched.forEach(({ document }) => { const value = document[field]; if (value) counts.set(value, (counts.get(value) || 0) + 1); });
-    return [field, [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value))];
+    matched.forEach(({ document }) => {
+      const value = document[field];
+      if (value) counts.set(value, (counts.get(value) || 0) + 1);
+    });
+    const sorted = [...counts]
+      .map(([value, count]) => ({ value, count }))
+      .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+    return [field, sorted];
   }));
   globalThis.postMessage({
     type: 'results',
