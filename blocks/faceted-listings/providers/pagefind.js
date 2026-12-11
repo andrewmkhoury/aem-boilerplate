@@ -1,4 +1,4 @@
-import { correctQuery } from './client/fuzzy.js';
+import { buildSynonymMap, correctQuery, expandQuerySynonyms } from './client/fuzzy.js';
 
 function list(value) {
   return String(value || '').split(',').map((item) => item.trim()).filter(Boolean);
@@ -93,6 +93,23 @@ export async function createPagefindProvider({
     let response = await pagefind.search(query, options);
     let results = response.results || [];
     let correctedQuery = null;
+
+    if (!results.length && offset === 0 && String(query || '').trim().length >= 2) {
+      const synMap = buildSynonymMap();
+      const synVariants = expandQuerySynonyms(query, synMap, 4);
+      const synResponses = await Promise.all(
+        synVariants.map((v) => pagefind.search(v, options)
+          .then((r) => ({ v, r }))
+          .catch(() => null)),
+      );
+      const synHit = synResponses.find((x) => x?.r?.results?.length);
+      if (synHit) {
+        response = synHit.r;
+        results = synHit.r.results;
+        effectiveQuery = synHit.v;
+        correctedQuery = synHit.v;
+      }
+    }
 
     if (!results.length && offset === 0 && String(query || '').trim().length >= 3) {
       const tokens = String(query).trim().split(/\s+/).filter((t) => t.length >= 3);
