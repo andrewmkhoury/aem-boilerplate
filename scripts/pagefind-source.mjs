@@ -1,42 +1,25 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 
 export function resolvePublishedUrl(input) {
   const url = new URL(input);
-  if (url.protocol !== 'https:') throw new Error('Published site must use HTTPS');
+  const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+  if (url.protocol !== 'https:' && !isLocal) throw new Error('Published site must use HTTPS');
   url.pathname = '/';
   url.search = '';
   url.hash = '';
-  const origin = url.origin;
-  return { origin, indexUrl: `${origin}/query-index.json`, sitemapUrl: `${origin}/sitemap.xml` };
+  const { origin } = url;
+  return { origin, sitemapUrl: `${origin}/sitemap.xml` };
 }
 
 export function pageUrlsFromSitemap(xml, origin) {
-  const host = new URL(origin).host;
+  const { host } = new URL(origin);
   return [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
     .map((match) => new URL(match[1].replaceAll('&amp;', '&'), origin))
     .filter((url) => url.host === host && !/\.(?:pdf|json|css|js|png|jpe?g|gif|webp|svg)$/i.test(url.pathname))
     .map((url) => url.href);
-}
-
-export async function discoverPageUrls(sitemapUrl, origin) {
-  const pageUrls = [];
-  const visited = new Set();
-  const queued = [sitemapUrl];
-  while (queued.length) {
-    const url = queued.shift();
-    if (visited.has(url)) continue;
-    visited.add(url);
-    const xml = await get(url).then((response) => response.text());
-    const urls = pageUrlsFromSitemap(xml, origin);
-    urls.forEach((candidate) => {
-      if (/\.xml$/i.test(new URL(candidate).pathname)) queued.push(candidate);
-      else pageUrls.push(candidate);
-    });
-  }
-  return [...new Set(pageUrls)];
 }
 
 async function get(url) {
@@ -48,22 +31,23 @@ async function get(url) {
   return response;
 }
 
-export async function fetchQueryIndex(indexUrl) {
-  const rows = [];
-  for (let offset = 0; ; offset += 1000) {
-    const separator = indexUrl.includes('?') ? '&' : '?';
-    const response = await fetch(`${indexUrl}${separator}limit=1000&offset=${offset}`, {
-      redirect: 'follow',
-      headers: process.env.PAGEFIND_SITE_TOKEN ? { authorization: `Bearer ${process.env.PAGEFIND_SITE_TOKEN}` } : undefined,
-    });
-    if (response.status === 404) return [];
-    if (!response.ok) throw new Error(`${response.status} ${indexUrl}`);
-    const payload = await response.json();
-    const page = Array.isArray(payload) ? payload : payload.data || [];
-    rows.push(...page);
-    if (page.length < 1000 || (payload.total && rows.length >= payload.total)) break;
+export async function discoverPageUrls(sitemapUrl, origin) {
+  const pageUrls = [];
+  const visited = new Set();
+  const queued = [sitemapUrl];
+  while (queued.length) {
+    const url = queued.shift();
+    if (!visited.has(url)) {
+      visited.add(url);
+      // eslint-disable-next-line no-await-in-loop
+      const xml = await get(url).then((response) => response.text());
+      pageUrlsFromSitemap(xml, origin).forEach((candidate) => {
+        if (/\.xml$/i.test(new URL(candidate).pathname)) queued.push(candidate);
+        else pageUrls.push(candidate);
+      });
+    }
   }
-  return rows;
+  return [...new Set(pageUrls)];
 }
 
 export function prepareHtmlForPagefind(html, { titleSuffix } = {}) {
@@ -89,15 +73,18 @@ export function prepareHtmlForPagefind(html, { titleSuffix } = {}) {
   return prepared;
 }
 
-async function fetchPages(urls, concurrency) {
+async function fetchPages(urls, concurrency, titleSuffix) {
   const results = [];
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(concurrency, urls.length) }, async () => {
     while (next < urls.length) {
-      const url = urls[next++];
+      const url = urls[next];
+      next += 1;
+      // eslint-disable-next-line no-await-in-loop
       const response = await get(url);
+      // eslint-disable-next-line no-await-in-loop
       const html = await response.text();
-      results.push({ url, content: prepareHtmlForPagefind(html) });
+      results.push({ url, content: prepareHtmlForPagefind(html, { titleSuffix }) });
     }
   }));
   return results;
@@ -109,18 +96,18 @@ function filePath(root, pageUrl) {
 }
 
 async function writePages(root, pages) {
-  for (const page of pages) {
+  await Promise.all(pages.map(async (page) => {
     const path = filePath(root, page.url);
     await mkdir(resolve(path, '..'), { recursive: true });
     await writeFile(path, page.content);
-  }
+  }));
 }
 
-function runBuilder(args) {
+function runPagefind(siteRoot, output) {
   return new Promise((resolvePromise, reject) => {
-    const child = spawn(process.execPath, [new URL('./build-pagefind.mjs', import.meta.url).pathname, ...args], { stdio: 'inherit' });
+    const child = spawn('npx', ['--yes', 'pagefind', '--site', siteRoot, '--output-path', output], { stdio: 'inherit' });
     child.once('error', reject);
-    child.once('exit', (code) => code === 0 ? resolvePromise() : reject(new Error(`Pagefind build exited ${code}`)));
+    child.once('exit', (code) => (code === 0 ? resolvePromise() : reject(new Error(`Pagefind exited ${code}`))));
   });
 }
 
@@ -132,23 +119,21 @@ async function main() {
   if (!args.site) throw new Error('--site https://published-site.aem.live is required');
   const work = resolve(args.work || '.pagefind-publish');
   const siteRoot = resolve(work, 'site');
-  const sourcePath = resolve(work, 'query-index.json');
   const output = resolve(args.output || 'pagefind');
   const published = resolvePublishedUrl(args.site);
-  const rows = await fetchQueryIndex(published.indexUrl);
-  await mkdir(work, { recursive: true });
-  await writeFile(sourcePath, JSON.stringify({ data: rows, total: rows.length }));
   const urls = await discoverPageUrls(published.sitemapUrl, published.origin);
-  const pages = await fetchPages(urls, Number(args.concurrency) || 8);
+  const pages = await fetchPages(urls, Number(args.concurrency) || 8, args['title-suffix']);
   await writePages(siteRoot, pages);
-  await runBuilder([
-    '--source', sourcePath,
-    '--site', siteRoot,
-    '--output', output,
-    '--facets', args.facets || 'brand,country',
-    '--fields', args.fields || 'header,title,description,brand,sku,path,product_type,dealer,city,state,country',
-  ]);
-  console.log(JSON.stringify({ origin: published.origin, records: rows.length, pages: pages.length, output }));
+  await runPagefind(siteRoot, output);
+  await rm(work, { recursive: true, force: true });
+  // eslint-disable-next-line no-console
+  console.log(JSON.stringify({ origin: published.origin, pages: pages.length, output }));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    // eslint-disable-next-line no-console
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
