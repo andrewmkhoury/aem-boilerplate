@@ -67,6 +67,7 @@ async function mountSearchBlock(container, doc, blockSelector) {
   const el = findSearchBlock(doc, blockSelector);
   if (!el) throw new Error('No search block found on the search page');
   const clone = el.cloneNode(true);
+  clone.hidden = true;
   container.append(clone);
 
   let lastError;
@@ -79,6 +80,8 @@ async function mountSearchBlock(container, doc, blockSelector) {
       const decorate = mod.decorate || mod.default;
       if (typeof decorate === 'function') {
         await decorate(clone);
+        clone.hidden = false;
+        container.querySelector('.header-search-loading')?.remove();
         return;
       }
     } catch (error) {
@@ -124,7 +127,6 @@ function createOverlay(config) {
       const resp = await fetch(config.page);
       if (!resp.ok) throw new Error(`Search page returned ${resp.status}`);
       const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
-      content.textContent = '';
       await mountSearchBlock(content, doc, config.block);
     } catch (error) {
       content.innerHTML = `<p class="header-search-error" role="alert">Search could not be loaded.
